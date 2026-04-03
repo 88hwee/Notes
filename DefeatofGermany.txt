@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WWII Revision: The Defeat of the Axis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        .learned {
+            border: 4px solid #22c55e !important;
+            opacity: 0.8;
+        }
+        .category-pill {
+            transition: all 0.2s;
+        }
+        .category-pill:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen font-sans text-slate-900 pb-20">
+
+    <!-- Header & Filters -->
+    <header class="bg-white border-b sticky top-0 z-50 px-4 py-6 shadow-sm">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="text-2xl font-bold text-slate-800">WWII Revision: Allied Victory</h1>
+                <p class="text-slate-500">Click a card to reveal sub-points. Check the box to mark as learned.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 justify-center">
+                <button onclick="filterCards('all')" class="category-pill px-4 py-2 rounded-full bg-slate-200 hover:bg-slate-300 text-sm font-medium transition-colors">All Points</button>
+                <button onclick="filterCards('allied')" class="category-pill px-4 py-2 rounded-full bg-blue-100 hover:bg-blue-200 text-blue-700 text-sm font-medium transition-colors">Allied Strengths</button>
+                <button onclick="filterCards('axis')" class="category-pill px-4 py-2 rounded-full bg-red-100 hover:bg-red-200 text-red-700 text-sm font-medium transition-colors">Axis Failures</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Progress Tracker -->
+    <div class="max-w-6xl mx-auto px-4 mt-8">
+        <div class="bg-white rounded-xl p-4 shadow-sm border flex items-center justify-between">
+            <span class="text-sm font-bold text-slate-600 uppercase tracking-wider">Revision Progress</span>
+            <div class="flex-1 mx-4 bg-slate-100 h-3 rounded-full overflow-hidden">
+                <div id="progressBar" class="bg-green-500 h-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <span id="progressText" class="text-sm font-bold text-green-600">0 / 11</span>
+        </div>
+    </div>
+
+    <!-- Grid Container -->
+    <main class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="cardContainer">
+        <!-- Cards will be injected by JS -->
+    </main>
+
+    <script>
+        const studyData = [
+            {
+                id: 1,
+                title: "USA Industrial Strength",
+                category: "allied",
+                icon: "🇺🇸",
+                subPoints: ["Arsenal of Democracy (mass production)", "Lend-Lease support to Allies", "Large manpower and resources"],
+                sentence: "The USA’s industrial and military strength allowed the Allies to outproduce, out-supply, and eventually overwhelm the Axis powers."
+            },
+            {
+                id: 2,
+                title: "Battle of the Atlantic",
+                category: "allied",
+                icon: "🌊",
+                subPoints: ["Protected supply routes", "Germany failed to cut off Britain", "Continuous flow of aid and resources"],
+                sentence: "Allied control of the Atlantic ensured that Britain remained supplied and in the war, allowing it to continue resisting and later launch attacks."
+            },
+            {
+                id: 3,
+                title: "German Weak Leadership",
+                category: "axis",
+                icon: "⚙️",
+                subPoints: ["Overlapping command structure", "Poor strategic decisions (e.g. Battle of Britain)", "Hitler’s interference"],
+                sentence: "Germany’s ineffective leadership led to poor decisions and missed opportunities, weakening its war effort and contributing to defeat."
+            },
+            {
+                id: 4,
+                title: "Battle of Britain Failure",
+                category: "allied",
+                icon: "✈️",
+                subPoints: ["Switched from RAF to bombing cities", "RAF recovered", "No air superiority"],
+                sentence: "Germany’s failure to defeat the RAF meant it could not invade Britain, allowing Britain to survive and continue fighting."
+            },
+            {
+                id: 5,
+                title: "Inefficient Resources",
+                category: "axis",
+                icon: "⛽",
+                subPoints: ["Too many weapon designs", "Competition between military branches", "High cost, low efficiency"],
+                sentence: "Germany’s inefficient use of resources weakened its ability to sustain warfare, making it less effective compared to the Allies."
+            },
+            {
+                id: 6,
+                title: "Oil Shortage",
+                category: "axis",
+                icon: "🛢️",
+                subPoints: ["Fuel supplies bombed", "Limited access to oil", "Vehicles grounded"],
+                sentence: "The shortage of oil paralysed Germany’s military operations, preventing effective movement and combat, leading to its defeat."
+            },
+            {
+                id: 7,
+                title: "War on Two Fronts",
+                category: "axis",
+                icon: "🌍",
+                subPoints: ["Fighting USSR (East)", "Fighting USA & Britain (West)", "Split resources and manpower"],
+                sentence: "Germany’s involvement in a two-front war overstretched its resources and forces, making it unable to defend effectively."
+            },
+            {
+                id: 8,
+                title: "Britain’s Strength (Radar)",
+                category: "allied",
+                icon: "🇬🇧",
+                subPoints: ["Radar detection", "Strong intelligence", "Effective RAF defence"],
+                sentence: "Britain’s use of radar and intelligence allowed it to defend successfully against German attacks, ensuring its survival."
+            },
+            {
+                id: 9,
+                title: "Soviet Military Strength",
+                category: "allied",
+                icon: "🇷🇺",
+                subPoints: ["T-34 tanks", "Strict discipline", "Large manpower"],
+                sentence: "The Soviet Union’s strong military capabilities enabled it to resist and push back German forces, weakening Germany."
+            },
+            {
+                id: 10,
+                title: "Soviet Winter",
+                category: "allied",
+                icon: "❄️",
+                subPoints: ["Extreme cold", "Lack of German preparation", "Equipment failure"],
+                sentence: "The harsh Russian winter weakened German forces and halted their advance, allowing the Soviets to counterattack."
+            },
+            {
+                id: 11,
+                title: "Battle of Stalingrad",
+                category: "allied",
+                icon: "🔴",
+                subPoints: ["German army surrounded", "Heavy losses", "Turning point"],
+                sentence: "The defeat at Stalingrad marked a turning point as Germany lost momentum and began a steady decline."
+            }
+        ];
+
+        let learnedIds = new Set();
+
+        function createCard(item) {
+            const card = document.createElement('div');
+            card.className = `perspective-1000 group study-card ${item.category}`;
+            card.dataset.id = item.id;
+            
+            card.innerHTML = `
+                <div class="flip-card-inner relative w-full min-h-[300px] shadow-lg rounded-2xl border bg-white transition-all duration-500">
+                    <!-- FRONT: Main Point & Sentence -->
+                    <div class="flip-card-front absolute inset-0 p-6 flex flex-col bg-white rounded-2xl" onclick="this.parentElement.parentElement.classList.toggle('flipped')">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-4xl">${item.icon}</span>
+                            <span class="text-[10px] font-bold uppercase px-2 py-1 rounded bg-slate-100 text-slate-500 border">${item.category === 'allied' ? 'Allied Strength' : 'Axis Failure'}</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-800">${item.title}</h3>
+                        <p class="text-slate-600 text-sm italic border-l-4 border-slate-200 pl-4 mt-auto">
+                            "${item.sentence}"
+                        </p>
+                        <div class="mt-4 text-xs text-center text-slate-400 font-medium">Click to see sub-points</div>
+                    </div>
+
+                    <!-- BACK: Sub-points -->
+                    <div class="flip-card-back absolute inset-0 p-6 flex flex-col bg-slate-900 text-white rounded-2xl" onclick="this.parentElement.parentElement.classList.toggle('flipped')">
+                        <h4 class="text-sm font-bold uppercase tracking-widest text-slate-400 mb-4">3 Supporting Facts</h4>
+                        <ul class="space-y-4 flex-1">
+                            ${item.subPoints.map(p => `
+                                <li class="flex items-start gap-3">
+                                    <div class="mt-1 h-2 w-2 rounded-full bg-blue-400"></div>
+                                    <span class="text-sm font-medium">${p}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                        <div class="mt-auto pt-4 border-t border-slate-700 flex items-center justify-between">
+                            <span class="text-xs text-slate-400">Tap to flip back</span>
+                            <button onclick="toggleLearned(event, ${item.id})" class="p-2 bg-white/10 hover:bg-white/20 rounded-lg transition-colors">
+                                <span class="text-xs">Mark Learned</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        function filterCards(category) {
+            const cards = document.querySelectorAll('.study-card');
+            cards.forEach(card => {
+                if (category === 'all') {
+                    card.classList.remove('hidden');
+                } else if (card.classList.contains(category)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function toggleLearned(event, id) {
+            event.stopPropagation();
+            const cardElement = document.querySelector(`[data-id="${id}"] .flip-card-inner`);
+            
+            if (learnedIds.has(id)) {
+                learnedIds.delete(id);
+                cardElement.classList.remove('learned');
+            } else {
+                learnedIds.add(id);
+                cardElement.classList.add('learned');
+            }
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const count = learnedIds.size;
+            const percentage = (count / studyData.length) * 100;
+            document.getElementById('progressBar').style.width = `${percentage}%`;
+            document.getElementById('progressText').innerText = `${count} / ${studyData.length}`;
+        }
+
+        // Initialize grid
+        const container = document.getElementById('cardContainer');
+        studyData.forEach(item => {
+            container.appendChild(createCard(item));
+        });
+
+    </script>
+</body>
+</html>
