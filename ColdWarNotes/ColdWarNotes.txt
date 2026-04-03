@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cold War Revision: 20 Factor Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono&display=swap');
+        
+        body { 
+            background-color: #0f172a; 
+            color: #f1f5f9; 
+            font-family: 'Inter', sans-serif;
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-4px);
+            background: rgba(30, 41, 59, 0.9);
+        }
+
+        .active-ring {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+            border-color: #3b82f6 !important;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+
+        .category-pill {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+        }
+
+        .mastered {
+            opacity: 0.6;
+            border-color: #059669 !important;
+        }
+
+        .mastered::after {
+            content: '✓ MASTERED';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 0.6rem;
+            color: #10b981;
+            font-weight: 800;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Header Section -->
+    <header class="max-w-7xl mx-auto mb-12 text-center">
+        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tighter mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-indigo-500">
+            COLD WAR REVISION
+        </h1>
+        <p class="text-slate-400 max-w-2xl mx-auto text-sm md:text-base">
+            Master the 20 pillars of Cold War escalation. Use this dashboard to drill the 5-point evidence structure required for Level 3 essay analysis.
+        </p>
+        
+        <!-- Stats bar -->
+        <div class="flex justify-center gap-8 mt-8">
+            <div class="text-center">
+                <div id="masteredCount" class="text-2xl font-bold text-blue-400">0</div>
+                <div class="text-[10px] text-slate-500 uppercase font-bold">Mastered</div>
+            </div>
+            <div class="text-center">
+                <div class="text-2xl font-bold text-white">20</div>
+                <div class="text-[10px] text-slate-500 uppercase font-bold">Total Factors</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Navigation List -->
+        <div class="lg:col-span-4 h-[600px] overflow-y-auto scrollbar-hide pr-2 space-y-3" id="factorList">
+            <!-- Items injected by JS -->
+        </div>
+
+        <!-- Detail Viewer -->
+        <div class="lg:col-span-8 sticky top-8 h-fit">
+            <div id="detailView" class="glass-card rounded-3xl p-8 min-h-[500px] flex flex-col">
+                <div id="emptyState" class="m-auto text-center opacity-40">
+                    <div class="text-6xl mb-4">🔍</div>
+                    <p class="text-lg">Select a factor from the left to view the essay structure.</p>
+                </div>
+                
+                <div id="contentView" class="hidden">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <span id="detailCategory" class="category-pill mb-2 inline-block">Category</span>
+                            <h2 id="detailTitle" class="text-3xl font-black text-white leading-tight">Factor Title</h2>
+                        </div>
+                        <button onclick="toggleMastery()" id="masterBtn" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-xs font-bold transition-colors">
+                            MARK AS MASTERED
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-blue-400 font-bold uppercase text-[10px] tracking-widest mb-4">Evidence (5 Points)</h3>
+                            <ul id="detailPoints" class="space-y-4 text-slate-300 text-sm">
+                                <!-- Points injected by JS -->
+                            </ul>
+                        </div>
+                        <div class="bg-blue-500/5 p-6 rounded-2xl border border-blue-500/20">
+                            <h3 class="text-indigo-400 font-bold uppercase text-[10px] tracking-widest mb-4">Evaluation (The Link)</h3>
+                            <p id="detailLink" class="text-white text-lg leading-relaxed font-medium italic">
+                                <!-- Link injected by JS -->
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const coldWarData = [
+            { id: 1, title: "Ideological Difference", points: ["USA = capitalism, democracy", "USSR = communism, one-party rule", "Both believed their system was superior", "Each saw the other as a threat", "Mutual coexistence seen as impossible"], link: "Created deep mistrust and ideological conflict, making cooperation difficult", cat: "ROOT CAUSES" },
+            { id: 2, title: "Atomic Bomb", points: ["USA developed and used atomic bomb", "USSR not informed beforehand", "Demonstrated US military superiority", "USSR felt threatened", "Led to nuclear arms race"], link: "Increased fear and competition, intensifying rivalry", cat: "MILITARY" },
+            { id: 3, title: "Delay in Opening Second Front", points: ["USSR fought Germany alone initially", "USA and Britain delayed invasion", "USSR suffered heavy losses", "Stalin suspected deliberate delay", "Trust between allies weakened"], link: "Increased suspicion of Western intentions, damaging relations", cat: "WARTIME TRUST" },
+            { id: 4, title: "Yalta Conference", points: ["Agreement to divide Germany", "USSR influence in Eastern Europe", "Promise of free elections", "Disagreements over interpretation", "Tensions hidden beneath cooperation"], link: "Created temporary cooperation but underlying mistrust", cat: "DIPLOMACY" },
+            { id: 5, title: "Potsdam Conference (GPCJ)", points: ["New leaders (Truman, Attlee vs Stalin)", "GPCJ disagreements over Germany", "Germany division became clearer", "Poland boundaries shifted west", "Disagreement over Japan"], link: "Showed breakdown of alliance and rising tensions", cat: "DIPLOMACY" },
+            { id: 6, title: "Soviet Satellite States", points: ["USSR controlled Eastern Europe", "Installed communist governments", "No real free elections", "Expanded Soviet influence", "Strengthened control over region"], link: "Increased Western fear of communist expansion", cat: "SOVIET CONTROL" },
+            { id: 7, title: "Salami Tactics", points: ["Gradual removal of opposition", "Political rivals eliminated step-by-step", "Communist control strengthened", "Elections manipulated", "Eastern Europe fully communist"], link: "Reinforced Western belief USSR was aggressive", cat: "SOVIET CONTROL" },
+            { id: 8, title: "Kennan’s Long Telegram", points: ["George Kennan warned USSR was expansionist", "Claimed USSR could not coexist with capitalism", "Advocated firm containment", "Influenced US foreign policy", "Increased distrust of USSR"], link: "Led to containment policy and hardened US stance", cat: "US POLICY" },
+            { id: 9, title: "Truman Doctrine", points: ["Policy to contain communism", "USA supported countries resisting communism", "Marked active US involvement", "Framed conflict as ideological struggle", "Increased division"], link: "Formalised US opposition to USSR", cat: "US POLICY" },
+            { id: 10, title: "$400 Million Aid", points: ["Financial aid to Greece and Turkey", "Prevent spread of communism", "Strengthened governments", "Showed US commitment", "Challenged Soviet influence"], link: "Escalated superpower competition", cat: "US POLICY" },
+            { id: 11, title: "Greece", points: ["Civil war (communist vs anti-communist)", "USA supported government", "USSR indirectly linked", "Became proxy conflict", "Increased US involvement"], link: "Made Cold War global and ideological", cat: "PROXIES" },
+            { id: 12, title: "Turkey", points: ["Strategic location near USSR", "Soviet pressure", "USA provided support", "Strengthened US influence", "Prevented Soviet expansion"], link: "Increased strategic rivalry", cat: "PROXIES" },
+            { id: 13, title: "Marshall Plan & Dollar Imperialism", points: ["US provided $13 billion in economic aid to Europe", "Designed to prevent communism by removing poverty", "Successfully encouraged Western European recovery", "Stalin forbade Eastern Bloc from accepting aid", "USSR denounced it as 'Dollar Imperialism' (US control)"], link: "Created a clear economic divide in Europe and deepened Soviet suspicion of US motives", cat: "ECONOMICS" },
+            { id: 14, title: "Comecon", points: ["Soviet economic response", "Controlled Eastern Europe economies", "Promoted communism", "Limited independence", "Created economic division"], link: "Reinforced economic split in Europe", cat: "ECONOMICS" },
+            { id: 15, title: "Trizonia", points: ["USA, Britain, France merged zones", "Strengthened West Germany", "Improved administration", "USSR not consulted", "Increased division"], link: "Increased Soviet suspicion and East–West divide", cat: "GERMANY" },
+            { id: 16, title: "Currency Reform (West)", points: ["Deutsche Mark introduced", "Stabilised Western economy", "Strengthened West Germany", "USSR excluded", "Seen as threat"], link: "Triggered Berlin Blockade, escalating conflict", cat: "GERMANY" },
+            { id: 17, title: "NATO", points: ["Military alliance led by USA", "Collective defence", "Response to Soviet threat", "Strengthened Western unity", "Increased military tension"], link: "Formalised military opposition", cat: "ALLIANCES" },
+            { id: 18, title: "Warsaw Pact", points: ["Soviet response to NATO", "Military alliance of Eastern bloc", "Strengthened Soviet control", "Increased division", "Two opposing blocs formed"], link: "Confirmed Cold War military standoff", cat: "ALLIANCES" },
+            { id: 19, title: "Berlin Blockade", points: ["USSR blocked West Berlin", "Attempt to force Allies out", "Cut off supplies", "Major crisis", "Increased tension"], link: "Direct superpower confrontation", cat: "BERLIN" },
+            { id: 20, title: "Berlin Airlift", points: ["USA supplied West Berlin by air", "Avoided direct war", "Demonstrated commitment", "USSR failed to win", "Increased rivalry"], link: "Strengthened division and Cold War tension", cat: "BERLIN" }
+        ];
+
+        let masteredIds = new Set();
+        let currentId = null;
+
+        function init() {
+            const list = document.getElementById('factorList');
+            list.innerHTML = '';
+            coldWarData.forEach(item => {
+                const div = document.createElement('div');
+                div.id = `item-${item.id}`;
+                div.className = 'glass-card p-4 rounded-xl cursor-pointer relative';
+                div.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <span class="mono text-xs text-slate-500">${item.id.toString().padStart(2, '0')}</span>
+                        <div>
+                            <span class="category-pill text-[8px] mb-1 inline-block">${item.cat}</span>
+                            <h3 class="font-bold text-sm text-white">${item.title}</h3>
+                        </div>
+                    </div>
+                `;
+                div.onclick = () => selectFactor(item.id);
+                list.appendChild(div);
+            });
+        }
+
+        function selectFactor(id) {
+            currentId = id;
+            const item = coldWarData.find(d => d.id === id);
+            
+            // UI Updates
+            document.querySelectorAll('#factorList > div').forEach(el => el.classList.remove('active-ring'));
+            const listElement = document.getElementById(`item-${id}`);
+            if (listElement) listElement.classList.add('active-ring');
+            
+            document.getElementById('emptyState').classList.add('hidden');
+            document.getElementById('contentView').classList.remove('hidden');
+            
+            document.getElementById('detailTitle').innerText = item.title;
+            document.getElementById('detailCategory').innerText = item.cat;
+            document.getElementById('detailLink').innerHTML = `&rarr; ${item.link}`;
+            
+            const pointsList = document.getElementById('detailPoints');
+            pointsList.innerHTML = item.points.map(p => `
+                <li class="flex items-start gap-3">
+                    <span class="text-blue-500 font-black">•</span>
+                    <span>${p}</span>
+                </li>
+            `).join('');
+
+            updateMasteryBtn();
+        }
+
+        function toggleMastery() {
+            if (!currentId) return;
+            const listElement = document.getElementById(`item-${currentId}`);
+            if (masteredIds.has(currentId)) {
+                masteredIds.delete(currentId);
+                if (listElement) listElement.classList.remove('mastered');
+            } else {
+                masteredIds.add(currentId);
+                if (listElement) listElement.classList.add('mastered');
+            }
+            updateMasteryBtn();
+            document.getElementById('masteredCount').innerText = masteredIds.size;
+        }
+
+        function updateMasteryBtn() {
+            const btn = document.getElementById('masterBtn');
+            if (masteredIds.has(currentId)) {
+                btn.innerText = 'FORGET (RE-LEARN)';
+                btn.className = 'bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-lg text-xs font-bold transition-colors';
+            } else {
+                btn.innerText = 'MARK AS MASTERED';
+                btn.className = 'bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-xs font-bold transition-colors';
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>

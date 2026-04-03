@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WWII Revision: The Defeat of Japan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        .learned {
+            border: 4px solid #22c55e !important;
+            opacity: 0.8;
+        }
+        .category-pill {
+            transition: all 0.2s;
+        }
+        .category-pill:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen font-sans text-slate-900 pb-20">
+
+    <!-- Header & Filters -->
+    <header class="bg-white border-b sticky top-0 z-50 px-4 py-6 shadow-sm">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="text-2xl font-bold text-slate-800">WWII Revision: Defeat of Japan</h1>
+                <p class="text-slate-500">Click a card to reveal the 3 key facts. Track your progress below.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 justify-center">
+                <button onclick="filterCards('all')" class="category-pill px-4 py-2 rounded-full bg-slate-200 hover:bg-slate-300 text-sm font-medium transition-colors">All Points</button>
+                <button onclick="filterCards('allied')" class="category-pill px-4 py-2 rounded-full bg-blue-100 hover:bg-blue-200 text-blue-700 text-sm font-medium transition-colors">Allied Strengths</button>
+                <button onclick="filterCards('japan')" class="category-pill px-4 py-2 rounded-full bg-red-100 hover:bg-red-200 text-red-700 text-sm font-medium transition-colors">Japanese Factors</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Progress Tracker -->
+    <div class="max-w-6xl mx-auto px-4 mt-8">
+        <div class="bg-white rounded-xl p-4 shadow-sm border flex items-center justify-between">
+            <span class="text-sm font-bold text-slate-600 uppercase tracking-wider">Revision Progress</span>
+            <div class="flex-1 mx-4 bg-slate-100 h-3 rounded-full overflow-hidden">
+                <div id="progressBar" class="bg-green-500 h-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <span id="progressText" class="text-sm font-bold text-green-600">0 / 14</span>
+        </div>
+    </div>
+
+    <!-- Grid Container -->
+    <main class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="cardContainer">
+        <!-- Cards will be injected by JS -->
+    </main>
+
+    <script>
+        const studyData = [
+            {
+                id: 1,
+                title: "USA Economic Strength",
+                category: "allied",
+                icon: "🏭",
+                subPoints: ["Switched industries fully to war production", "Mass production of ships, planes, weapons", "Far greater industrial capacity than Japan"],
+                sentence: "The USA’s economic strength allowed it to outproduce Japan and sustain continuous attacks, overwhelming Japanese resources."
+            },
+            {
+                id: 2,
+                title: "Submarine Warfare",
+                category: "allied",
+                icon: "⚓",
+                subPoints: ["US submarines attacked Japanese shipping", "Cut off supply of oil and raw materials", "Disrupted trade and logistics"],
+                sentence: "US submarine attacks crippled Japan’s supply lines, causing severe shortages that weakened its economy and military."
+            },
+            {
+                id: 3,
+                title: "Role of Women",
+                category: "allied",
+                icon: "👩‍🔧",
+                subPoints: ["Women entered factories in large numbers", "Increased production of war materials", "Sustained long-term war effort"],
+                sentence: "The mobilisation of women boosted US production, enabling sustained military pressure that Japan could not match."
+            },
+            {
+                id: 4,
+                title: "Doolittle Raid",
+                category: "allied",
+                icon: "🛩️",
+                subPoints: ["Bombing of Tokyo (1942)", "Psychological shock to Japan", "Forced Japan to divert resources to defence"],
+                sentence: "The Doolittle Raid undermined Japanese confidence and forced a diversion of resources, weakening its offensive capabilities."
+            },
+            {
+                id: 5,
+                title: "Battle of Coral Sea",
+                category: "allied",
+                icon: "🌊",
+                subPoints: ["Stopped Japanese advance towards Australia", "First naval battle fought by aircraft", "Prevented further expansion"],
+                sentence: "The Battle of Coral Sea halted Japanese expansion, marking the beginning of Allied resistance and slowing Japan’s momentum."
+            },
+            {
+                id: 6,
+                title: "Battle of Midway",
+                category: "allied",
+                icon: "🏹",
+                subPoints: ["Japan lost 4 aircraft carriers", "Loss of experienced pilots", "Turning point in Pacific War"],
+                sentence: "The defeat at Midway severely weakened Japan’s naval power, allowing the USA to gain the initiative and continually advance."
+            },
+            {
+                id: 7,
+                title: "Mainland Bombing",
+                category: "allied",
+                icon: "💥",
+                subPoints: ["Firebombing of Japanese cities", "Destruction of industries and infrastructure", "Civilian casualties and loss of morale"],
+                sentence: "Sustained bombing of the Japanese mainland destroyed its industries and weakened morale, placing unbearable pressure on Japan."
+            },
+            {
+                id: 8,
+                title: "Island Hopping Strategy",
+                category: "allied",
+                icon: "🏝️",
+                subPoints: ["Capture of key islands", "Bypassed strongholds", "Moved closer to Japan"],
+                sentence: "The island-hopping strategy allowed the USA to continually advance towards Japan, bringing the war directly to its doorstep."
+            },
+            {
+                id: 9,
+                title: "Japanese Overextension",
+                category: "japan",
+                icon: "🗺️",
+                subPoints: ["Expanded across vast territories", "Long supply lines", "Difficult to defend all areas"],
+                sentence: "Japan’s overexpansion overstretched its resources and forces, making it unable to defend effectively and accelerating its defeat."
+            },
+            {
+                id: 10,
+                title: "POW Treatment",
+                category: "japan",
+                icon: "⛓️",
+                subPoints: ["Harsh treatment of prisoners", "Strengthened Allied resolve", "Reduced chances of negotiation"],
+                sentence: "The brutal treatment of POWs hardened Allied determination to defeat Japan completely, eliminating any possibility of compromise."
+            },
+            {
+                id: 11,
+                title: "Kamikaze Tactics",
+                category: "japan",
+                icon: "🏮",
+                subPoints: ["Suicide attacks on Allied ships", "Sign of desperation", "High losses with limited impact"],
+                sentence: "The use of kamikaze tactics reflected Japan’s desperation and inability to sustain conventional warfare, highlighting its weakening position."
+            },
+            {
+                id: 12,
+                title: "Victory in Europe",
+                category: "allied",
+                icon: "🇪🇺",
+                subPoints: ["Germany defeated first", "Full Allied focus shifted to Japan", "More resources redirected to Pacific"],
+                sentence: "With Germany defeated, the Allies were able to concentrate all their resources on Japan, overwhelming it with superior force."
+            },
+            {
+                id: 13,
+                title: "Atomic Bomb",
+                category: "allied",
+                icon: "☢️",
+                subPoints: ["Hiroshima and Nagasaki destroyed", "Massive casualties and destruction", "Shock and fear of further attacks"],
+                sentence: "The atomic bombings caused unprecedented destruction and forced Japan to surrender as it could no longer fight under such threat."
+            }
+        ];
+
+        let learnedIds = new Set();
+
+        function createCard(item) {
+            const card = document.createElement('div');
+            card.className = `perspective-1000 group study-card ${item.category}`;
+            card.dataset.id = item.id;
+            
+            card.innerHTML = `
+                <div class="flip-card-inner relative w-full min-h-[320px] shadow-lg rounded-2xl border bg-white transition-all duration-500">
+                    <!-- FRONT -->
+                    <div class="flip-card-front absolute inset-0 p-6 flex flex-col bg-white rounded-2xl" onclick="this.parentElement.parentElement.classList.toggle('flipped')">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-4xl">${item.icon}</span>
+                            <span class="text-[10px] font-bold uppercase px-2 py-1 rounded bg-slate-100 text-slate-500 border">
+                                ${item.category === 'allied' ? 'Allied Pressure' : 'Japanese Weakness'}
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-slate-800">${item.title}</h3>
+                        <p class="text-slate-600 text-sm italic border-l-4 border-slate-200 pl-4 mt-auto">
+                            "${item.sentence}"
+                        </p>
+                        <div class="mt-4 text-xs text-center text-slate-400 font-medium">Click to see 3 facts</div>
+                    </div>
+
+                    <!-- BACK -->
+                    <div class="flip-card-back absolute inset-0 p-6 flex flex-col bg-slate-900 text-white rounded-2xl" onclick="this.parentElement.parentElement.classList.toggle('flipped')">
+                        <h4 class="text-sm font-bold uppercase tracking-widest text-slate-400 mb-4">Key Evidence</h4>
+                        <ul class="space-y-4 flex-1">
+                            ${item.subPoints.map(p => `
+                                <li class="flex items-start gap-3">
+                                    <div class="mt-1 h-2 w-2 rounded-full bg-blue-400"></div>
+                                    <span class="text-sm font-medium">${p}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                        <div class="mt-auto pt-4 border-t border-slate-700 flex items-center justify-between">
+                            <span class="text-xs text-slate-400">Tap to flip back</span>
+                            <button onclick="toggleLearned(event, ${item.id})" class="p-2 bg-white/10 hover:bg-white/20 rounded-lg transition-colors">
+                                <span class="text-xs">Mark Learned</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        function filterCards(category) {
+            const cards = document.querySelectorAll('.study-card');
+            cards.forEach(card => {
+                if (category === 'all') {
+                    card.classList.remove('hidden');
+                } else if (card.classList.contains(category)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function toggleLearned(event, id) {
+            event.stopPropagation();
+            const cardElement = document.querySelector(`[data-id="${id}"] .flip-card-inner`);
+            
+            if (learnedIds.has(id)) {
+                learnedIds.delete(id);
+                cardElement.classList.remove('learned');
+            } else {
+                learnedIds.add(id);
+                cardElement.classList.add('learned');
+            }
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const count = learnedIds.size;
+            const percentage = (count / studyData.length) * 100;
+            document.getElementById('progressBar').style.width = `${percentage}%`;
+            document.getElementById('progressText').innerText = `${count} / ${studyData.length}`;
+        }
+
+        // Initialize grid
+        const container = document.getElementById('cardContainer');
+        studyData.forEach(item => {
+            container.appendChild(createCard(item));
+        });
+
+    </script>
+</body>
+</html>
