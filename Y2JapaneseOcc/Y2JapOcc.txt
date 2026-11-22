@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>MOE Sec 2 History // Syonan-to & Towards Self-Government (1942–1959)</title>
+    <!-- Note: External Tailwind CSS CDN and Google Fonts require an active internet connection -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        dossier: {
+                            bg: '#091833',      // ACS(I) Deep Navy Blue background
+                            card: '#0f2347',    // ACS(I) Elevated Navy surface
+                            border: '#1e3a6e',  // ACS(I) Navy-Blue border
+                            accent: '#b91c1c',  // ACS(I) Crimson Red
+                            amber: '#eab308',   // ACS(I) Gold
+                            emerald: '#10b981'  // Intel green
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: rgba(234, 179, 8, 0.25);
+            touch-action: manipulation;
+        }
+        button, input, textarea, select, [role="button"] {
+            touch-action: manipulation;
+            cursor: pointer;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #091833;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e3a6e;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2b4c8c;
+        }
+        .bg-grid {
+            background-image: radial-gradient(#1e3a6e 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .tab-active {
+            border-bottom: 2px solid #eab308 !important;
+            color: #ffffff !important;
+            background: rgba(185, 28, 28, 0.45) !important;
+            border-color: #eab308 !important;
+        }
+        /* Mobile-friendly range slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 44px;
+            background: transparent;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 10px;
+            border-radius: 999px;
+            background: #1e3a6e;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #e11d48;
+            border: 3px solid #eab308;
+            margin-top: -11px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+        input[type="range"]::-moz-range-track {
+            height: 10px;
+            border-radius: 999px;
+            background: #1e3a6e;
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #e11d48;
+            border: 3px solid #eab308;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body class="bg-dossier-bg text-slate-200 font-sans antialiased min-h-screen flex flex-col bg-grid selection:bg-rose-600 selection:text-white pb-20 lg:pb-0">
+
+    <!-- Top Header (Unpinned on phones so it never blocks screen space; sticky on desktop) -->
+    <header class="lg:sticky lg:top-0 z-40 bg-dossier-bg/95 backdrop-blur-md border-b border-dossier-border">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-lg bg-rose-600/20 border border-rose-500/50 flex items-center justify-center text-rose-500 font-mono font-bold text-sm sm:text-base shadow-lg shadow-rose-950/50">
+                            MOE
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="px-1.5 py-0.5 text-[10px] font-mono uppercase tracking-wider bg-rose-600 text-white rounded font-bold">Sec 2 History</span>
+                                <span class="text-[11px] font-mono text-slate-400">1942–1959</span>
+                            </div>
+                            <h1 class="text-sm sm:text-lg lg:text-xl font-extrabold tracking-tight text-white leading-snug break-words">
+                                SYONAN-TO & ROAD TO SELF-GOVERNMENT
+                            </h1>
+                        </div>
+                    </div>
+
+                    <!-- Teacher Mode Toggle Button (Mobile/Tablet) -->
+                    <button type="button" onclick="toggleTeacherGuide()" aria-expanded="false" aria-controls="teacher-guide-drawer" class="teacher-toggle-btn lg:hidden shrink-0 min-h-[44px] px-3 py-2 rounded-lg bg-indigo-600/25 border border-indigo-500/50 text-indigo-200 text-xs font-mono font-bold active:scale-95 transition">
+                        🎓 Guide
+                    </button>
+                </div>
+
+                <!-- Module Grid (Visible at top + mirrored in fixed bottom bar on phones) -->
+                <div class="flex items-center gap-2">
+                    <nav class="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:flex-wrap gap-1.5 w-full" id="main-nav" aria-label="Module Navigation">
+                        <button type="button" onclick="switchTab('control')" data-tab="control" class="nav-btn tab-active min-h-[44px] px-2.5 py-2 rounded-lg border border-dossier-border/70 lg:border-transparent text-xs font-semibold text-left lg:text-center transition-all flex items-center gap-1.5">
+                            <span class="text-amber-400 font-mono">01.</span> Control & Fear
+                        </button>
+                        <button type="button" onclick="switchTab('daily')" data-tab="daily" class="nav-btn text-slate-300 bg-dossier-card/70 lg:bg-transparent min-h-[44px] px-2.5 py-2 rounded-lg border border-dossier-border/70 lg:border-transparent text-xs font-semibold text-left lg:text-center transition-all flex items-center gap-1.5">
+                            <span class="text-amber-400 font-mono">02.</span> Daily Life
+                        </button>
+                        <button type="button" onclick="switchTab('responses')" data-tab="responses" class="nav-btn text-slate-300 bg-dossier-card/70 lg:bg-transparent min-h-[44px] px-2.5 py-2 rounded-lg border border-dossier-border/70 lg:border-transparent text-xs font-semibold text-left lg:text-center transition-all flex items-center gap-1.5">
+                            <span class="text-amber-400 font-mono">03.</span> Responses
+                        </button>
+                        <button type="button" onclick="switchTab('aftermath')" data-tab="aftermath" class="nav-btn text-slate-300 bg-dossier-card/70 lg:bg-transparent min-h-[44px] px-2.5 py-2 rounded-lg border border-dossier-border/70 lg:border-transparent text-xs font-semibold text-left lg:text-center transition-all flex items-center gap-1.5">
+                            <span class="text-amber-400 font-mono">04.</span> Post-1945
+                        </button>
+                        <button type="button" onclick="switchTab('interviews')" data-tab="interviews" class="nav-btn text-slate-300 bg-dossier-card/70 lg:bg-transparent min-h-[44px] px-2.5 py-2 rounded-lg border border-dossier-border/70 lg:border-transparent text-xs font-semibold text-left lg:text-center transition-all flex items-center gap-1.5">
+                            <span class="text-amber-400 font-mono">05.</span> Oral History
+                        </button>
+                        <button type="button" onclick="switchTab('sbcs')" data-tab="sbcs" class="nav-btn text-slate-300 bg-dossier-card/70 lg:bg-transparent min-h-[44px] px-2.5 py-2 rounded-lg border border-dossier-border/70 lg:border-transparent text-xs font-semibold text-left lg:text-center transition-all flex items-center gap-1.5">
+                            <span class="text-amber-400 font-mono">06.</span> SBCS Lab
+                        </button>
+                        <button type="button" onclick="switchTab('assessment')" data-tab="assessment" class="nav-btn col-span-2 sm:col-span-2 lg:col-span-1 text-slate-300 bg-dossier-card/70 lg:bg-transparent min-h-[44px] px-2.5 py-2 rounded-lg border border-dossier-border/70 lg:border-transparent text-xs font-semibold text-left lg:text-center transition-all flex items-center gap-1.5">
+                            <span class="text-amber-400 font-mono">07.</span> Quiz & SEQ
+                        </button>
+                    </nav>
+
+                    <button type="button" onclick="toggleTeacherGuide()" aria-expanded="false" aria-controls="teacher-guide-drawer" class="teacher-toggle-btn hidden lg:flex items-center gap-1.5 ml-2 min-h-[44px] px-3 py-1.5 rounded-lg bg-indigo-600/20 border border-indigo-500/40 text-indigo-300 text-xs font-mono font-bold hover:bg-indigo-600/30 transition shrink-0">
+                        <span>🎓</span> Teacher Guide
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Collapsible MOE Teacher's Classroom Guide Drawer -->
+    <div id="teacher-guide-drawer" class="hidden bg-indigo-950/95 border-b border-indigo-500/40 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5">
+            <div class="flex flex-col sm:flex-row justify-between items-start gap-3 mb-4">
+                <div>
+                    <span class="px-2 py-0.5 bg-indigo-500 text-white text-[10px] font-mono font-bold rounded uppercase">MOE Curriculum Alignment & Pedagogical Notes</span>
+                    <h2 class="text-base sm:text-xl font-bold text-white mt-1">Classroom Facilitation Guide (Secondary 2 History)</h2>
+                </div>
+                <button type="button" onclick="toggleTeacherGuide()" class="min-h-[44px] text-xs font-mono text-indigo-200 bg-indigo-900/70 px-3.5 py-2 rounded-lg border border-indigo-500/40 shrink-0">
+                    ✕ Close Guide
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                <div class="bg-dossier-bg/80 border border-indigo-500/30 p-4 rounded-xl">
+                    <div class="font-mono text-indigo-400 font-bold mb-1">1. SYLLABUS INQUIRY QUESTIONS</div>
+                    <ul class="space-y-1.5 text-slate-300">
+                        <li>• <strong>Unit 2:</strong> <em>Did the Japanese Occupation bring about changes to the lives of people in Singapore?</em></li>
+                        <li>• <strong>Unit 3:</strong> <em>How did the people in Singapore respond to British rule after World War II?</em></li>
+                        <li>• <strong>Historical Concepts:</strong> Change & Continuity, Cause & Effect, Diversity, Historical Empathy.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-dossier-bg/80 border border-indigo-500/30 p-4 rounded-xl">
+                    <div class="font-mono text-indigo-400 font-bold mb-1">2. SUGGESTED 60-MIN LESSON FLOW</div>
+                    <ul class="space-y-1.5 text-slate-300">
+                        <li>• <strong>10m (Hook):</strong> Use <em>Module 02 Price Tracker</em> to examine wartime hyperinflation ($0.06 to ~$75+ per kati of rice).</li>
+                        <li>• <strong>20m (Explore):</strong> Jigsaw group reading across <em>Modules 01, 03 & 05 (NAS Oral History)</em>.</li>
+                        <li>• <strong>20m (Skills):</strong> Guided practice in <em>Module 06 (SBCS Lab)</em> on Inference & Comparison.</li>
+                        <li>• <strong>10m (AfL):</strong> Exit ticket via <em>Module 07 MCQ Quiz</em>.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-dossier-bg/80 border border-indigo-500/30 p-4 rounded-xl">
+                    <div class="font-mono text-indigo-400 font-bold mb-1">3. NE & CCE CONNECTIONS</div>
+                    <ul class="space-y-1.5 text-slate-300">
+                        <li>• <strong>Total Defence:</strong> Links directly to <em>Psychological, Social, and Economic Defence</em> (vulnerability when relying on foreign powers).</li>
+                        <li>• <strong>Social Cohesion:</strong> Discussing varied community experiences (Chinese, Malay, Indian, Eurasian) fosters empathy and national identity.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main id="main-content" class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8">
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 1: CONTROL & FEAR (1942–1945, UNIT 2)                         -->
+        <!-- ===================================================================== -->
+        <section id="tab-control" class="tab-content space-y-5">
+            <div class="bg-dossier-card border border-dossier-border rounded-2xl p-4 sm:p-8 shadow-xl">
+                <span class="text-xs font-mono text-rose-500 uppercase tracking-widest font-bold">Unit 2 // Control & Fear (1942–1945)</span>
+                <h2 class="text-xl sm:text-3xl font-extrabold text-white mt-1">How the Japanese Established Control in Syonan-to</h2>
+                <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-3xl leading-relaxed">
+                    Following the British surrender at the Former Ford Factory on <strong class="text-white">15 February 1942</strong>, Singapore was renamed <strong class="text-rose-400">Syonan-to</strong> ("Light of the South"). The Japanese Military Administration (<em>Gunseikanbu</em>) combined <strong class="text-white">Force/Terror</strong> with <strong class="text-white">Propaganda/Japanisation</strong> to rule.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mt-5">
+                    <div class="bg-dossier-bg border border-dossier-border p-4 sm:p-5 rounded-xl flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs font-mono text-rose-400 font-bold mb-1">01 // OPERATION SOOK CHING (18 FEB – 4 MAR 1942)</div>
+                            <h3 class="font-bold text-white text-base sm:text-lg mb-2">"Cleansing" the Chinese Community</h3>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Chinese men aged 18–50 were ordered to report to mass screening centres (such as Jalan Besar and Katong). Informers pointed out suspected anti-Japanese elements (e.g., Dalforce volunteers, China Relief Fund donors, civil servants, and educated men), who were trucked to coastal sites like Changi and Punggol Beach and executed.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-dossier-border text-[11px] font-mono text-slate-400 break-words">
+                            <strong>Ref & Historiographical Note:</strong> MOE Lower Sec History Syllabus; NAS Oral History (Foong Fook Kay, Acc. No. 003506). Death toll estimates vary: Japanese post-war military figures claimed ~5,000–6,000, while local Chinese community leaders and historians estimate 25,000–50,000 across Singapore and Malaya.
+                        </div>
+                    </div>
+
+                    <div class="bg-dossier-bg border border-dossier-border p-4 sm:p-5 rounded-xl flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs font-mono text-amber-400 font-bold mb-1">02 // THE KEMPEITAI (MILITARY POLICE)</div>
+                            <h3 class="font-bold text-white text-base sm:text-lg mb-2">Surveillance, Informers & Public Terror</h3>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                The Kempeitai arrested anyone suspected of anti-Japanese activities or listening to Allied shortwave radio broadcasts. Suspects were interrogated and tortured at centres such as the YMCA building on Orchard Road and Oxley Rise, while severed heads of alleged looters were displayed publicly in cages to deter disobedience.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-dossier-border text-[11px] font-mono text-slate-400 break-words">
+                            <strong>Source Ref:</strong> NAS Oral History Interview with Neoh Teik Hong (Acc. No. 000107/04/01, pp. 7–8, recorded 24 Oct 1984).
+                        </div>
+                    </div>
+
+                    <div class="bg-dossier-bg border border-dossier-border p-4 sm:p-5 rounded-xl flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs font-mono text-emerald-400 font-bold mb-1">03 // PROPAGANDA & CENSORSHIP</div>
+                            <h3 class="font-bold text-white text-base sm:text-lg mb-2">"Asia for Asians" & Co-Prosperity</h3>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Through state-controlled newspapers (<em>The Syonan Times</em>, later renamed <em>Syonan Shimbun</em>), radio, and posters, Japan portrayed itself as a liberator freeing Asians from Western colonialism under the <em>Greater East Asia Co-Prosperity Sphere</em>—targeting Malays and Indians for support while censoring Allied news.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-dossier-border text-[11px] font-mono text-slate-400 break-words">
+                            <strong>Source Ref:</strong> NLB NewspaperSG (<em>The Syonan Times</em>, 1942); MOE Lower Sec History Unit 2.
+                        </div>
+                    </div>
+
+                    <div class="bg-dossier-bg border border-dossier-border p-4 sm:p-5 rounded-xl flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs font-mono text-sky-400 font-bold mb-1">04 // CULTURAL JAPANISATION</div>
+                            <h3 class="font-bold text-white text-base sm:text-lg mb-2">Language, Education & Daily Rituals</h3>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Students sang the Japanese national anthem (<em>Kimigayo</em>), bowed towards Tokyo every morning, and learned <em>Nippon-go</em> (Japanese language) and Japanese patriotic songs. Clocks were shifted 1.5 hours ahead to Tokyo time, and streets and schools were renamed in Japanese.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-dossier-border text-[11px] font-mono text-slate-400 break-words">
+                            <strong>Source Ref:</strong> NAS Oral History Interview with Paul Abisheganaden (Acc. No. 001415/48/13, pp. 166–168, recorded 23 Feb 1994).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 2: DAILY LIFE & HYPERINFLATION SIMULATOR (UNIT 2)             -->
+        <!-- ===================================================================== -->
+        <section id="tab-daily" class="tab-content hidden space-y-5">
+            <div class="bg-dossier-card border border-dossier-border rounded-2xl p-4 sm:p-8 shadow-xl">
+                <span class="text-xs font-mono text-amber-400 uppercase tracking-widest font-bold">Unit 2 // Economic & Social Impact</span>
+                <h2 class="text-xl sm:text-3xl font-extrabold text-white mt-1">Daily Hardships, Rationing & "Banana Money"</h2>
+                <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-3xl leading-relaxed">
+                    Allied submarine blockades cut off maritime trade, causing severe shortages of food, fuel, and medicine. Tap a year button or drag the slider below to examine how hyperinflation eroded purchasing power between December 1941 and August 1945.
+                </p>
+
+                <div class="mt-5 bg-dossier-bg border border-dossier-border rounded-2xl p-4 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                        <label for="price-slider" class="text-xs font-mono text-slate-300 uppercase font-bold">Interactive Price Tracker (Per Kati ≈ 600g / Unit)</label>
+                        <span id="year-display" class="px-3 py-1 bg-amber-500/20 border border-amber-500/40 text-amber-300 font-mono text-xs font-bold rounded-lg self-start sm:self-auto">Dec 1941 (Pre-War)</span>
+                    </div>
+
+                    <!-- Quick-tap year buttons for effortless phone tapping -->
+                    <div class="grid grid-cols-5 gap-1.5 mb-2">
+                        <button type="button" onclick="setSliderYear(0)" class="year-step-btn min-h-[44px] px-1 py-2 rounded-lg bg-amber-500/25 border border-amber-500 text-amber-300 font-mono text-xs font-bold transition">1941</button>
+                        <button type="button" onclick="setSliderYear(1)" class="year-step-btn min-h-[44px] px-1 py-2 rounded-lg bg-dossier-card border border-dossier-border text-slate-300 font-mono text-xs font-bold transition">1942</button>
+                        <button type="button" onclick="setSliderYear(2)" class="year-step-btn min-h-[44px] px-1 py-2 rounded-lg bg-dossier-card border border-dossier-border text-slate-300 font-mono text-xs font-bold transition">1943</button>
+                        <button type="button" onclick="setSliderYear(3)" class="year-step-btn min-h-[44px] px-1 py-2 rounded-lg bg-dossier-card border border-dossier-border text-slate-300 font-mono text-xs font-bold transition">1944</button>
+                        <button type="button" onclick="setSliderYear(4)" class="year-step-btn min-h-[44px] px-1 py-2 rounded-lg bg-dossier-card border border-dossier-border text-slate-300 font-mono text-xs font-bold transition">1945</button>
+                    </div>
+
+                    <input id="price-slider" type="range" min="0" max="4" step="1" value="0" oninput="updatePrices(this.value)" onchange="updatePrices(this.value)" class="mb-4">
+
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                        <div class="bg-dossier-card border border-dossier-border p-3.5 sm:p-4 rounded-xl">
+                            <div class="text-[11px] sm:text-xs text-slate-400 font-mono">RICE (1 Kati)</div>
+                            <div id="price-rice" class="text-xl sm:text-2xl font-extrabold text-white mt-1">$0.06</div>
+                            <div id="note-rice" class="text-[11px] mt-1 text-emerald-400">Straits Dollar (Stable)</div>
+                        </div>
+                        <div class="bg-dossier-card border border-dossier-border p-3.5 sm:p-4 rounded-xl">
+                            <div class="text-[11px] sm:text-xs text-slate-400 font-mono">SUGAR (1 Kati)</div>
+                            <div id="price-sugar" class="text-xl sm:text-2xl font-extrabold text-white mt-1">$0.08</div>
+                            <div id="note-sugar" class="text-[11px] mt-1 text-emerald-400">Straits Dollar (Stable)</div>
+                        </div>
+                        <div class="bg-dossier-card border border-dossier-border p-3.5 sm:p-4 rounded-xl">
+                            <div class="text-[11px] sm:text-xs text-slate-400 font-mono">CHICKEN EGG (1 Egg)</div>
+                            <div id="price-egg" class="text-xl sm:text-2xl font-extrabold text-white mt-1">$0.03</div>
+                            <div id="note-egg" class="text-[11px] mt-1 text-emerald-400">Straits Dollar (Stable)</div>
+                        </div>
+                        <div class="bg-dossier-card border border-dossier-border p-3.5 sm:p-4 rounded-xl">
+                            <div class="text-[11px] sm:text-xs text-slate-400 font-mono">PORK (1 Kati)</div>
+                            <div id="price-pork" class="text-xl sm:text-2xl font-extrabold text-white mt-1">$0.48</div>
+                            <div id="note-pork" class="text-[11px] mt-1 text-emerald-400">Straits Dollar (Stable)</div>
+                        </div>
+                    </div>
+
+                    <div id="economy-context" class="mt-4 p-4 bg-dossier-card border border-dossier-border rounded-xl text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        <strong>Economic Status (Dec 1941):</strong> Before the war, Singapore's port thrived. Basic food items cost only a few cents in British Straits Dollars, and supplies were abundant.
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-dossier-border text-[11px] font-mono text-slate-400 break-words">
+                        <strong>Source & Data Note:</strong> Pre-war (Dec 1941) and late-Occupation (Aug 1945) black-market price benchmarks are drawn from MOE Lower Secondary History syllabus records and wartime cost-of-living tables (1 kati ≈ 604.8 g). Intermediate 1942–1944 figures represent illustrative step-wise inflation trends as unnumbered Japanese military scrip ("Banana Money") proliferated. Also see NAS Oral History: Ismail bin Zain (Acc. No. 000601/05/02) on rice rationing and tapioca substitutes.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 3: LOCAL RESPONSES (COLLABORATION & RESISTANCE)               -->
+        <!-- ===================================================================== -->
+        <section id="tab-responses" class="tab-content hidden space-y-5">
+            <div class="bg-dossier-card border border-dossier-border rounded-2xl p-4 sm:p-8 shadow-xl">
+                <span class="text-xs font-mono text-emerald-400 uppercase tracking-widest font-bold">Unit 2 // Agency & Choices</span>
+                <h2 class="text-xl sm:text-3xl font-extrabold text-white mt-1">Collaboration vs. Active Resistance</h2>
+                <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-3xl leading-relaxed">
+                    People in Singapore responded in complex ways to Japanese rule—some cooperated out of coercion, survival, or anti-colonial hopes, while others risked torture and execution to resist.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mt-5">
+                    <div class="bg-dossier-bg border border-amber-500/30 p-4 sm:p-5 rounded-xl flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="text-xs font-mono text-amber-400 font-bold">COOPERATION & COLLABORATION</div>
+                            <h3 class="text-base sm:text-lg font-bold text-white">Coercion, Survival & Anti-Colonial Hopes</h3>
+                            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                <li>• <strong>Overseas Chinese Association (OCA):</strong> Prominent Chinese leaders, led reluctantly by Dr Lim Boon Keng after Kempeitai threats, were coerced into raising a $50 million "gift" (delivered in June 1942) to appease the Japanese administration and shield the Chinese community from further reprisals.</li>
+                                <li>• <strong>Indian National Army (INA):</strong> Reorganised under Subhas Chandra Bose in Singapore in 1943, many Indians joined hoping Japan would help liberate India from British colonial rule.</li>
+                                <li>• <strong>Malay Administrators & Kesatuan Melayu Muda (KMM):</strong> Some Malays served in civil administration and the auxiliary police force, viewing the Japanese as fellow Asians or seeking to protect local communities.</li>
+                            </ul>
+                        </div>
+                        <div class="pt-3 border-t border-dossier-border text-[11px] font-mono text-slate-400 break-words">
+                            <strong>Source Ref:</strong> MOE Lower Sec History Unit 2; NAS Oral History Collection (Japanese Occupation Project, 1981–1985; Mahmud Awang, Acc. No. 000224).
+                        </div>
+                    </div>
+
+                    <div class="bg-dossier-bg border border-rose-500/30 p-4 sm:p-5 rounded-xl flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="text-xs font-mono text-rose-400 font-bold">ACTIVE RESISTANCE GROUPS</div>
+                            <h3 class="text-base sm:text-lg font-bold text-white">Guerrilla Warfare & Underground Intelligence</h3>
+                            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                <li>• <strong>Malayan People's Anti-Japanese Army (MPAJA):</strong> Communist-led guerrilla fighters operating from Malayan jungles, sabotaging Japanese supply lines and ambushing patrols.</li>
+                                <li>• <strong>Force 136:</strong> Secret British-trained intelligence network co-led locally by <strong>Lim Bo Seng</strong>, who gathered intelligence in Malaya until his capture in March 1944 and death in Batu Gajah prison on 29 June 1944 after refusing to betray his comrades under torture.</li>
+                                <li>• <strong>Everyday Defiance:</strong> Listening secretly to Allied shortwave broadcasts and smuggling food, medicine, and messages to Allied POWs (e.g., <strong>Elizabeth Choy</strong>, who was imprisoned and tortured by the Kempeitai for nearly 200 days in 1943–1944).</li>
+                            </ul>
+                        </div>
+                        <div class="pt-3 border-t border-dossier-border text-[11px] font-mono text-slate-400 break-words">
+                            <strong>Source Ref:</strong> NAS Oral History Interviews (Elizabeth Choy, Acc. No. 000033; Force 136 / MPAJA records; MOE Lower Sec History Unit 2).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 4: LIFE AFTER THE JAPANESE (1945–1959, UNIT 3)                -->
+        <!-- ===================================================================== -->
+        <section id="tab-aftermath" class="tab-content hidden space-y-5">
+            <div class="bg-dossier-card border border-dossier-border rounded-2xl p-4 sm:p-8 shadow-xl">
+                <span class="text-xs font-mono text-sky-400 uppercase tracking-widest font-bold">Unit 3 // Post-War Singapore (1945–1959)</span>
+                <h2 class="text-xl sm:text-3xl font-extrabold text-white mt-1">Life After the Japanese & The Road to Self-Government</h2>
+                <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-3xl leading-relaxed">
+                    Following Japan's formal Instrument of Surrender signed at the Municipal Building (City Hall) on <strong class="text-white">12 September 1945</strong>, British forces returned under the British Military Administration (BMA). Although initially welcomed, the Occupation had permanently transformed local attitudes toward colonial rule.
+                </p>
+
+                <div class="mt-5 bg-sky-950/30 border border-sky-500/30 rounded-xl p-4 sm:p-5">
+                    <h3 class="text-base sm:text-lg font-bold text-sky-400 flex items-center gap-2">
+                        <span>⚡ Impact of WWII: A "Political Awakening"</span>
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                        Britain's rapid defeat in February 1942 by an Asian power shattered the myth of European superiority and "impregnable" British protection. Having endured 3.5 years of wartime hardship on their own, people in Singapore increasingly demanded political representation and self-government.
+                    </p>
+                    <div class="mt-3 text-[11px] font-mono text-slate-400 break-words">
+                        <strong>Source Ref:</strong> NAS Oral History Interview with Lee Kip Lin (Acc. No. 000016, Reel 13, 8 June 1984); MOE Lower Sec History Unit 3.
+                    </div>
+                </div>
+
+                <h3 class="text-lg sm:text-xl font-bold text-white mt-6 mb-4">Post-War Challenges & British Responses</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+                    <div class="bg-dossier-bg border border-dossier-border p-4 sm:p-5 rounded-xl flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs font-mono text-rose-400 font-bold mb-1">CHALLENGE 01: HOUSING</div>
+                            <h4 class="font-bold text-white text-base mb-2">Overcrowding & Slums</h4>
+                            <p class="text-xs sm:text-sm text-slate-300 mb-3 leading-relaxed">
+                                Wartime destruction and a rapid post-war population boom forced families into cramped, unsanitary shophouses and squatter settlements in areas like Chinatown and Bukit Ho Swee.
+                            </p>
+                        </div>
+                        <div class="bg-dossier-card p-3 rounded-lg border border-dossier-border text-xs text-sky-300">
+                            <strong>British Action:</strong> Expanded the <em>Singapore Improvement Trust (SIT)</em>, building 20,907 housing units between 1947 and 1959—still well short of the estimated 10,000 units needed annually.
+                        </div>
+                    </div>
+
+                    <div class="bg-dossier-bg border border-dossier-border p-4 sm:p-5 rounded-xl flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs font-mono text-amber-400 font-bold mb-1">CHALLENGE 02: FOOD & ECONOMY</div>
+                            <h4 class="font-bold text-white text-base mb-2">Shortages & Worthless Currency</h4>
+                            <p class="text-xs sm:text-sm text-slate-300 mb-3 leading-relaxed">
+                                Damaged harbour facilities and regional rice shortages prolonged rationing. The BMA declared Japanese "Banana Money" worthless overnight, wiping out wartime savings.
+                            </p>
+                        </div>
+                        <div class="bg-dossier-card p-3 rounded-lg border border-dossier-border text-xs text-sky-300">
+                            <strong>British Action:</strong> Opened <em>People's Restaurants</em> (serving affordable 35-cent meals) and repaired port infrastructure to revive entrepôt trade.
+                        </div>
+                    </div>
+
+                    <div class="bg-dossier-bg border border-dossier-border p-4 sm:p-5 rounded-xl flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs font-mono text-purple-400 font-bold mb-1">CHALLENGE 03: POLITICAL UNREST</div>
+                            <h4 class="font-bold text-white text-base mb-2">Strikes, Riots & Communism</h4>
+                            <p class="text-xs sm:text-sm text-slate-300 mb-3 leading-relaxed">
+                                Frustration over colonial policies, unemployment, and communist agitation (Malayan Emergency, 1948) sparked major unrest: <em>Anti-National Service Riots (1954)</em>, <em>Hock Lee Bus Riots (1955)</em>, and <em>Chinese Middle School Riots (1956)</em>.
+                            </p>
+                        </div>
+                        <div class="bg-dossier-card p-3 rounded-lg border border-dossier-border text-xs text-sky-300">
+                            <strong>British Action:</strong> Gradually devolved power via the <em>1948 Election</em>, <em>Rendel Constitution (1955)</em>, and <em>Full Internal Self-Government (1959)</em>.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 bg-dossier-bg border border-dossier-border rounded-xl p-4 sm:p-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <h3 class="text-sm sm:text-base font-bold text-white font-mono uppercase tracking-wider">Constitutional Milestones: 1945 → 1959</h3>
+                        <span class="text-[11px] font-mono text-slate-400">Ref: NAS Law of the Land / MOE Sec 2 History Unit 3</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                        <div class="p-3.5 bg-dossier-card rounded-lg border-l-4 border-slate-500">
+                            <span class="font-mono font-bold text-slate-400">SEPT 1945 – MAR 1946</span>
+                            <div class="font-bold text-white mt-1">British Military Administration (BMA)</div>
+                            <p class="text-slate-300 mt-1">British return; severe food and housing shortages continue; Banana notes become worthless.</p>
+                        </div>
+                        <div class="p-3.5 bg-dossier-card rounded-lg border-l-4 border-amber-500">
+                            <span class="font-mono font-bold text-amber-400">1948</span>
+                            <div class="font-bold text-white mt-1">First Election & Emergency</div>
+                            <p class="text-slate-300 mt-1">First 6 elected seats in Legislative Council; Malayan Emergency declared against MCP.</p>
+                        </div>
+                        <div class="p-3.5 bg-dossier-card rounded-lg border-l-4 border-rose-500">
+                            <span class="font-mono font-bold text-rose-400">1955</span>
+                            <div class="font-bold text-white mt-1">Rendel Constitution</div>
+                            <p class="text-slate-300 mt-1">Limited self-government; Labour Front wins election and David Marshall becomes first Chief Minister.</p>
+                        </div>
+                        <div class="p-3.5 bg-dossier-card rounded-lg border-l-4 border-emerald-500">
+                            <span class="font-mono font-bold text-emerald-400">1959</span>
+                            <div class="font-bold text-white mt-1">Full Internal Self-Government</div>
+                            <p class="text-slate-300 mt-1">PAP wins 43/51 seats; Lee Kuan Yew becomes first Prime Minister; Yusof bin Ishak becomes Yang di-Pertuan Negara.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 5: CHARACTER INTERVIEWS (AUTHENTIC NAS ORAL HISTORY ARCHIVE)  -->
+        <!-- ===================================================================== -->
+        <section id="tab-interviews" class="tab-content hidden space-y-5">
+            <div class="bg-dossier-card border border-dossier-border rounded-2xl p-4 sm:p-8 shadow-xl">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-dossier-border pb-4">
+                    <div>
+                        <span class="text-xs font-mono text-purple-400 uppercase tracking-widest font-bold">Module 05 // National Archives of Singapore (NAS) Oral History Collection</span>
+                        <h2 class="text-xl sm:text-3xl font-extrabold text-white mt-1">Authentic Eyewitness Voices from the Archives</h2>
+                        <p class="text-slate-300 text-xs sm:text-base mt-2 max-w-3xl leading-relaxed">
+                            Tap an eyewitness pair below to read verbatim oral history excerpts recorded by the <strong class="text-white">Oral History Centre, National Archives of Singapore (NAS)</strong>.
+                        </p>
+                    </div>
+                    <div class="px-3 py-1.5 bg-purple-950/40 border border-purple-500/30 rounded-xl text-[11px] font-mono text-purple-300 shrink-0">
+                        SOURCE: NAS ORAL HISTORY CENTRE
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mt-5">
+                    <button type="button" onclick="selectCharacter('foong')" id="char-btn-foong" class="char-btn min-h-[68px] text-left p-3.5 sm:p-4 rounded-xl border-2 border-rose-500 bg-rose-950/20 transition-all">
+                        <div class="text-[10px] font-mono text-rose-400 font-bold mb-1">NAS ACC. NO. 003506 & 000107</div>
+                        <div class="font-bold text-white text-sm">Foong Fook Kay & Neoh Teik Hong</div>
+                        <div class="text-xs text-slate-400 mt-0.5">Rule by Fear & Sook Ching</div>
+                    </button>
+
+                    <button type="button" onclick="selectCharacter('ismail')" id="char-btn-ismail" class="char-btn min-h-[68px] text-left p-3.5 sm:p-4 rounded-xl border border-dossier-border bg-dossier-bg transition-all">
+                        <div class="text-[10px] font-mono text-amber-400 font-bold mb-1">NAS ACC. NO. 000601 & 000419</div>
+                        <div class="font-bold text-white text-sm">Ismail bin Zain & Chu Shuen Choo</div>
+                        <div class="text-xs text-slate-400 mt-0.5">Rationing, Tapioca & Survival</div>
+                    </button>
+
+                    <button type="button" onclick="selectCharacter('paul')" id="char-btn-paul" class="char-btn min-h-[68px] text-left p-3.5 sm:p-4 rounded-xl border border-dossier-border bg-dossier-bg transition-all">
+                        <div class="text-[10px] font-mono text-emerald-400 font-bold mb-1">NAS ACC. NO. 001415 & 000224</div>
+                        <div class="font-bold text-white text-sm">Paul Abisheganaden & Mahmud Awang</div>
+                        <div class="text-xs text-slate-400 mt-0.5">Japanisation & Varied Views</div>
+                    </button>
+
+                    <button type="button" onclick="selectCharacter('leekiplin')" id="char-btn-leekiplin" class="char-btn min-h-[68px] text-left p-3.5 sm:p-4 rounded-xl border border-dossier-border bg-dossier-bg transition-all">
+                        <div class="text-[10px] font-mono text-sky-400 font-bold mb-1">NAS ACC. NO. 000016 & 000159</div>
+                        <div class="font-bold text-white text-sm">Lee Kip Lin & Dr C.G. Thevathasan</div>
+                        <div class="text-xs text-slate-400 mt-0.5">Fall of British Myth & Reflections</div>
+                    </button>
+                </div>
+
+                <div class="mt-5 bg-dossier-bg border border-dossier-border rounded-2xl p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-5 space-y-2.5">
+                        <div class="text-xs font-mono text-slate-400 uppercase font-bold mb-2">Select Archival Recording Excerpt:</div>
+                        <div id="interview-questions" class="space-y-2.5"></div>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-dossier-card border border-dossier-border rounded-xl p-4 sm:p-5 flex flex-col justify-between min-h-[240px]">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-dossier-border pb-3 mb-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                                    <span id="interview-speaker" class="font-mono text-xs font-bold text-white uppercase">INTERVIEWEE: FOONG FOOK KAY</span>
+                                </div>
+                                <span id="interview-accession" class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">NAS ACCESSION NO. 003506/07/01</span>
+                            </div>
+                            <div id="interview-q-display" class="text-xs font-mono text-rose-400 mb-2">
+                                Topic: Operation Sook Ching Screenings (February 1942)
+                            </div>
+                            <blockquote id="interview-answer" class="text-sm sm:text-base text-slate-200 leading-relaxed italic border-l-2 border-rose-500 pl-3.5 py-1">
+                                "My father and two uncles were required to report to some registration centre – I don't know whether [it was] a police station or what, I'm not so sure. Three of them went and only two came back."
+                            </blockquote>
+                        </div>
+                        <div id="interview-takeaway" class="mt-5 pt-3 border-t border-dossier-border text-xs text-slate-400 flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2 leading-relaxed">
+                            <span class="text-amber-400 font-bold shrink-0">ARCHIVAL CONTEXT:</span>
+                            <span>Recorded 20 April 2010 (National Archives of Singapore). Illustrates how families experienced sudden, unexplained disappearances during the Sook Ching screenings.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 6: MOE SOURCE-BASED CASE STUDY (SBCS) SKILLS LAB              -->
+        <!-- ===================================================================== -->
+        <section id="tab-sbcs" class="tab-content hidden space-y-5">
+            <div class="bg-dossier-card border border-dossier-border rounded-2xl p-4 sm:p-8 shadow-xl">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-dossier-border pb-4 mb-5">
+                    <div>
+                        <span class="text-xs font-mono text-teal-400 uppercase tracking-widest font-bold">Module 06 // MOE Historical Investigation & SBCS Lab</span>
+                        <h2 class="text-xl sm:text-3xl font-extrabold text-white mt-1">Source-Based Case Study Practice (NAS Sources)</h2>
+                        <p class="text-slate-300 text-xs sm:text-base mt-1 max-w-3xl leading-relaxed">
+                            Examine two verbatim <strong class="text-white">National Archives of Singapore (NAS) Oral History transcripts</strong> showing contrasting perspectives on Japanese rule, then practise MOE-style <em>Inference</em> and <em>Comparison</em> questions.
+                        </p>
+                    </div>
+                    <div class="px-3 py-1.5 bg-teal-950/40 border border-teal-500/30 rounded-xl text-[11px] font-mono text-teal-300 shrink-0">
+                        SKILLS TESTED: INFERENCE & COMPARISON
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mb-6">
+                    <div class="bg-dossier-bg border border-slate-700 rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-1 bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded text-xs font-mono font-bold">SOURCE A</span>
+                                <span class="text-xs font-mono text-slate-400">NAS Acc. No. 000224/32/06 (1982)</span>
+                            </div>
+                            <p class="text-xs text-slate-400 italic mb-3">
+                                Verbatim excerpt from an oral history interview with <strong class="text-slate-200">Mahmud Awang</strong>, recorded by the National Archives of Singapore on 30 October 1982 (translated from Malay).
+                            </p>
+                            <blockquote class="bg-dossier-card border-l-4 border-amber-500 p-3.5 sm:p-4 rounded-r-lg text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                "Unlike the… the Westerners, like the Americans or the British, who would conceal any knowledge that they felt should not be imparted to others, other than their own people… the Japanese did not mind teaching us, so that the people of this land could learn how to maintain a plane, how to maintain a ship, how to do certain things…."
+                            </blockquote>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-dossier-border text-[11px] font-mono text-slate-400 break-words">
+                            PROVENANCE: Oral History Centre, National Archives of Singapore (Interviewer: Mohd Yussoff Ahmad, Reel 6, pp. 53–54).
+                        </div>
+                    </div>
+
+                    <div class="bg-dossier-bg border border-slate-700 rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-1 bg-rose-500/20 text-rose-300 border border-rose-500/30 rounded text-xs font-mono font-bold">SOURCE B</span>
+                                <span class="text-xs font-mono text-slate-400">NAS Acc. No. 000601/05/02 (1985)</span>
+                            </div>
+                            <p class="text-xs text-slate-400 italic mb-3">
+                                Verbatim excerpt from an oral history interview with <strong class="text-slate-200">Ismail bin Zain</strong>, recorded by the National Archives of Singapore on 5 September 1985.
+                            </p>
+                            <blockquote class="bg-dossier-card border-l-4 border-rose-500 p-3.5 sm:p-4 rounded-r-lg text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                "The rice ration we get from our shop was hardly sufficient for our requirement… We chopped the tapioca into small pieces, combined it with the rice and used it as rice… We all were thin, skinny, sickly… Very hard life. I tell you honestly, not worth living during Japanese time. Better to die than to live. Another year… if the Japanese were here, I think a lot of people would have died from malnutrition."
+                            </blockquote>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-dossier-border text-[11px] font-mono text-slate-400 break-words">
+                            PROVENANCE: Oral History Centre, National Archives of Singapore (Interviewer: Tan Beng Luan, Reel 2, p. 23).
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+                    <div class="bg-dossier-bg border border-dossier-border rounded-xl p-4 sm:p-5 space-y-3">
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 class="font-bold text-white text-sm sm:text-base">
+                                SBCS Q1 (Inference): Study Source A. What can you infer about Mahmud Awang's view of Japanese rule compared to British rule? Explain your answer. [5m]
+                            </h3>
+                            <span class="px-2 py-0.5 bg-teal-950 text-teal-400 border border-teal-500/30 rounded text-[11px] font-mono shrink-0">5 Marks</span>
+                        </div>
+                        <label for="sbcs-input-1" class="sr-only">Write your SBCS Q1 Inference answer</label>
+                        <textarea id="sbcs-input-1" rows="4" placeholder="Use I-E-E + Contextual Knowledge:&#10;[Inference] I can infer that Mahmud Awang viewed the Japanese as...&#10;[Evidence] Source A states '...'&#10;[Contextual Knowledge] This is supported by the historical context where..." 
+                            class="w-full bg-dossier-card border border-dossier-border rounded-lg p-3 text-base sm:text-sm text-slate-200 focus:outline-none focus:border-teal-500"></textarea>
+                        
+                        <button type="button" onclick="toggleEssayScheme('sbcs-ans-1', this)" aria-expanded="false" aria-controls="sbcs-ans-1" class="min-h-[44px] px-4 py-2 bg-teal-600 hover:bg-teal-500 active:scale-95 text-white text-xs font-bold rounded-lg transition">
+                            Reveal LORMS Marking Scheme (L1–L3)
+                        </button>
+
+                        <div id="sbcs-ans-1" class="hidden mt-3 p-4 bg-dossier-card border border-teal-500/30 rounded-lg text-xs sm:text-sm text-slate-300 space-y-2 leading-relaxed">
+                            <div class="text-teal-400 font-mono font-bold">MOE LORMS Rubrics (Inference — 5 Marks):</div>
+                            <p><strong class="text-white">L1 [1m] Listing or copy evidence from the source:</strong> Lifts or copies details directly from Source A without making a valid inference (e.g., <em>"The Japanese taught locals how to maintain a plane and ship"</em>).</p>
+                            <p><strong class="text-white">L2 [3–4m] 1–2 inferences with supporting evidences:</strong> Makes 1 valid inference supported with evidence from Source A (3m) or 2 valid inferences supported with evidence from Source A (4m), without contextual explanation.</p>
+                            <p><strong class="text-emerald-400">L3 [5m] Inference with evidence explained using contextual knowledge:</strong>
+                                <br>• <strong>[Inference & Evidence]</strong> I can infer that Mahmud Awang viewed Japanese rule positively because it gave locals technical opportunities that British colonial rule had denied them. Source A states that unlike Westerners who would <em>"conceal any knowledge... other than their own people"</em>, the Japanese <em>"did not mind teaching us, so that the people of this land could learn how to maintain a plane, how to maintain a ship"</em>.
+                                <br>• <strong>[Contextual Knowledge]</strong> This aligns with the historical context of colonial Singapore, where senior technical, administrative, and engineering positions were largely reserved for Europeans under British rule, whereas during the Japanese Occupation, wartime manpower shortages and Japan's <em>"Asia for Asians"</em> policy led the Japanese military administration to train local Malays and Asians in technical and administrative roles.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-dossier-bg border border-dossier-border rounded-xl p-4 sm:p-5 space-y-3">
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 class="font-bold text-white text-sm sm:text-base">
+                                SBCS Q2 (Comparison): Study Sources A and B. How far do these two sources agree about the impact of the Japanese Occupation on locals? Explain your answer. [6m]
+                            </h3>
+                            <span class="px-2 py-0.5 bg-teal-950 text-teal-400 border border-teal-500/30 rounded text-[11px] font-mono shrink-0">6 Marks</span>
+                        </div>
+                        <label for="sbcs-input-2" class="sr-only">Write your SBCS Q2 Comparison answer</label>
+                        <textarea id="sbcs-input-2" rows="4" placeholder="Use Basis of Comparison (BOC) & Purpose:&#10;[Similarity - Content] Both sources agree in terms of...&#10;[Difference - Content] However, they differ in terms of...&#10;[Purpose - L4] Both sources also differ/agree in their purpose as..." 
+                            class="w-full bg-dossier-card border border-dossier-border rounded-lg p-3 text-base sm:text-sm text-slate-200 focus:outline-none focus:border-teal-500"></textarea>
+                        
+                        <button type="button" onclick="toggleEssayScheme('sbcs-ans-2', this)" aria-expanded="false" aria-controls="sbcs-ans-2" class="min-h-[44px] px-4 py-2 bg-teal-600 hover:bg-teal-500 active:scale-95 text-white text-xs font-bold rounded-lg transition">
+                            Reveal LORMS Marking Scheme (L1–L4)
+                        </button>
+
+                        <div id="sbcs-ans-2" class="hidden mt-3 p-4 bg-dossier-card border border-teal-500/30 rounded-lg text-xs sm:text-sm text-slate-300 space-y-2 leading-relaxed">
+                            <div class="text-teal-400 font-mono font-bold">MOE LORMS Rubrics (Comparison — 6 Marks):</div>
+                            <p><strong class="text-white">L1 (1–2m) Listing or Mismatch; No BOC:</strong> Summarises Source A and/or Source B without a valid Basis of Comparison (BOC), or compares mismatched points.</p>
+                            <p><strong class="text-white">L2 (3–4m) One Comparison (Similarity OR Difference in Content):</strong> Explains either a valid similarity OR a valid difference in content using a clear Basis of Comparison and supporting evidence.</p>
+                            <p><strong class="text-emerald-400">L3 (5m) Both Similarity AND Difference (Content), OR Purpose Only:</strong>
+                                <br>• <em>Similarity (BOC: Impact on daily life):</em> Both sources agree that the Japanese Occupation brought major changes to the daily lives of people in Singapore (Source A describes locals learning new technical skills like maintaining planes and ships, while Source B describes drastic changes to their diet by mixing tapioca with rice).
+                                <br>• <em>Difference (BOC: Nature of impact / Well-being of locals):</em> However, they differ on whether the impact was beneficial or harmful. Source A portrays Japanese rule positively as empowering locals with technical knowledge (<em>"did not mind teaching us"</em>), whereas Source B portrays it as an unbearable struggle for survival marked by severe malnutrition (<em>"not worth living during Japanese time. Better to die than to live"</em>).
+                            </p>
+                            <p><strong class="text-amber-300">L4 (6m) Similarity AND Difference with Purpose:</strong> Achieves L3 (both similarity and difference in content) AND compares the purpose of the interviewees/sources (e.g., both interviewees were sharing personal wartime memories with the National Archives of Singapore to preserve historical records for future generations, yet Mahmud Awang aimed to highlight how Japanese technical training broke Western monopoly over skills, whereas Ismail bin Zain aimed to convey the extreme suffering and deprivation endured by ordinary families).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 7: ASSESSMENT & SEQ ESSAY SCAFFOLDS                           -->
+        <!-- ===================================================================== -->
+        <section id="tab-assessment" class="tab-content hidden space-y-5">
+            <div class="bg-dossier-card border border-dossier-border rounded-2xl p-4 sm:p-8 shadow-xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-dossier-border pb-4 mb-5">
+                    <div>
+                        <span class="text-xs font-mono text-rose-400 uppercase tracking-widest font-bold">Module 07 // Assessment for Learning (AfL)</span>
+                        <h2 class="text-xl sm:text-3xl font-extrabold text-white mt-1">Knowledge Check & Structured Essay (SEQ) Practice</h2>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span id="quiz-score-badge" class="px-3 py-2 bg-slate-800 border border-slate-600 rounded-lg text-xs font-mono font-bold text-white">Score: 0 / 6</span>
+                        <button type="button" onclick="resetQuiz()" class="min-h-[44px] px-4 py-2 bg-rose-600 hover:bg-rose-500 active:scale-95 text-white rounded-lg text-xs font-bold transition">Reset</button>
+                    </div>
+                </div>
+
+                <div id="quiz-final-msg" class="text-xs font-mono text-emerald-400 font-bold mb-4"></div>
+
+                <!-- MCQ Grid -->
+                <div id="quiz-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6"></div>
+
+                <!-- Structured Essay Question (SEQ) Practice -->
+                <div class="bg-dossier-bg border border-dossier-border rounded-xl p-4 sm:p-5 space-y-3">
+                    <div class="flex flex-col sm:flex-row justify-between items-start gap-2">
+                        <h3 class="font-bold text-white text-sm sm:text-base">
+                            SEQ Practice (10 Marks): Why were the Japanese able to maintain control over Singapore from 1942 to 1945? Explain your answer.
+                        </h3>
+                        <span class="px-2 py-0.5 bg-rose-950 text-rose-400 border border-rose-500/30 rounded text-[11px] font-mono shrink-0">10 Marks (3 Factors)</span>
+                    </div>
+                    <p class="text-xs font-mono text-slate-400">
+                        Note: Lower Sec MOE SEQ "Why" questions require <strong class="text-slate-200">2 factors for 8 marks</strong> or <strong class="text-slate-200">3 factors for 10 marks</strong>.
+                    </p>
+                    <label for="seq-input-1" class="sr-only">Write your SEQ P-E-E-L essay plan</label>
+                    <textarea id="seq-input-1" rows="6" placeholder="Plan 3 P-E-E-L paragraphs (8m = 2 factors | 10m = 3 factors):&#10;[Factor 1 - Use of Fear]: Point + Example (Operation Sook Ching, Kempeitai torture) + Elaboration & Link to why they maintained control...&#10;[Factor 2 - Use of Propaganda]: Point + Example ('Asia for Asians', Syonan Shimbun) + Elaboration & Link to why they maintained control...&#10;[Factor 3 - Cultural Japanisation / Control of Resources]: Point + Example (Nippon-go in schools, Peace Living Certificates) + Elaboration & Link to why they maintained control..." 
+                        class="w-full bg-dossier-card border border-dossier-border rounded-lg p-3 text-base sm:text-sm text-slate-200 focus:outline-none focus:border-rose-500"></textarea>
+                    
+                    <button type="button" onclick="toggleEssayScheme('seq-ans-1', this)" aria-expanded="false" aria-controls="seq-ans-1" class="min-h-[44px] px-4 py-2 bg-rose-600 hover:bg-rose-500 active:scale-95 text-white text-xs font-bold rounded-lg transition">
+                        Reveal SEQ L1–L4 Marking Guide
+                    </button>
+
+                    <div id="seq-ans-1" class="hidden mt-3 p-4 bg-dossier-card border border-rose-500/30 rounded-lg text-xs sm:text-sm text-slate-300 space-y-2 leading-relaxed">
+                        <div class="text-rose-400 font-mono font-bold">MOE Lower Sec SEQ LORMS Guide (8m: 2 Factors | 10m: 3 Factors):</div>
+                        <p><strong class="text-white">L1 [1–2m] Listing or details only:</strong> Lists or describes methods of Japanese rule (e.g., Sook Ching, Kempeitai, Nippon-go) without a clear P-E-E-L explanation.</p>
+                        <p><strong class="text-white">L2 [3–4m] One Factor (P-E-E-L):</strong> Point for one factor, with relevant example, elaboration, and explanation linking to why the Japanese maintained control.</p>
+                        <p><strong class="text-emerald-400">L3 [5–8m] Two Factors (P-E-E-L):</strong> Explains <strong>2 factors</strong> (e.g., <em>Factor 1: Use of Fear</em> via Operation Sook Ching & Kempeitai torture + <em>Factor 2: Use of Propaganda</em> via "Asia for Asians" and <em>Syonan Shimbun</em>) with clear examples, elaboration, and explanation linking back to the question.</p>
+                        <p><strong class="text-amber-300">L4 [9–10m] Three Factors (P-E-E-L):</strong> Explains <strong>3 factors</strong> (e.g., <em>Use of Fear</em> + <em>Use of Propaganda</em> + <em>Cultural Japanisation / Rationing Control</em> such as teaching Nippon-go in schools and controlling food via Peace Living Certificates), each structured with a clear Point, Example, Elaboration, and Link to why control was maintained.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Sticky Mobile Quick-Jump Dock (Always accessible at thumb level on phones) -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-dossier-bg/95 backdrop-blur-md border-t border-dossier-border px-1.5 py-1.5" aria-label="Mobile Quick Module Bar">
+        <div class="grid grid-cols-7 gap-1 max-w-xl mx-auto">
+            <button type="button" onclick="switchTab('control', true)" data-tab="control" class="nav-btn tab-active min-h-[44px] rounded-lg border border-transparent flex flex-col items-center justify-center text-[10px] font-mono font-bold leading-tight">
+                <span class="text-amber-400">01</span>
+                <span>Fear</span>
+            </button>
+            <button type="button" onclick="switchTab('daily', true)" data-tab="daily" class="nav-btn text-slate-300 min-h-[44px] rounded-lg border border-transparent flex flex-col items-center justify-center text-[10px] font-mono font-bold leading-tight">
+                <span class="text-amber-400">02</span>
+                <span>Life</span>
+            </button>
+            <button type="button" onclick="switchTab('responses', true)" data-tab="responses" class="nav-btn text-slate-300 min-h-[44px] rounded-lg border border-transparent flex flex-col items-center justify-center text-[10px] font-mono font-bold leading-tight">
+                <span class="text-amber-400">03</span>
+                <span>Choice</span>
+            </button>
+            <button type="button" onclick="switchTab('aftermath', true)" data-tab="aftermath" class="nav-btn text-slate-300 min-h-[44px] rounded-lg border border-transparent flex flex-col items-center justify-center text-[10px] font-mono font-bold leading-tight">
+                <span class="text-amber-400">04</span>
+                <span>1945</span>
+            </button>
+            <button type="button" onclick="switchTab('interviews', true)" data-tab="interviews" class="nav-btn text-slate-300 min-h-[44px] rounded-lg border border-transparent flex flex-col items-center justify-center text-[10px] font-mono font-bold leading-tight">
+                <span class="text-amber-400">05</span>
+                <span>NAS</span>
+            </button>
+            <button type="button" onclick="switchTab('sbcs', true)" data-tab="sbcs" class="nav-btn text-slate-300 min-h-[44px] rounded-lg border border-transparent flex flex-col items-center justify-center text-[10px] font-mono font-bold leading-tight">
+                <span class="text-amber-400">06</span>
+                <span>SBCS</span>
+            </button>
+            <button type="button" onclick="switchTab('assessment', true)" data-tab="assessment" class="nav-btn text-slate-300 min-h-[44px] rounded-lg border border-transparent flex flex-col items-center justify-center text-[10px] font-mono font-bold leading-tight">
+                <span class="text-amber-400">07</span>
+                <span>Quiz</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="border-t border-dossier-border bg-dossier-bg/90 py-6 px-4 text-center font-mono space-y-2">
+        <div class="text-sm sm:text-base font-bold text-amber-400 tracking-wide">
+            To God Be the Glory, The Best is Yet to Be!
+        </div>
+        <div class="text-xs text-slate-300">
+            MOE Lower Secondary History Teaching Resource // Primary Oral History Excerpts courtesy of the National Archives of Singapore (NAS)
+        </div>
+        <div class="text-[11px] text-slate-400">
+            Technical Note: External styling (Tailwind CSS CDN) and typography (Google Fonts) require an active internet connection to render properly.
+        </div>
+    </footer>
+
+    <script>
+        // 0. Toggle Teacher Classroom Guide Drawer
+        function toggleTeacherGuide() {
+            const drawer = document.getElementById('teacher-guide-drawer');
+            if (!drawer) return;
+            const isHidden = drawer.classList.toggle('hidden');
+            document.querySelectorAll('.teacher-toggle-btn').forEach(btn => {
+                btn.setAttribute('aria-expanded', String(!isHidden));
+            });
+            if (!isHidden) {
+                drawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // 1. Tab Switching Logic (Synchronises top nav and mobile bottom dock)
+        function switchTab(tabId, scrollToContent) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tabId);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.getAttribute('data-tab') === tabId) {
+                    btn.classList.add('tab-active');
+                    btn.classList.remove('text-slate-300');
+                } else {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('text-slate-300');
+                }
+            });
+
+            if (scrollToContent) {
+                const mainEl = document.getElementById('main-content');
+                if (mainEl) mainEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // 2. Hyperinflation Price Simulator Data
+        const priceTimeline = [
+            {
+                label: "Dec 1941 (Pre-War)",
+                rice: "$0.06",
+                sugar: "$0.08",
+                egg: "$0.03",
+                pork: "$0.48",
+                note: "Straits Dollar (Stable)",
+                noteColor: "text-emerald-400",
+                context: "<strong>Economic Status (Dec 1941):</strong> Before the war, Singapore's port thrived. Basic food items cost only a few cents in British Straits Dollars, and supplies were abundant."
+            },
+            {
+                label: "Mid 1942 (Early Occupation)",
+                rice: "$0.50",
+                sugar: "$0.65",
+                egg: "$0.15",
+                pork: "$1.80",
+                note: "Banana Notes Introduced",
+                noteColor: "text-amber-400",
+                context: "<strong>Economic Status (Mid 1942):</strong> Shipping lanes were disrupted. Rationing began via Peace Living Certificates, and Japanese 'Banana Money' replaced Straits Dollars."
+            },
+            {
+                label: "1943 (Tightening Rationing)",
+                rice: "$2.50",
+                sugar: "$3.80",
+                egg: "$0.80",
+                pork: "$8.50",
+                note: "Black Market Rising",
+                noteColor: "text-amber-400",
+                context: "<strong>Economic Status (1943):</strong> Official rice rations shrank drastically. Families turned to planting tapioca and sweet potatoes, while black market prices climbed rapidly."
+            },
+            {
+                label: "1944 (Severe Shortages)",
+                rice: "$18.00",
+                sugar: "$25.00",
+                egg: "$4.50",
+                pork: "$45.00",
+                note: "Rampant Printing of Notes",
+                noteColor: "text-rose-400",
+                context: "<strong>Economic Status (1944):</strong> Allied submarines sank Japanese supply ships. The Japanese printed millions of unnumbered Banana notes, causing currency value to plummet."
+            },
+            {
+                label: "Aug 1945 (Hyperinflation)",
+                rice: "$75.00+",
+                sugar: "$120.00+",
+                egg: "$15.00+",
+                pork: "$280.00+",
+                note: "Currency Virtually Worthless",
+                noteColor: "text-rose-500 font-bold",
+                context: "<strong>Economic Status (Aug 1945):</strong> Total hyperinflation. People carried bags of Banana notes just to buy basic meals. When Britain returned in Sept 1945, Banana notes were declared completely worthless."
+            }
+        ];
+
+        function setSliderYear(index) {
+            const slider = document.getElementById('price-slider');
+            if (slider) slider.value = index;
+            updatePrices(index);
+        }
+
+        function updatePrices(index) {
+            const idx = Number(index);
+            const data = priceTimeline[idx] || priceTimeline[0];
+            document.getElementById('year-display').textContent = data.label;
+            document.getElementById('price-rice').textContent = data.rice;
+            document.getElementById('price-sugar').textContent = data.sugar;
+            document.getElementById('price-egg').textContent = data.egg;
+            document.getElementById('price-pork').textContent = data.pork;
+
+            ['rice', 'sugar', 'egg', 'pork'].forEach(item => {
+                const el = document.getElementById('note-' + item);
+                el.textContent = data.note;
+                el.className = `text-[11px] mt-1 ${data.noteColor}`;
+            });
+
+            document.querySelectorAll('.year-step-btn').forEach((btn, bIdx) => {
+                if (bIdx === idx) {
+                    btn.className = "year-step-btn min-h-[44px] px-1 py-2 rounded-lg bg-amber-500/25 border border-amber-500 text-amber-300 font-mono text-xs font-bold transition";
+                } else {
+                    btn.className = "year-step-btn min-h-[44px] px-1 py-2 rounded-lg bg-dossier-card border border-dossier-border text-slate-300 font-mono text-xs font-bold transition";
+                }
+            });
+
+            document.getElementById('economy-context').innerHTML = data.context;
+        }
+
+        // 3. Authentic National Archives of Singapore (NAS) Oral History Excerpts
+        const characters = {
+            foong: {
+                name: "FOONG FOOK KAY & NEOH TEIK HONG",
+                activeBorder: "border-2 border-rose-500 bg-rose-950/20",
+                quoteBorder: "border-l-2 border-rose-500",
+                qa: [
+                    {
+                        speaker: "FOONG FOOK KAY (MAJOR, RET.)",
+                        accession: "NAS ACCESSION NO. 003506/07/01",
+                        topic: "Operation Sook Ching Screenings (Feb 1942)",
+                        q: "What happened when Chinese men were summoned to registration centres?",
+                        a: "My father and two uncles were required to report to some registration centre – I don't know whether [it was] a police station or what, I'm not so sure. Three of them went and only two came back.",
+                        note: "Interviewer: Mark Wong Wei Wen, recorded 20 April 2010 (National Archives of Singapore). Shows the sudden, unexplained disappearance of family members during the Sook Ching screenings."
+                    },
+                    {
+                        speaker: "NEOH TEIK HONG",
+                        accession: "NAS ACCESSION NO. 000107/04/01 (PP. 7–8)",
+                        topic: "Rule by Fear & Public Displays of Severed Heads",
+                        q: "How did the Japanese military deter looting and disobedience in the first weeks?",
+                        a: "When the Japanese came in, during the first fortnight, they beheaded eight people and their heads were put into iron cages and hung up at eight different places and notices were put out beside the heads that 'These eight people were beheaded because they disobey the law of the Imperial Japanese Army'… The notice spelled out that if anyone caught in the act would be given the same treatment.",
+                        note: "Interviewer: Tan Beng Luan, recorded 24 October 1984 (National Archives of Singapore). First-hand evidence of how public executions were used to instil immediate terror."
+                    }
+                ]
+            },
+            ismail: {
+                name: "ISMAIL BIN ZAIN & CHU SHUEN CHOO",
+                activeBorder: "border-2 border-amber-500 bg-amber-950/20",
+                quoteBorder: "border-l-2 border-amber-500",
+                qa: [
+                    {
+                        speaker: "ISMAIL BIN ZAIN",
+                        accession: "NAS ACCESSION NO. 000601/05/02 (P. 23)",
+                        topic: "Rice Rationing, Tapioca & Malnutrition",
+                        q: "How severe were food shortages and malnutrition during the Occupation?",
+                        a: "The rice ration we get from our shop was hardly sufficient for our requirement… We chopped the tapioca into small pieces, combined it with the rice and used it as rice… We all were thin, skinny, sickly… Very hard life. I tell you honestly, not worth living during Japanese time. Better to die than to live. Another year… if the Japanese were here, I think a lot of people would have died from malnutrition.",
+                        note: "Interviewer: Tan Beng Luan, recorded 5 September 1985 (National Archives of Singapore). Highlights how families mixed tapioca with scarce rice and suffered severe malnutrition."
+                    },
+                    {
+                        speaker: "CHU SHUEN CHOO",
+                        accession: "NAS ACCESSION NO. 000419 (SYONAN YEARS)",
+                        topic: "Living Under Surveillance & The Black Market",
+                        q: "What risks did locals face when buying food or medicine from the black market?",
+                        a: "Things like food or medicines bought from the black market had to be hidden carefully, otherwise you will be queried 'where did you get this?' and then you will get into trouble.",
+                        note: "National Archives of Singapore Oral History Collection (Japanese Occupation of Singapore project). Demonstrates how strict Japanese rationing and Kempeitai surveillance forced trade underground."
+                    }
+                ]
+            },
+            paul: {
+                name: "PAUL ABISHEGANADEN & MAHMUD AWANG",
+                activeBorder: "border-2 border-emerald-500 bg-emerald-950/20",
+                quoteBorder: "border-l-2 border-emerald-500",
+                qa: [
+                    {
+                        speaker: "PAUL ABISHEGANADEN",
+                        accession: "NAS ACCESSION NO. 001415/48/13 (PP. 166–168)",
+                        topic: "Cultural Japanisation in Schools",
+                        q: "How did the Japanese authorities use music and education to influence students?",
+                        a: "Every term about two or three songs will be sent out to the schools and it was our job to ensure that the schools were learning these songs… They were mostly military war songs, marching songs, Japanese patriotic songs… Of course, many of us did not know the meanings of those words at that time… The policy was partly to propagate Japanese culture and propaganda through the use of songs.",
+                        note: "Interviewer: Jesley Chua Chee Huan, recorded 23 February 1994 (National Archives of Singapore). Shows how Japanese patriotic songs were used in schools to promote cultural assimilation."
+                    },
+                    {
+                        speaker: "MAHMUD AWANG",
+                        accession: "NAS ACCESSION NO. 000224/32/06 (PP. 53–54)",
+                        topic: "Contrasting Perspective: Technical Training",
+                        q: "Why did some locals view Japanese technical training differently from British rule?",
+                        a: "Unlike the… the Westerners, like the Americans or the British, who would conceal any knowledge that they felt should not be imparted to others, other than their own people… the Japanese did not mind teaching us, so that the people of this land could learn how to maintain a plane, how to maintain a ship, how to do certain things….",
+                        note: "Interviewer: Mohd Yussoff Ahmad, recorded 30 October 1982 (translated from Malay, NAS). Illustrates historical diversity—not all locals had identical experiences under Japanese administration."
+                    }
+                ]
+            },
+            leekiplin: {
+                name: "LEE KIP LIN & DR C.G. THEVATHASAN",
+                activeBorder: "border-2 border-sky-500 bg-sky-950/20",
+                quoteBorder: "border-l-2 border-sky-500",
+                qa: [
+                    {
+                        speaker: "LEE KIP LIN",
+                        accession: "NAS ACCESSION NO. 000016 (REEL 13, 8 JUNE 1984)",
+                        topic: "Shattering the Myth of 'Impregnable' British Rule",
+                        q: "What did people in Singapore believe about British defence before February 1942?",
+                        a: "The British left us with the impression that Singapore was impregnable … no one thought for a moment that the Japanese would really attack. We thought that it was just a bluff.",
+                        note: "Recorded 8 June 1984 (National Archives of Singapore). Explains why Britain's sudden surrender on 15 Feb 1942 caused a profound shock and political awakening."
+                    },
+                    {
+                        speaker: "DR CHRISTOPHER GNANARETNAM THEVATHASAN",
+                        accession: "NAS ACCESSION NO. 000159 (FORMER FORD FACTORY)",
+                        topic: "Post-War Reflection on Wartime Experiences",
+                        q: "Looking back decades later, how did survivors reflect on the people they encountered?",
+                        a: "There are lots of bad things that happen in war, lots of gruesome things, lots of unhappy things … At that time, you don't distinguish. You just say, 'Ah, Japanese, all of them are like that.' But today with so many years elapsing, you look back and you can see not all of them were like that.",
+                        note: "National Archives of Singapore Oral History Collection (featured at Memories at Old Ford Factory). Encourages students to analyse hindsight, perspective, and nuance in oral history sources."
+                    }
+                ]
+            }
+        };
+
+        function selectCharacter(charKey) {
+            const char = characters[charKey];
+            if (!char) return;
+
+            document.querySelectorAll('.char-btn').forEach(btn => {
+                btn.className = "char-btn min-h-[68px] text-left p-3.5 sm:p-4 rounded-xl border border-dossier-border bg-dossier-bg transition-all";
+            });
+            const activeBtn = document.getElementById('char-btn-' + charKey);
+            if (activeBtn) {
+                activeBtn.className = `char-btn min-h-[68px] text-left p-3.5 sm:p-4 rounded-xl transition-all ${char.activeBorder}`;
+            }
+
+            const qContainer = document.getElementById('interview-questions');
+            qContainer.innerHTML = '';
+            char.qa.forEach((item, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `w-full min-h-[48px] text-left p-3 rounded-lg border text-xs sm:text-sm font-medium transition-all ${idx === 0 ? 'bg-slate-800 border-slate-500 text-white' : 'bg-dossier-card border-dossier-border text-slate-300'}`;
+                btn.textContent = `${idx + 1}. ${item.q}`;
+                btn.onclick = () => showInterviewAnswer(charKey, idx, btn);
+                qContainer.appendChild(btn);
+            });
+
+            showInterviewAnswer(charKey, 0, qContainer.firstChild);
+        }
+
+        function showInterviewAnswer(charKey, idx, clickedBtn) {
+            const char = characters[charKey];
+            const item = char.qa[idx];
+
+            document.querySelectorAll('#interview-questions button').forEach(b => {
+                b.className = "w-full min-h-[48px] text-left p-3 rounded-lg border text-xs sm:text-sm font-medium transition-all bg-dossier-card border-dossier-border text-slate-300";
+            });
+            if (clickedBtn) {
+                clickedBtn.className = "w-full min-h-[48px] text-left p-3 rounded-lg border text-xs sm:text-sm font-medium transition-all bg-slate-800 border-slate-500 text-white";
+            }
+
+            document.getElementById('interview-speaker').textContent = `INTERVIEWEE: ${item.speaker}`;
+            document.getElementById('interview-accession').textContent = item.accession;
+            document.getElementById('interview-q-display').textContent = `Topic: ${item.topic}`;
+            const answerEl = document.getElementById('interview-answer');
+            answerEl.textContent = `"${item.a}"`;
+            answerEl.className = `text-sm sm:text-base text-slate-200 leading-relaxed italic pl-3.5 py-1 ${char.quoteBorder}`;
+            document.getElementById('interview-takeaway').innerHTML = `<span class="text-amber-400 font-bold shrink-0">ARCHIVAL CONTEXT:</span><span>${item.note}</span>`;
+        }
+
+        // 4. MCQ Quiz Data & Logic
+        const quizQuestions = [
+            {
+                q: "1. Why did the Japanese launch Operation Sook Ching in February 1942?",
+                options: [
+                    "To recruit Chinese men into the Imperial Japanese Army",
+                    "To eliminate suspected anti-Japanese elements among the Chinese community",
+                    "To distribute free food rations to unemployed workers",
+                    "To train local teachers in the Japanese language"
+                ],
+                answer: 1,
+                explanation: "Correct! The Japanese suspected the Chinese of being anti-Japanese because many had supported China's war effort against Japan and fought in Dalforce."
+            },
+            {
+                q: "2. How did the Kempeitai maintain control over the local population?",
+                options: [
+                    "By holding free democratic elections every year",
+                    "By lowering taxes and abolishing food rationing",
+                    "Through a network of informers, brutal torture, and public displays of severed heads",
+                    "By encouraging locals to listen to British BBC broadcasts"
+                ],
+                answer: 2,
+                explanation: "Correct! The Kempeitai created extreme paranoia using paid informants, torture at centres like the YMCA, and public executions."
+            },
+            {
+                q: "3. Which propaganda slogan did Japan use to win the support of Asians?",
+                options: [
+                    "'Britannia Rules the Waves'",
+                    "'Asia for Asians'",
+                    "'Workers of the World Unite'",
+                    "'Merdeka Forever'"
+                ],
+                answer: 1,
+                explanation: "Correct! Japan claimed to liberate Asia from Western colonial powers under the slogan 'Asia for Asians'."
+            },
+            {
+                q: "4. Why did Japanese 'Banana Money' become virtually worthless by 1945?",
+                options: [
+                    "The British banned its use in 1943",
+                    "Locals refused to touch paper money",
+                    "The Japanese printed excessive notes without serial numbers, causing hyperinflation",
+                    "It could only be used to buy luxury cars"
+                ],
+                answer: 2,
+                explanation: "Correct! Printing unlimited notes without serial numbers caused severe hyperinflation, forcing people to carry sacks of notes for basic groceries."
+            },
+            {
+                q: "5. Who was the Force 136 resistance hero tortured to death by the Kempeitai in 1944 without betraying his comrades?",
+                options: [
+                    "Lim Bo Seng",
+                    "David Marshall",
+                    "Tan Chye Cheng",
+                    "Lim Yew Hock"
+                ],
+                answer: 0,
+                explanation: "Correct! Lim Bo Seng led Force 136 intelligence operations in Malaya and died in Batu Gajah prison on 29 June 1944 after refusing to reveal information under torture."
+            },
+            {
+                q: "6. How did the Japanese Occupation affect local attitudes towards British rule after 1945?",
+                options: [
+                    "Locals became more loyal to Britain than ever before",
+                    "It sparked a political awakening as Britain's swift defeat shattered the myth of European superiority",
+                    "People wanted the Japanese military to remain in charge of Singapore",
+                    "Locals stopped caring about politics completely"
+                ],
+                answer: 1,
+                explanation: "Correct! Seeing the British defeated by an Asian power made locals realise they could not rely on colonial rulers and should govern themselves."
+            }
+        ];
+
+        let userAnswers = new Array(quizQuestions.length).fill(null);
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            quizQuestions.forEach((item, qIdx) => {
+                const card = document.createElement('div');
+                card.className = "bg-dossier-bg border border-dossier-border rounded-xl p-4 space-y-3";
+
+                const title = document.createElement('div');
+                title.className = "font-bold text-white text-sm";
+                title.textContent = item.q;
+                card.appendChild(title);
+
+                const optsDiv = document.createElement('div');
+                optsDiv.className = "space-y-2";
+
+                item.options.forEach((optText, oIdx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    const isSelected = userAnswers[qIdx] === oIdx;
+                    const isAnswered = userAnswers[qIdx] !== null;
+
+                    let btnClass = "w-full min-h-[48px] text-left p-3 rounded-lg border text-xs sm:text-sm transition-all ";
+                    if (!isAnswered) {
+                        btnClass += "bg-dossier-card border-dossier-border text-slate-300 active:scale-[0.99]";
+                    } else if (oIdx === item.answer) {
+                        btnClass += "bg-emerald-950/60 border-emerald-500 text-emerald-200 font-semibold";
+                    } else if (isSelected && oIdx !== item.answer) {
+                        btnClass += "bg-rose-950/60 border-rose-500 text-rose-200";
+                    } else {
+                        btnClass += "bg-dossier-card border-dossier-border text-slate-500 opacity-60";
+                    }
+
+                    btn.className = btnClass;
+                    btn.textContent = optText;
+                    btn.disabled = isAnswered;
+                    btn.onclick = () => selectQuizAnswer(qIdx, oIdx);
+                    optsDiv.appendChild(btn);
+                });
+
+                card.appendChild(optsDiv);
+
+                if (userAnswers[qIdx] !== null) {
+                    const exp = document.createElement('div');
+                    const isRight = userAnswers[qIdx] === item.answer;
+                    exp.className = `text-xs p-2.5 rounded-lg ${isRight ? 'bg-emerald-950/30 text-emerald-300' : 'bg-rose-950/30 text-rose-300'}`;
+                    exp.textContent = (isRight ? "✓ " : "✗ ") + item.explanation;
+                    card.appendChild(exp);
+                }
+
+                container.appendChild(card);
+            });
+
+            updateQuizScore();
+        }
+
+        function selectQuizAnswer(qIdx, oIdx) {
+            userAnswers[qIdx] = oIdx;
+            renderQuiz();
+        }
+
+        function updateQuizScore() {
+            let score = 0;
+            let answeredCount = 0;
+            userAnswers.forEach((ans, idx) => {
+                if (ans !== null) {
+                    answeredCount++;
+                    if (ans === quizQuestions[idx].answer) score++;
+                }
+            });
+            const badge = document.getElementById('quiz-score-badge');
+            if (badge) badge.textContent = `Score: ${score} / ${quizQuestions.length}`;
+            const finalMsg = document.getElementById('quiz-final-msg');
+            if (finalMsg) {
+                if (answeredCount === quizQuestions.length) {
+                    finalMsg.textContent = score >= 5 ? "EXCELLENT! Ready for Sec 2 Assessment." : "Review the modules and try again!";
+                } else {
+                    finalMsg.textContent = "";
+                }
+            }
+        }
+
+        function resetQuiz() {
+            userAnswers = new Array(quizQuestions.length).fill(null);
+            renderQuiz();
+        }
+
+        // 5. Toggle Essay & SBCS Marking Schemes
+        function toggleEssayScheme(id, btn) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const isHidden = el.classList.toggle('hidden');
+            if (btn) {
+                btn.setAttribute('aria-expanded', String(!isHidden));
+            }
+        }
+
+        // Initialize interactive components immediately and on DOMContentLoaded
+        function initApp() {
+            selectCharacter('foong');
+            renderQuiz();
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
