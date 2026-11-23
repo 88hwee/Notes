@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 7: Towards Self-Government & Public Unrest | ACS(I) History Dossier</title>
+    <!-- Tailwind CSS for modern responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        acsNavy: '#091833',
+                        acsNavyLight: '#0f2247',
+                        acsNavyCard: '#132a58',
+                        acsCrimson: '#b91c1c',
+                        acsCrimsonDark: '#991b1b',
+                        acsGold: '#eab308',
+                        acsGoldLight: '#fef08a'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #091833; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #b91c1c; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-acsNavy text-slate-100 min-h-screen flex flex-col justify-between custom-scrollbar pb-24 md:pb-12">
+
+    <!-- TOP HEADER -->
+    <header class="bg-acsNavyLight border-b border-acsCrimson/40 sticky top-0 z-40 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row justify-between items-center gap-3">
+            <div class="flex items-center space-x-3">
+                <div class="bg-acsCrimson text-acsGold font-bold px-3 py-1.5 rounded-lg text-sm border border-acsGold/30">
+                    ACS(I) SEC 2 HISTORY
+                </div>
+                <div>
+                    <h1 class="text-lg md:text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                        <span>Chapter 7: Towards Self-Government (1945–1959)</span>
+                    </h1>
+                    <p class="text-xs text-slate-300">MOE Lower Secondary History Interactive Dossier & Skills Lab</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 w-full md:w-auto justify-end">
+                <button onclick="toggleTeacherGuide()" class="bg-acsGold text-acsNavy px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-acsGoldLight transition flex items-center gap-1.5 shadow">
+                    <span>🎓 Teacher Guide</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- IN-PAGE NOTIFICATION BANNER (Replaces alert()) -->
+    <div id="toastBanner" class="hidden fixed top-16 left-1/2 transform -translate-x-1/2 z-50 bg-acsCrimson text-white px-5 py-3 rounded-xl shadow-2xl border border-acsGold text-xs md:text-sm font-bold flex items-center gap-3">
+        <span id="toastMessage"></span>
+        <button onclick="document.getElementById('toastBanner').classList.add('hidden')" class="text-acsGold hover:text-white">✕</button>
+    </div>
+
+    <!-- TEACHER GUIDE DRAWER -->
+    <div id="teacherGuideModal" class="hidden bg-acsNavyCard border-b border-acsGold/40 px-4 py-4 shadow-inner">
+        <div class="max-w-5xl mx-auto text-xs md:text-sm text-slate-200 space-y-2">
+            <div class="flex justify-between items-center font-bold text-acsGold border-b border-slate-700 pb-1">
+                <span>🎓 Teacher's Classroom Lesson Guide & Syllabus Objectives</span>
+                <button onclick="toggleTeacherGuide()" class="text-slate-400 hover:text-white font-bold px-2 py-0.5">✕ Close</button>
+            </div>
+            <p><strong>MOE Syllabus Inquiry:</strong> How did external developments and post-war hardships shape the people's responses to British rule, leading to self-government in 1959?</p>
+            <p><strong>Key Pedagogy:</strong> Use Modules 01–04 for content & problem-solution mastery, Module 05 for textbook primary sources (Sources A–F), Module 06 for SBQ/SBCS LORMS mastery (Give, Inference, Purpose, Comparison), and Module 07 for Super Mario History Quest revision.</p>
+        </div>
+    </div>
+
+    <!-- MAIN APP CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 py-6 w-full flex-grow">
+
+        <!-- DESKTOP TABS NAVIGATION -->
+        <nav class="hidden md:flex flex-wrap gap-1.5 mb-6 bg-acsNavyLight p-2 rounded-xl border border-slate-700/60 shadow">
+            <button onclick="switchTab('mod1')" id="btn-mod1" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold bg-acsCrimson text-white transition shadow">01 External & British Moves</button>
+            <button onclick="switchTab('mod2')" id="btn-mod2" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold bg-acsNavyCard text-slate-300 hover:bg-slate-800 transition">02 Problem & Solution</button>
+            <button onclick="switchTab('mod3')" id="btn-mod3" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold bg-acsNavyCard text-slate-300 hover:bg-slate-800 transition">03 1950 & 1954 Riots</button>
+            <button onclick="switchTab('mod4')" id="btn-mod4" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold bg-acsNavyCard text-slate-300 hover:bg-slate-800 transition">04 1955–1959 Self-Govt</button>
+            <button onclick="switchTab('mod5')" id="btn-mod5" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold bg-acsNavyCard text-slate-300 hover:bg-slate-800 transition">05 Key Personalities</button>
+            <button onclick="switchTab('mod6')" id="btn-mod6" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold bg-acsNavyCard text-slate-300 hover:bg-slate-800 transition">06 Textbook Sources A–F</button>
+            <button onclick="switchTab('mod7')" id="btn-mod7" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold bg-acsNavyCard text-slate-300 hover:bg-slate-800 transition">07 SBCS Skills Lab</button>
+            <button onclick="switchTab('mod8')" id="btn-mod8" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold bg-acsNavyCard text-slate-300 hover:bg-slate-800 transition">08 Super Mario Quiz</button>
+        </nav>
+
+        <!-- MODULE CONTENT AREA -->
+        <div class="bg-acsNavyLight rounded-2xl border border-slate-700/80 p-5 md:p-8 shadow-2xl">
+
+            <!-- MODULE 01: EXTERNAL EVENTS & WINNING SUPPORT -->
+            <section id="mod1" class="module-content space-y-6">
+                <div class="border-l-4 border-acsGold pl-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-acsGold">Module 01</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-white">External Events, Winning Local Support & Early Elections</h2>
+                </div>
+                <p class="text-sm md:text-base text-slate-300 leading-relaxed">
+                    When the British returned in September 1945 under the <strong>British Military Administration (BMA)</strong>, the swift fall of Singapore in 1942 had shattered the myth of British invincibility. Global shifts and severe post-war hardships transformed how people in Singapore viewed colonial rule.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2">
+                        <h3 class="font-bold text-acsGold text-sm">1. External Events Influencing Responses</h3>
+                        <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                            <li><strong>Weakening of Colonial Rule:</strong> India gained independence from Britain in 1947, Indonesia from the Netherlands in 1949, and Vietnam defeated France in 1954—inspiring locals to demand <em>Merdeka</em> (freedom).</li>
+                            <li><strong>The Cold War & 1949 China:</strong> Rivalry between the democratic USA and communist USSR intensified. In 1949, Mao Zedong's Chinese Communist Party won the Chinese Civil War, inspiring Chinese-educated youths and workers in Singapore.</li>
+                            <li><strong>The Malayan Emergency (1948–1960):</strong> Armed communist rebellion by the Malayan Communist Party (MCP) prompted strict British emergency laws and surveillance in Singapore.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2">
+                        <h3 class="font-bold text-acsGold text-sm">2. How Britain Tried to Win Local Support</h3>
+                        <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                            <li><strong>Food & Nutrition:</strong> Opened <em>People's Restaurants</em> serving affordable 35-cent meals and expanded free school feeding programmes to combat malnutrition.</li>
+                            <li><strong>Housing & Infrastructure:</strong> Accelerated <em>Singapore Improvement Trust (SIT)</em> low-cost housing projects and cleared wartime rubble to ease severe overcrowding.</li>
+                            <li><strong>Healthcare & Education:</strong> Rebuilt hospitals, launched vaccination drives, and expanded primary schooling to restore economic stability and public goodwill.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2">
+                    <h3 class="font-bold text-acsGold text-sm">3. The 1948 Legislative & 1949 Municipal Elections</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        To encourage gradual political participation, Britain introduced the <strong>1948 Legislative Council Election</strong> (where 6 out of 22 seats were elected) and the <strong>1949 Municipal Commission Election</strong> (where 18 of 27 seats were elected). However, only British subjects could vote and voters had to register themselves—resulting in low turnout (only 14,000 of 22,000 registered voters voted in 1948 out of ~960,000 residents), leaving the foreign-born Chinese majority largely excluded. The <strong>Singapore Progressive Party (SPP)</strong>, led by English-educated professionals like C. C. Tan, won 3 of the 6 elected seats in 1948 and 13 of 18 seats in 1949.
+                    </p>
+                </div>
+            </section>
+
+            <!-- MODULE 02: PROBLEM & SOLUTION + SIDE-BY-SIDE DRAG & DROP -->
+            <section id="mod2" class="module-content space-y-6 hidden">
+                <div class="border-l-4 border-acsGold pl-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-acsGold">Module 02</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-white">British Responses to Changing Local Attitudes: Problem & Solution</h2>
+                </div>
+
+                <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2">
+                    <h3 class="font-bold text-acsGold text-sm">British Dual Strategy (Control + Gradual Reform)</h3>
+                    <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                        As strikes surged during the <strong>1947 "Year of Strikes"</strong> (over 300 strikes involving 70,000 workers) and anti-colonial sentiment grew, Britain adopted a dual response: <strong>controlling radicalism</strong> (requiring trade unions to register, banning the MCP in 1948, and detaining suspects without trial under Emergency Regulations) while <strong>preparing for gradual self-government</strong> by appointing the <strong>1953 Rendel Commission</strong> to expand local political participation.
+                    </p>
+                </div>
+
+                <!-- SIDE-BY-SIDE DRAG & DROP REVISION ACTIVITY -->
+                <div class="bg-acsNavyCard p-4 md:p-5 rounded-xl border border-acsGold/40 space-y-4">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-700 pb-3">
+                        <div>
+                            <h3 class="font-bold text-acsGold text-sm md:text-base">🧩 Revision Challenge: Match Each Post-War Problem to the British Solution</h3>
+                            <p class="text-xs text-slate-300">Drag a solution from the left into its matching problem on the right (or tap a solution, then tap its matching problem on mobile).</p>
+                        </div>
+                        <button onclick="resetDragDrop()" class="bg-acsCrimson hover:bg-acsCrimsonDark text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow">
+                            ↺ Reset Activity
+                        </button>
+                    </div>
+
+                    <!-- Draggable Solutions Pool & Target Problem Drop Zones (Side-by-Side Compact Layout) -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-2 items-start">
+                        <!-- Left Column: Sticky Draggable Solutions Pool -->
+                        <div class="lg:col-span-5 lg:sticky lg:top-20 space-y-2 bg-acsNavy/60 p-3.5 rounded-xl border border-slate-700/80">
+                            <p class="text-xs font-semibold text-acsGold">1. British Solutions (Drag or Tap to Select):</p>
+                            <div id="solutionPool" class="space-y-2"></div>
+                        </div>
+
+                        <!-- Right Column: Target Problem Drop Zones -->
+                        <div class="lg:col-span-7 space-y-2">
+                            <p class="text-xs font-semibold text-red-300">2. Post-War Problems (Drop or Tap to Match):</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5" id="problemZones"></div>
+                        </div>
+                    </div>
+
+                    <div id="dndFeedback" class="hidden text-xs md:text-sm font-bold p-3 rounded-xl"></div>
+                </div>
+            </section>
+
+            <!-- MODULE 03: MARIA HERTOGH & ANTI-NS RIOTS -->
+            <section id="mod3" class="module-content space-y-6 hidden">
+                <div class="border-l-4 border-acsGold pl-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-acsGold">Module 03</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-white">Early 1950s Unrest: Maria Hertogh & Anti-NS Riots</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Maria Hertogh -->
+                    <div class="bg-acsNavyCard p-5 rounded-xl border border-slate-700 flex flex-col justify-between gap-4">
+                        <div class="space-y-2">
+                            <span class="text-[11px] font-bold uppercase text-acsGold">December 1950</span>
+                            <h3 class="font-bold text-white text-base">1. Maria Hertogh Riots</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Maria Hertogh, born to Dutch Catholic parents, was raised as a Muslim by her foster mother Che Aminah during WWII. When the British court ruled in favour of her biological parents and placed her in a Catholic convent—followed by sensationalized newspaper photos—many Muslims felt the colonial legal system was biased against Islam. Riots erupted on 11 December 1950, leaving <strong>18 dead and 173 injured</strong>.
+                            </p>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=NACBUhcdbn4" target="_blank" class="bg-acsCrimson hover:bg-acsCrimsonDark text-white font-bold px-4 py-2 rounded-lg text-xs transition shadow text-center">
+                            ▶ Watch Maria Hertogh Riots Video
+                        </a>
+                    </div>
+
+                    <!-- Anti-NS -->
+                    <div class="bg-acsNavyCard p-5 rounded-xl border border-slate-700 flex flex-col justify-between gap-4">
+                        <div class="space-y-2">
+                            <span class="text-[11px] font-bold uppercase text-acsGold">May 1954</span>
+                            <h3 class="font-bold text-white text-base">2. Anti-National Service Riots</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Under the 1953 National Service Ordinance, males aged 18–20 had to register for part-time military service. Chinese middle school students—who faced unequal funding (only 6% education budget vs 80% for English schools) and poor job prospects—refused to defend a colonial power that discriminated against them. On 13 May 1954, peaceful marches turned violent when police clashed with students, leading to the formation of the <strong>SCMSSU</strong>.
+                            </p>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=HIvoF39uzfA" target="_blank" class="bg-acsCrimson hover:bg-acsCrimsonDark text-white font-bold px-4 py-2 rounded-lg text-xs transition shadow text-center">
+                            ▶ Watch Anti-NS Riots Video
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODULE 04: 1955 ELECTIONS, HOCK LEE, MERDEKA TALKS & 1959 -->
+            <section id="mod4" class="module-content space-y-6 hidden">
+                <div class="border-l-4 border-acsGold pl-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-acsGold">Module 04</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-white">Road to Self-Government (1955–1959)</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- 1955 Election & Internal Self-Govt -->
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2">
+                        <h3 class="font-bold text-acsGold text-sm">1. 1955 Election & Limited Self-Government</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Under the <strong>Rendel Constitution</strong>, automatic voter registration expanded the electorate to 300,000, and 25 of 32 Legislative Assembly seats were elected. <strong>David Marshall's Labour Front</strong> won 10 seats and formed a coalition government as Chief Minister. However, Britain still controlled finance, law, defence, internal security, and external affairs.
+                        </p>
+                    </div>
+
+                    <!-- Hock Lee & First Merdeka Talks -->
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 flex flex-col justify-between gap-3">
+                        <div class="space-y-1.5">
+                            <h3 class="font-bold text-acsGold text-sm">2. Hock Lee Bus Riots (1955) & First Merdeka Talks (1956)</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Striking Hock Lee bus workers backed by 10,000 Chinese middle school students clashed with police in May 1955 (4 killed). Because Marshall refused to call in British troops early, Britain doubted his ability to maintain law and order—causing the <strong>1956 First Merdeka Talks</strong> in London to fail and Marshall to resign.
+                            </p>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=kbUJoh6ERyw" target="_blank" class="bg-acsCrimson hover:bg-acsCrimsonDark text-white font-bold px-3 py-1.5 rounded-lg text-xs transition text-center">
+                            ▶ Watch Hock Lee Bus Riots Video
+                        </a>
+                    </div>
+
+                    <!-- 1956 Student Riots & Second Merdeka Talks -->
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 flex flex-col justify-between gap-3">
+                        <div class="space-y-1.5">
+                            <h3 class="font-bold text-acsGold text-sm">3. 1956 Student Riots & Second Merdeka Talks (1957)</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                New Chief Minister <strong>Lim Yew Hock</strong> deregistered the SCMSSU and expelled 142 students, sparking the <strong>October 1956 Chinese Middle School Student Riots</strong> (13 killed). By proving he could decisively suppress communist-backed unrest, Lim Yew Hock won British trust at the <strong>1957 Second Merdeka Talks</strong>, securing full internal self-government.
+                            </p>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=-xo-8Er4g6o" target="_blank" class="bg-acsCrimson hover:bg-acsCrimsonDark text-white font-bold px-3 py-1.5 rounded-lg text-xs transition text-center">
+                            ▶ Watch 1950s Riots Video
+                        </a>
+                    </div>
+
+                    <!-- 1959 Election & Full Internal Self-Government -->
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2">
+                        <h3 class="font-bold text-acsGold text-sm">4. 1959 Election & Full Internal Self-Government</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Following the <strong>1957 Citizenship Ordinance</strong> (granting citizenship to 320,000 residents) and compulsory voting, 89% of voters turned out in May 1959. The <strong>People's Action Party (PAP)</strong> won 43 of 51 seats. On <strong>3 June 1959</strong>, Singapore achieved full internal self-government with <strong>Lee Kuan Yew</strong> as Prime Minister and <strong>Yusof bin Ishak</strong> as Yang di-Pertuan Negara.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODULE 05: KEY PERSONALITIES -->
+            <section id="mod5" class="module-content space-y-6 hidden">
+                <div class="border-l-4 border-acsGold pl-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-acsGold">Module 05</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-white">Key Personalities Shaping Singapore's Path to Self-Government</h2>
+                </div>
+                <p class="text-sm md:text-base text-slate-300 leading-relaxed">
+                    Examine the key political leaders, unionists, and constitutional figures who shaped Singapore's political evolution between 1945 and 1959, from gradual reformists to leaders of mass anti-colonial and trade union movements.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- 1. Tan Chye Cheng (C. C. Tan) -->
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-acsNavy text-acsGold border border-acsGold/30">Singapore Progressive Party</span>
+                            </div>
+                            <h3 class="font-bold text-white text-base">Tan Chye Cheng (C. C. Tan)</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                A British-trained lawyer and co-founder of the <strong>Singapore Progressive Party (SPP)</strong> in August 1947. He led the SPP to victory in the 1948 Legislative Council and 1949 Municipal elections, advocating gradual constitutional reform while working closely with the British colonial government.
+                            </p>
+                        </div>
+                        <div class="text-[11px] text-acsGoldLight bg-acsNavy/70 p-2 rounded border border-slate-700/80">
+                            <strong>Significance:</strong> Pioneered early party politics in post-war Singapore, though his gradualist approach later lost support to parties demanding immediate self-government.
+                        </div>
+                    </div>
+
+                    <!-- 2. John Laycock -->
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-acsNavy text-acsGold border border-acsGold/30">Singapore Progressive Party</span>
+                            </div>
+                            <h3 class="font-bold text-white text-base">John Laycock</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                A prominent lawyer, municipal commissioner, and co-founder of the <strong>Singapore Progressive Party (SPP)</strong> alongside C. C. Tan and N. A. Mallal. Elected in the 1948 Legislative Council election, he pressed for gradual expansion of local representation and municipal improvements.
+                            </p>
+                        </div>
+                        <div class="text-[11px] text-acsGoldLight bg-acsNavy/70 p-2 rounded border border-slate-700/80">
+                            <strong>Significance:</strong> Represented English-educated professionals who believed Singapore should transition slowly toward self-rule under British guidance.
+                        </div>
+                    </div>
+
+                    <!-- 3. Sir George Rendel -->
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-acsNavy text-acsGold border border-acsGold/30">Constitutional Commission</span>
+                            </div>
+                            <h3 class="font-bold text-white text-base">Sir George Rendel</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                A British diplomat appointed in 1953 to chair the <strong>Rendel Commission</strong> reviewing Singapore's constitution. His 1954 recommendations led to the <strong>Rendel Constitution (1955)</strong>, introducing automatic voter registration, an elected majority (25 of 32 seats), and a Council of Ministers.
+                            </p>
+                        </div>
+                        <div class="text-[11px] text-acsGoldLight bg-acsNavy/70 p-2 rounded border border-slate-700/80">
+                            <strong>Significance:</strong> Laid the constitutional foundation for Singapore's first elected local government in 1955, sparking mass political mobilization.
+                        </div>
+                    </div>
+
+                    <!-- 4. David Marshall -->
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-acsCrimson/30 text-acsGoldLight border border-acsCrimson">Labour Front / 1st Chief Minister</span>
+                            </div>
+                            <h3 class="font-bold text-white text-base">David Marshall</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                A charismatic lawyer and leader of the <strong>Labour Front</strong> who became Singapore's first Chief Minister after the 1955 election. Fiercely anti-colonial, he demanded immediate internal self-government, but resigned in June 1956 after the First Merdeka Talks failed over British doubts regarding his handling of the Hock Lee Bus Riots.
+                            </p>
+                        </div>
+                        <div class="text-[11px] text-acsGoldLight bg-acsNavy/70 p-2 rounded border border-slate-700/80">
+                            <strong>Significance:</strong> Campaigned tirelessly for <em>Merdeka</em> (freedom) and challenged colonial authority, proving locals were determined to govern themselves.
+                        </div>
+                    </div>
+
+                    <!-- 5. Lim Yew Hock -->
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-acsCrimson/30 text-acsGoldLight border border-acsCrimson">Labour Front / 2nd Chief Minister</span>
+                            </div>
+                            <h3 class="font-bold text-white text-base">Lim Yew Hock</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                A trade unionist who succeeded David Marshall as Chief Minister in June 1956. He took decisive, tough action against communist-influenced unions and student groups during the October 1956 riots, convincing Britain to grant full internal self-government at the <strong>1957 Second Merdeka Talks</strong>.
+                            </p>
+                        </div>
+                        <div class="text-[11px] text-acsGoldLight bg-acsNavy/70 p-2 rounded border border-slate-700/80">
+                            <strong>Significance:</strong> Secured the constitutional breakthrough for full internal self-government in 1959, though his harsh crackdown cost him Chinese voter support.
+                        </div>
+                    </div>
+
+                    <!-- 6. Lee Kuan Yew -->
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-acsGold text-acsNavy">PAP / 1st Prime Minister</span>
+                            </div>
+                            <h3 class="font-bold text-white text-base">Lee Kuan Yew</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                A Cambridge-educated lawyer who acted as legal advisor to trade unions and students, and co-founded the <strong>People's Action Party (PAP)</strong> in November 1954. Leading the PAP to a landslide 43-seat victory in the May 1959 election, he became Singapore's first Prime Minister on 3 June 1959.
+                            </p>
+                        </div>
+                        <div class="text-[11px] text-acsGoldLight bg-acsNavy/70 p-2 rounded border border-slate-700/80">
+                            <strong>Significance:</strong> United mass support to end British colonial rule and inaugurated Singapore's era of full internal self-government in 1959.
+                        </div>
+                    </div>
+
+                    <!-- 7. Lim Chin Siong -->
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-red-950 text-red-200 border border-red-700">SFSWU / Left-Wing PAP Co-Founder</span>
+                            </div>
+                            <h3 class="font-bold text-white text-base">Lim Chin Siong</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                A charismatic Chinese-educated unionist and Secretary-General of the <strong>Singapore Factory and Shop Workers' Union (SFSWU)</strong>. A co-founder of the PAP who won the Bukit Timah seat in 1955, he was a powerful orator among Chinese workers and students before being detained by Lim Yew Hock after the 1956 riots.
+                            </p>
+                        </div>
+                        <div class="text-[11px] text-acsGoldLight bg-acsNavy/70 p-2 rounded border border-slate-700/80">
+                            <strong>Significance:</strong> Mobilized massive working-class and Chinese-educated support for the anti-colonial movement; released in 1959 as a condition for PAP taking office.
+                        </div>
+                    </div>
+
+                    <!-- 8. Fong Swee Suan -->
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-red-950 text-red-200 border border-red-700">SBWU / PAP Co-Founder</span>
+                            </div>
+                            <h3 class="font-bold text-white text-base">Fong Swee Suan</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                A Chinese-educated trade unionist, Secretary-General of the <strong>Singapore Bus Workers' Union (SBWU)</strong>, and co-founder of the PAP in 1954. He played a central role in organizing bus workers during the <strong>1955 Hock Lee Bus Strike</strong> and was later detained under the Preservation of Public Security Ordinance (PPSO) in 1956.
+                            </p>
+                        </div>
+                        <div class="text-[11px] text-acsGoldLight bg-acsNavy/70 p-2 rounded border border-slate-700/80">
+                            <strong>Significance:</strong> Exemplified the close link between radical trade unionism and anti-colonial politics in 1950s Singapore; released in June 1959.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TRUE OR FALSE PERSONALITIES REVISION -->
+                <div class="bg-acsNavyCard p-5 rounded-xl border border-acsGold/40 space-y-4 mt-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-700 pb-3">
+                        <div>
+                            <h3 class="font-bold text-acsGold text-sm md:text-base">✅ True or False Revision: Key Personalities Check</h3>
+                            <p class="text-xs text-slate-300">Test your understanding of each leader's party, union, and role in Singapore's path to self-government.</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span id="tfScoreDisplay" class="text-xs font-bold bg-acsNavy px-3 py-1.5 rounded-lg border border-slate-700 text-acsGold">Score: 0 / 8</span>
+                            <button onclick="initTrueFalse()" class="bg-acsCrimson hover:bg-acsCrimsonDark text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow">
+                                ↺ Reset Quiz
+                            </button>
+                        </div>
+                    </div>
+                    <div id="tfQuestionsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                </div>
+            </section>
+
+            <!-- MODULE 06: TEXTBOOK SOURCES A-F (STRICTLY FROM TEXTBOOK, NO LINKS) -->
+            <section id="mod6" class="module-content space-y-6 hidden">
+                <div class="border-l-4 border-acsGold pl-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-acsGold">Module 06</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-white">Textbook Sources A to F: What Made the 1959 Election Significant?</h2>
+                </div>
+                <div class="space-y-4 text-xs md:text-sm text-slate-300">
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2">
+                        <span class="font-bold text-acsGold">Source A: Information on the 1948, 1955 and 1959 elections</span>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs border-collapse border border-slate-700 mt-1">
+                                <thead>
+                                    <tr class="bg-acsNavy text-acsGold">
+                                        <th class="p-2 border border-slate-700">Year</th>
+                                        <th class="p-2 border border-slate-700">1948</th>
+                                        <th class="p-2 border border-slate-700">1955</th>
+                                        <th class="p-2 border border-slate-700">1959</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="p-2 border border-slate-700 font-semibold">Total number of seats in Legislative Council / Assembly</td>
+                                        <td class="p-2 border border-slate-700">22 (6 elected)</td>
+                                        <td class="p-2 border border-slate-700">32 (25 elected)</td>
+                                        <td class="p-2 border border-slate-700">51 (all 51 elected)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 border border-slate-700 font-semibold">Number of eligible voters</td>
+                                        <td class="p-2 border border-slate-700">22,000</td>
+                                        <td class="p-2 border border-slate-700">300,000</td>
+                                        <td class="p-2 border border-slate-700">586,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 border border-slate-700 font-semibold">Percentage of eligible voters who voted</td>
+                                        <td class="p-2 border border-slate-700">62% (14,000)</td>
+                                        <td class="p-2 border border-slate-700">53% (160,000)</td>
+                                        <td class="p-2 border border-slate-700">89% (525,000)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2">
+                        <span class="font-bold text-acsGold">Source B: Adapted from a 2002 oral interview with Chan Pitt Thong, an officer who worked at the Elections Department in 1959</span>
+                        <p class="italic text-slate-300 leading-relaxed">"The 1959 election campaign... [was] unlike the present type of campaigning. Basically, the candidates usually [went] to the homes of the voters and they also [held] mass rallies not only during the night but also during the day. There [were] no restrictions on the [sites] for usage as mass rallies... You would be surprised to know that mass rallies were also held at back lanes of homes and nooks and corners of small places where [candidates expected] the voters to go and hear them."</p>
+                    </div>
+
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2">
+                        <span class="font-bold text-acsGold">Source E: Adapted from a 1980 oral interview with Fong Sip Chee, a PAP member who helped out during the 1959 election campaign</span>
+                        <p class="italic text-slate-300 leading-relaxed">"Everybody went forward to vote quite willingly without much grumbling. [T]he fear of [losing their] citizenship was in the mind of [some people]. My mother for example,... thought that she must vote or she would lose her citizenship ... I thought she was representative of the other [people]. They got citizenship - the carpenters, construction workers and all these people. They went to vote and these were the people who really supported us."</p>
+                    </div>
+
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2">
+                        <span class="font-bold text-acsGold">Source F: Adapted from an account by Singaporean historian Dr Ong Chit Chung, written in 1975</span>
+                        <p class="italic text-slate-300 leading-relaxed">"The 1959 general election was in many ways a turning point in Singapore's political history... It marked the close of the anti-colonial struggle for self-government and brought into power the People's Action Party (PAP), which has remained in power ever since."</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODULE 07: SBCS SKILLS LAB -->
+            <section id="mod7" class="module-content space-y-6 hidden">
+                <div class="border-l-4 border-acsGold pl-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-acsGold">Module 07</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-white">SBCS Skills Lab (Give, Inference, Purpose & Comparison)</h2>
+                </div>
+                <div class="space-y-6">
+                    <!-- Q1 Give -->
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-3">
+                        <h3 class="font-bold text-acsGold text-sm">Q1. Give Question (1 Mark)</h3>
+                        <p class="text-xs text-slate-300">According to Source B, name one way candidates reached out to voters during the 1959 election campaign.</p>
+                        <textarea rows="2" class="w-full bg-acsNavy text-xs p-3 rounded-lg border border-slate-700 text-slate-100 focus:outline-none focus:border-acsGold" placeholder="Type your answer here..."></textarea>
+                        <details class="text-xs text-slate-400">
+                            <summary class="cursor-pointer text-acsGold font-semibold">View Marking Scheme (LORMS)</summary>
+                            <p class="mt-2 text-slate-300"><strong>Level 1 [1m]:</strong> Award 1 mark for stating candidates went to the homes of voters, held daytime/nighttime mass rallies, or visited back lanes and nooks and corners.</p>
+                        </details>
+                    </div>
+
+                    <!-- Q2 Inference -->
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-3">
+                        <h3 class="font-bold text-acsGold text-sm">Q2. Inference Question (5 Marks)</h3>
+                        <p class="text-xs text-slate-300">What can you infer from Source E about the attitude of ordinary citizens towards voting in the 1959 election? Explain your answer using the source and contextual knowledge.</p>
+                        <textarea rows="3" class="w-full bg-acsNavy text-xs p-3 rounded-lg border border-slate-700 text-slate-100 focus:outline-none focus:border-acsGold" placeholder="Plan P-E-E-K response..."></textarea>
+                        <details class="text-xs text-slate-400">
+                            <summary class="cursor-pointer text-acsGold font-semibold">View MOE LORMS Rubric</summary>
+                            <ul class="mt-2 space-y-1 text-slate-300">
+                                <li><strong>L1 [1m]:</strong> Listing or copying evidence from source.</li>
+                                <li><strong>L2 [3–4m]:</strong> 1–2 valid inferences with supporting evidence.</li>
+                                <li><strong>L3 [5m]:</strong> Inference with evidence explained using contextual knowledge (1957 Citizenship Ordinance & compulsory voting).</li>
+                            </ul>
+                        </details>
+                    </div>
+
+                    <!-- Q3 Purpose -->
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-3">
+                        <h3 class="font-bold text-acsGold text-sm">Q3. Purpose Question (6 Marks)</h3>
+                        <p class="text-xs text-slate-300">Why did Dr Ong Chit Chung write Source F in 1975? Explain your answer using the source and contextual knowledge.</p>
+                        <textarea rows="3" class="w-full bg-acsNavy text-xs p-3 rounded-lg border border-slate-700 text-slate-100 focus:outline-none focus:border-acsGold" placeholder="Author + Message + Target Audience + Desired Outcome..."></textarea>
+                        <details class="text-xs text-slate-400">
+                            <summary class="cursor-pointer text-acsGold font-semibold">View MOE LORMS Rubric</summary>
+                            <p class="mt-2 text-slate-300"><strong>L3 [5–6m]:</strong> Fully explains purpose by analyzing who wrote it (Singaporean historian Dr Ong Chit Chung in 1975), its message that the 1959 general election was a decisive turning point ending the anti-colonial struggle and bringing the PAP into lasting power, and its intent to educate readers on the historical significance of 1959.</p>
+                        </details>
+                    </div>
+
+                    <!-- Q4 Comparison -->
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-3">
+                        <h3 class="font-bold text-acsGold text-sm">Q4. Comparison Question (6 Marks)</h3>
+                        <p class="text-xs text-slate-300">Study Sources B and E. How similar or different are these two sources regarding the 1959 election? Explain your answer.</p>
+                        <textarea rows="4" class="w-full bg-acsNavy text-xs p-3 rounded-lg border border-slate-700 text-slate-100 focus:outline-none focus:border-acsGold" placeholder="1 Similarity (Content) + 1 Difference (Content) + 1 Aspect on Purpose..."></textarea>
+                        <details class="text-xs text-slate-400">
+                            <summary class="cursor-pointer text-acsGold font-semibold">View MOE LORMS Rubric & Full Model Answer (1 Similarity, 1 Difference, 1 Purpose)</summary>
+                            <div class="mt-2 space-y-3 text-slate-300 leading-relaxed">
+                                <p><strong>LORMS Levels:</strong> L1 [1–2m] Listing/no BOC; L2 [3–4m] One comparison (Similarity OR Difference); L3 [5m] Both Similarity AND Difference; L4 [6m] Both Similarity AND Difference + Purpose.</p>
+                                <div class="bg-acsNavy p-3 rounded-lg border border-slate-700 space-y-2.5">
+                                    <p><strong class="text-acsGold">1. Similarity (Content):</strong> Both Sources B and E are similar in showing that the 1959 election successfully mobilized large numbers of ordinary people across Singapore to participate in the political process. In Source B, Chan Pitt Thong notes that candidates held mass rallies even in "back lanes of homes and nooks and corners of small places where [candidates expected] the voters to go and hear them." Similarly, in Source E, Fong Sip Chee recalls that "Everybody went forward to vote quite willingly without much grumbling," specifically noting that working-class citizens like "carpenters, construction workers and all these people" turned out to vote. This shows that the 1959 election engaged the grassroots masses across Singapore.</p>
+                                    <p><strong class="text-acsGold">2. Difference (Content):</strong> However, Sources B and E differ in what they emphasize as the driving force behind this high participation. Source B focuses on the active outreach efforts of the political candidates, explaining that campaigning was intense and unrestricted, with candidates going directly "to the homes of the voters" and holding rallies day and night. In contrast, Source E focuses on the internal motivation and fear of the voters themselves, stating that "the fear of [losing their] citizenship was in the mind of [some people]," such as Fong's mother who believed "she must vote or she would lose her citizenship." Thus, Source B highlights candidate campaigning, whereas Source E highlights voter anxiety over citizenship.</p>
+                                    <p><strong class="text-acsGold">3. Difference in Purpose (L4):</strong> Furthermore, the two sources differ in their purpose. Source B, given by former Elections Department officer Chan Pitt Thong in a 2002 oral history interview, was shared to inform listeners and preserve an objective administrative record of how vibrant and unrestricted election campaigning was in 1959 compared to later decades. On the other hand, Source E, given by PAP member Fong Sip Chee in 1980, was intended to highlight the strong grassroots support the PAP received from newly enfranchised working-class citizens who valued their new citizenship and backed the party's rise to power.</p>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODULE 08: SUPER MARIO HISTORY QUEST (80 MCQ) -->
+            <section id="mod8" class="module-content space-y-6 hidden">
+                <div class="border-l-4 border-acsGold pl-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-acsGold">Module 08</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-white">Super Mario History Quest (80 MCQ Challenge)</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Quiz Game Area -->
+                    <div class="lg:col-span-2 bg-acsNavyCard p-5 rounded-xl border border-slate-700 space-y-4">
+                        <div class="flex flex-wrap justify-between items-center gap-2 bg-acsNavy p-3 rounded-lg border border-slate-700">
+                            <span id="quizProgress" class="text-xs font-bold text-acsGold">Question 1 of 80</span>
+                            <span id="quizTier" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-acsCrimson/30 text-acsGoldLight border border-acsCrimson">Tier 1: Super Easy</span>
+                            <span id="quizTimer" class="text-xs font-bold text-red-400">⏳ Time Left: 02:00</span>
+                        </div>
+                        <div id="quizCard" class="space-y-4">
+                            <p id="quizQuestion" class="text-sm md:text-base font-semibold text-white">Loading question...</p>
+                            <div id="quizOptions" class="grid grid-cols-1 gap-2"></div>
+                        </div>
+                        <div id="quizFeedback" class="text-xs font-bold hidden p-3 rounded-lg"></div>
+                        <div class="flex justify-between items-center pt-2">
+                            <button onclick="initQuiz()" class="text-xs text-slate-400 hover:text-acsGold underline">↺ Restart 2-Min Challenge</button>
+                        </div>
+                    </div>
+
+                    <!-- Side Leaderboard -->
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-3">
+                        <h3 class="font-bold text-acsGold text-sm flex items-center gap-2">
+                            <span>🍄 Mushroom Kingdom Leaderboard</span>
+                        </h3>
+                        <div id="leaderboardList" class="space-y-2 text-xs"></div>
+                        <div class="text-[11px] text-slate-400 mt-4 leading-relaxed border-t border-slate-700 pt-3">
+                            💡 <strong>Super Mario Rules:</strong> Progress through 80 questions (Super Easy ➔ Moderate ➔ Most Difficult ➔ 10 Challenging Boss Questions). If you answer incorrectly, you must retry until you get it right!
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- FIXED BOTTOM MOBILE NAVIGATION BAR -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-acsNavyLight border-t border-slate-700 p-2 grid grid-cols-8 gap-1 z-50 shadow-2xl">
+        <button onclick="switchTab('mod1')" id="bm-mod1" class="mob-btn py-2 text-[10px] font-bold text-center bg-acsCrimson text-white rounded">01</button>
+        <button onclick="switchTab('mod2')" id="bm-mod2" class="mob-btn py-2 text-[10px] font-bold text-center bg-acsNavyCard text-slate-300 rounded">02</button>
+        <button onclick="switchTab('mod3')" id="bm-mod3" class="mob-btn py-2 text-[10px] font-bold text-center bg-acsNavyCard text-slate-300 rounded">03</button>
+        <button onclick="switchTab('mod4')" id="bm-mod4" class="mob-btn py-2 text-[10px] font-bold text-center bg-acsNavyCard text-slate-300 rounded">04</button>
+        <button onclick="switchTab('mod5')" id="bm-mod5" class="mob-btn py-2 text-[10px] font-bold text-center bg-acsNavyCard text-slate-300 rounded">05</button>
+        <button onclick="switchTab('mod6')" id="bm-mod6" class="mob-btn py-2 text-[10px] font-bold text-center bg-acsNavyCard text-slate-300 rounded">06</button>
+        <button onclick="switchTab('mod7')" id="bm-mod7" class="mob-btn py-2 text-[10px] font-bold text-center bg-acsNavyCard text-slate-300 rounded">07</button>
+        <button onclick="switchTab('mod8')" id="bm-mod8" class="mob-btn py-2 text-[10px] font-bold text-center bg-acsNavyCard text-slate-300 rounded">08</button>
+    </nav>
+
+    <!-- FOOTER -->
+    <footer class="bg-acsNavyLight border-t border-slate-800 py-4 text-center text-xs text-acsGold font-bold tracking-wide">
+        To God Be the Glory, The Best is Yet to Be!
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        function showToast(msg) {
+            const banner = document.getElementById('toastBanner');
+            document.getElementById('toastMessage').innerText = msg;
+            banner.classList.remove('hidden');
+        }
+
+        function toggleTeacherGuide() {
+            document.getElementById('teacherGuideModal').classList.toggle('hidden');
+        }
+
+        function switchTab(modId) {
+            document.querySelectorAll('.module-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(modId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-acsCrimson', 'text-white');
+                btn.classList.add('bg-acsNavyCard', 'text-slate-300');
+            });
+            const activeBtn = document.getElementById('btn-' + modId);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-acsNavyCard', 'text-slate-300');
+                activeBtn.classList.add('bg-acsCrimson', 'text-white');
+            }
+
+            document.querySelectorAll('.mob-btn').forEach(btn => {
+                btn.classList.remove('bg-acsCrimson', 'text-white');
+                btn.classList.add('bg-acsNavyCard', 'text-slate-300');
+            });
+            const activeMob = document.getElementById('bm-' + modId);
+            if (activeMob) {
+                activeMob.classList.remove('bg-acsNavyCard', 'text-slate-300');
+                activeMob.classList.add('bg-acsCrimson', 'text-white');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // DRAG & DROP REVISION LOGIC (MODULE 02)
+        // ==========================================
+        const dndPairs = [
+            {
+                id: 'p1',
+                problem: 'Severe post-war food shortages and widespread malnutrition (1945–1946)',
+                solution: 'Opened People\'s Restaurants serving cheap 35-cent meals and free school meals'
+            },
+            {
+                id: 'p2',
+                problem: 'Overcrowded slums and acute housing shortages due to the post-war baby boom',
+                solution: 'Accelerated Singapore Improvement Trust (SIT) low-cost housing construction'
+            },
+            {
+                id: 'p3',
+                problem: 'Wave of 300+ strikes in 1947 and Malayan Communist Party (MCP) rebellion in 1948',
+                solution: 'Required trade unions to register, banned the MCP, and enforced Emergency Regulations'
+            },
+            {
+                id: 'p4',
+                problem: 'Growing local demand for political participation and self-rule after WWII',
+                solution: 'Introduced 1948/1949 elections and appointed the 1953 Rendel Commission'
+            },
+            {
+                id: 'p5',
+                problem: 'Foreign-born Chinese majority excluded from voting due to strict citizenship rules',
+                solution: 'Passed the 1957 Citizenship Ordinance granting citizenship to 320,000 residents'
+            }
+        ];
+
+        let selectedSolutionId = null;
+        let matchedCount = 0;
+
+        document.addEventListener('dragover', (e) => {
+            const threshold = 90;
+            const speed = 15;
+            if (e.clientY < threshold) {
+                window.scrollBy(0, -speed);
+            } else if (window.innerHeight - e.clientY < threshold) {
+                window.scrollBy(0, speed);
+            }
+        });
+
+        function resetDragDrop() {
+            selectedSolutionId = null;
+            matchedCount = 0;
+            const pool = document.getElementById('solutionPool');
+            const zones = document.getElementById('problemZones');
+            const feedback = document.getElementById('dndFeedback');
+            feedback.classList.add('hidden');
+            pool.innerHTML = '';
+            zones.innerHTML = '';
+
+            const shuffledSolutions = [...dndPairs].sort(() => Math.random() - 0.5);
+
+            shuffledSolutions.forEach(item => {
+                const card = document.createElement('div');
+                card.id = 'sol-' + item.id;
+                card.draggable = true;
+                card.className = 'p-3 rounded-lg bg-acsNavy border border-acsGold/50 text-xs text-slate-100 cursor-grab active:cursor-grabbing hover:border-acsGold transition shadow select-none';
+                card.innerText = item.solution;
+
+                card.addEventListener('dragstart', (e) => {
+                    e.dataTransfer.setData('text/plain', item.id);
+                    selectedSolutionId = item.id;
+                });
+
+                card.addEventListener('click', () => {
+                    document.querySelectorAll('#solutionPool div').forEach(el => el.classList.remove('ring-2', 'ring-acsGold', 'bg-acsNavyCard'));
+                    card.classList.add('ring-2', 'ring-acsGold', 'bg-acsNavyCard');
+                    selectedSolutionId = item.id;
+                });
+
+                pool.appendChild(card);
+            });
+
+            dndPairs.forEach(item => {
+                const zone = document.createElement('div');
+                zone.id = 'zone-' + item.id;
+                zone.className = 'p-3.5 rounded-xl bg-acsNavy/90 border border-dashed border-slate-500 text-xs space-y-2 transition';
+                zone.innerHTML = `<div class="font-semibold text-red-200">Problem: ${item.problem}</div><div class="drop-slot text-[11px] text-slate-400 italic">Drop or tap matching solution here...</div>`;
+
+                zone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    zone.classList.add('border-acsGold', 'bg-acsNavyCard');
+                });
+
+                zone.addEventListener('dragleave', () => {
+                    zone.classList.remove('border-acsGold', 'bg-acsNavyCard');
+                });
+
+                zone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    zone.classList.remove('border-acsGold', 'bg-acsNavyCard');
+                    const draggedId = e.dataTransfer.getData('text/plain') || selectedSolutionId;
+                    handleMatchAttempt(draggedId, item.id);
+                });
+
+                zone.addEventListener('click', () => {
+                    if (selectedSolutionId) {
+                        handleMatchAttempt(selectedSolutionId, item.id);
+                    }
+                });
+
+                zones.appendChild(zone);
+            });
+        }
+
+        function handleMatchAttempt(solId, targetId) {
+            const feedback = document.getElementById('dndFeedback');
+            feedback.classList.remove('hidden');
+
+            if (solId === targetId) {
+                const solCard = document.getElementById('sol-' + solId);
+                const zone = document.getElementById('zone-' + targetId);
+                if (!solCard) return;
+
+                zone.classList.remove('border-dashed', 'border-slate-500');
+                zone.classList.add('border-solid', 'border-emerald-500', 'bg-emerald-950/40');
+                zone.querySelector('.drop-slot').innerHTML = `<span class="text-emerald-300 font-bold not-italic">✓ Matched Solution: ${solCard.innerText}</span>`;
+                solCard.remove();
+                selectedSolutionId = null;
+                matchedCount++;
+
+                feedback.className = 'text-xs md:text-sm font-bold p-3 rounded-xl bg-emerald-900/50 border border-emerald-500 text-emerald-200';
+                feedback.innerText = matchedCount === dndPairs.length
+                    ? '🎉 Excellent! All 5 Post-War Problems have been accurately matched to British Solutions!'
+                    : `✓ Correct match! (${matchedCount}/${dndPairs.length} completed)`;
+            } else {
+                feedback.className = 'text-xs md:text-sm font-bold p-3 rounded-xl bg-red-900/50 border border-red-500 text-red-200';
+                feedback.innerText = '❌ Not quite! That solution addresses a different post-war issue. Try again!';
+            }
+        }
+
+        // ==========================================
+        // TRUE OR FALSE PERSONALITIES REVISION (MODULE 05)
+        // ==========================================
+        const tfStatements = [
+            {
+                statement: "1. David Marshall was the first Chief Minister of Singapore.",
+                isTrue: true,
+                explanation: "True! David Marshall led the Labour Front to victory in the 1955 election and became Singapore's first Chief Minister."
+            },
+            {
+                statement: "2. Lee Kuan Yew was the first Prime Minister of Singapore.",
+                isTrue: true,
+                explanation: "True! Following the PAP's landslide win in the May 1959 election, Lee Kuan Yew took office as Singapore's first Prime Minister on 3 June 1959."
+            },
+            {
+                statement: "3. Fong Swee Suan was a member of the Singapore Progressive Party (SPP).",
+                isTrue: false,
+                explanation: "False! Fong Swee Suan was Secretary-General of the Singapore Bus Workers' Union (SBWU) and a co-founder of the People's Action Party (PAP), not the SPP."
+            },
+            {
+                statement: "4. Tan Chye Cheng (C. C. Tan) and John Laycock were co-founders of the Singapore Progressive Party (SPP).",
+                isTrue: true,
+                explanation: "True! Both C. C. Tan and John Laycock co-founded the SPP in August 1947 and advocated gradual constitutional reform."
+            },
+            {
+                statement: "5. Sir George Rendel led the Singapore delegation at the 1956 First Merdeka Talks in London.",
+                isTrue: false,
+                explanation: "False! Sir George Rendel chaired the 1953–1954 Constitutional Commission; David Marshall led the 1956 First Merdeka Talks."
+            },
+            {
+                statement: "6. Lim Yew Hock succeeded David Marshall as Chief Minister and secured full internal self-government at the 1957 Second Merdeka Talks.",
+                isTrue: true,
+                explanation: "True! Lim Yew Hock became Chief Minister in June 1956 and gained British trust by taking decisive action against communist-backed riots."
+            },
+            {
+                statement: "7. Lim Chin Siong was Secretary-General of the Singapore Factory and Shop Workers' Union (SFSWU) and a PAP co-founder.",
+                isTrue: true,
+                explanation: "True! Lim Chin Siong led the SFSWU, won the Bukit Timah seat for the PAP in 1955, and was detained after the 1956 riots until June 1959."
+            },
+            {
+                statement: "8. David Marshall supported using British troops immediately at the start of the 1955 Hock Lee Bus Strike.",
+                isTrue: false,
+                explanation: "False! Marshall was reluctant to call in British troops early, which led Britain to doubt his ability to maintain law and order."
+            }
+        ];
+
+        let tfScore = 0;
+
+        function initTrueFalse() {
+            tfScore = 0;
+            document.getElementById('tfScoreDisplay').innerText = `Score: 0 / ${tfStatements.length}`;
+            const container = document.getElementById('tfQuestionsContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            tfStatements.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'p-3.5 rounded-xl bg-acsNavy border border-slate-700 space-y-2.5 flex flex-col justify-between';
+                card.innerHTML = `
+                    <p class="text-xs font-semibold text-white leading-relaxed">${item.statement}</p>
+                    <div class="space-y-2">
+                        <div class="flex gap-2" id="tf-btns-${idx}">
+                            <button onclick="checkTrueFalse(${idx}, true)" class="flex-1 py-1.5 rounded-lg bg-acsNavyCard hover:bg-emerald-900/50 border border-slate-600 hover:border-emerald-500 text-xs font-bold text-emerald-300 transition">True</button>
+                            <button onclick="checkTrueFalse(${idx}, false)" class="flex-1 py-1.5 rounded-lg bg-acsNavyCard hover:bg-red-900/50 border border-slate-600 hover:border-red-500 text-xs font-bold text-red-300 transition">False</button>
+                        </div>
+                        <div id="tf-fb-${idx}" class="hidden text-[11px] p-2 rounded-lg leading-relaxed"></div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function checkTrueFalse(idx, userChoice) {
+            const item = tfStatements[idx];
+            const btnGroup = document.getElementById(`tf-btns-${idx}`);
+            const fb = document.getElementById(`tf-fb-${idx}`);
+            if (!btnGroup || !fb) return;
+
+            btnGroup.querySelectorAll('button').forEach(b => {
+                b.disabled = true;
+                b.classList.add('opacity-50', 'cursor-not-allowed');
+            });
+
+            fb.classList.remove('hidden');
+            if (userChoice === item.isTrue) {
+                tfScore++;
+                document.getElementById('tfScoreDisplay').innerText = `Score: ${tfScore} / ${tfStatements.length}`;
+                fb.className = 'text-[11px] p-2 rounded-lg bg-emerald-950/60 border border-emerald-500 text-emerald-200 font-medium';
+                fb.innerText = `✓ Correct! ${item.explanation}`;
+            } else {
+                fb.className = 'text-[11px] p-2 rounded-lg bg-red-950/60 border border-red-500 text-red-200 font-medium';
+                fb.innerText = `✗ Incorrect. ${item.explanation}`;
+            }
+        }
+
+        // ==========================================
+        // 80 MCQ SUPER MARIO HISTORY QUEST BANK
+        // ==========================================
+        const quizBank = [
+            // TIER 1: SUPER EASY (Q1–Q25)
+            {q: "What year did World War II end?", opts: ["1942", "1945", "1950", "1959"], ans: 1},
+            {q: "What was the British military governing body set up in Singapore in September 1945?", opts: ["BMA", "SIT", "SCMSSU", "MCP"], ans: 0},
+            {q: "Which country gained independence from Britain in 1947?", opts: ["Indonesia", "Vietnam", "India", "Malaya"], ans: 2},
+            {q: "Which country gained independence from the Netherlands in 1949?", opts: ["India", "Indonesia", "China", "Japan"], ans: 1},
+            {q: "Who led the Chinese Communist Party to victory in China in 1949?", opts: ["Chiang Kai-shek", "Mao Zedong", "Chin Peng", "Zhou Enlai"], ans: 1},
+            {q: "What was the ideological rivalry between the USA and the Soviet Union called?", opts: ["World War III", "The Cold War", "The Malayan Emergency", "The Vietnam War"], ans: 1},
+            {q: "Which organization built low-cost housing in post-war Singapore?", opts: ["SIT", "BMA", "PAP", "SPP"], ans: 0},
+            {q: "What cheap eateries were opened by the Social Welfare Department in 1946?", opts: ["People's Restaurants", "Hawker Centres", "Food Bazaars", "Ration Canteens"], ans: 0},
+            {q: "How much did a meal cost at a People's Restaurant in 1946?", opts: ["10 cents", "25 cents", "35 cents", "1 dollar"], ans: 2},
+            {q: "Which year was known as 'The Year of Strikes' in Singapore?", opts: ["1945", "1947", "1950", "1955"], ans: 1},
+            {q: "Who was the Secretary-General of the Malayan Communist Party (MCP)?", opts: ["Chin Peng", "Lim Chin Siong", "Fong Swee Suan", "David Marshall"], ans: 0},
+            {q: "In what year did the Malayan Emergency officially begin?", opts: ["1942", "1945", "1948", "1955"], ans: 2},
+            {q: "Which British High Commissioner was assassinated by the MCP in 1951?", opts: ["Sir Franklin Gimson", "Sir Henry Gurney", "David Marshall", "Lim Yew Hock"], ans: 1},
+            {q: "Which political party was founded in August 1947 by C. C. Tan?", opts: ["PAP", "Labour Front", "SPP", "Barisan Sosialis"], ans: 2},
+            {q: "How many elected seats were contested in the 1948 Legislative Council election?", opts: ["3", "6", "25", "51"], ans: 1},
+            {q: "How many elected seats were contested in the 1949 Municipal Commission election?", opts: ["6", "12", "18", "25"], ans: 2},
+            {q: "Which girl was at the center of the December 1950 riots?", opts: ["Che Aminah", "Maria Hertogh", "Adeline Hertogh", "Mabel de Souza"], ans: 1},
+            {q: "How many people were killed during the 1950 Maria Hertogh Riots?", opts: ["4", "13", "18", "26"], ans: 2},
+            {q: "What ordinance was passed in 1953 requiring males aged 18–20 to register?", opts: ["Citizenship Ordinance", "National Service Ordinance", "Education Ordinance", "Internal Security Act"], ans: 1},
+            {q: "On what date did the Anti-National Service protest march take place?", opts: ["13 May 1954", "12 May 1955", "24 October 1956", "3 June 1959"], ans: 0},
+            {q: "Which high school was a major center of student protests in May 1954?", opts: ["Raffles Institution", "Chung Cheng High School", "Victoria School", "Anglo-Chinese School"], ans: 1},
+            {q: "What percentage of the education budget went to English-medium schools in 1950?", opts: ["50%", "60%", "80%", "95%"], ans: 2},
+            {q: "What percentage of the education budget went to Chinese-medium schools in 1950?", opts: ["6%", "15%", "25%", "40%"], ans: 0},
+            {q: "Who chaired the 1953 commission to review Singapore's constitution?", opts: ["Sir George Rendel", "Sir Franklin Gimson", "Sir William Goode", "Lord Mountbatten"], ans: 0},
+            {q: "What constitution introduced the Council of Ministers in 1955?", opts: ["Rendel Constitution", "MacMichael Constitution", "State of Singapore Act", "Merdeka Constitution"], ans: 0},
+
+            // TIER 2: MODERATE (Q26–Q50)
+            {q: "Which party won the most seats (10) in the 1955 Legislative Assembly election?", opts: ["PAP", "Labour Front", "SPP", "Alliance Party"], ans: 1},
+            {q: "Who became Singapore's first Chief Minister in 1955?", opts: ["Lee Kuan Yew", "Lim Yew Hock", "David Marshall", "C. C. Tan"], ans: 2},
+            {q: "When was the People's Action Party (PAP) founded?", opts: ["August 1947", "July 1954", "November 1954", "October 1957"], ans: 2},
+            {q: "Who was a prominent co-founder and first Secretary-General of the PAP?", opts: ["David Marshall", "Lee Kuan Yew", "C. C. Tan", "Chin Peng"], ans: 1},
+            {q: "When did the Hock Lee Bus Riots erupt?", opts: ["December 1950", "May 1954", "May 1955", "October 1956"], ans: 2},
+            {q: "How many people died during the 1955 Hock Lee Bus Riots?", opts: ["4", "13", "18", "26"], ans: 0},
+            {q: "Who led the Singapore delegation during the First Merdeka Talks in London in 1956?", opts: ["Lim Yew Hock", "David Marshall", "Lee Kuan Yew", "C. C. Tan"], ans: 1},
+            {q: "Why did the 1956 First Merdeka Talks fail?", opts: ["Lack of funds", "British doubts over Marshall's ability to maintain law and order", "Disagreement over currency", "Refusal by Malaya"], ans: 1},
+            {q: "Who succeeded David Marshall as Chief Minister in June 1956?", opts: ["Lee Kuan Yew", "Lim Yew Hock", "Yusof bin Ishak", "Devan Nair"], ans: 1},
+            {q: "Which student union was banned by Lim Yew Hock's government in September 1956?", opts: ["SBWU", "SCMSSU", "SFSWU", "SSABL"], ans: 1},
+            {q: "How many students were expelled, triggering the October 1956 student riots?", opts: ["50", "142", "229", "500"], ans: 1},
+            {q: "How many people died in the 1956 Chinese Middle School Student Riots?", opts: ["4", "13", "18", "26"], ans: 1},
+            {q: "What derogatory term did some Chinese-educated locals call Lim Yew Hock after 1956?", opts: ["Running dogs", "Foreign puppets", "Traitors", "Imperialists"], ans: 0},
+            {q: "In what year were the Second Merdeka Talks held successfully in London?", opts: ["1956", "1957", "1958", "1959"], ans: 1},
+            {q: "What act was passed by the British Parliament in 1958 converting Singapore into a self-governing state?", opts: ["State of Singapore Act", "Citizenship Act", "Internal Security Act", "Independence Act"], ans: 0},
+            {q: "Who was appointed as Singapore's first local Yang di-Pertuan Negara in 1959?", opts: ["David Marshall", "Lim Yew Hock", "Yusof bin Ishak", "Lee Kuan Yew"], ans: 2},
+            {q: "What ordinance in 1957 enabled 320,000 residents to become citizens?", opts: ["Citizenship Ordinance", "Naturalization Act", "National Service Ordinance", "Voter Registration Act"], ans: 0},
+            {q: "How many elected seats were contested in the 1959 Legislative Assembly election?", opts: ["25", "32", "51", "79"], ans: 2},
+            {q: "Which party won a landslide victory in 1959, winning 43 out of 51 seats?", opts: ["Labour Front", "SPP", "PAP", "Alliance Party"], ans: 2},
+            {q: "On what date did Singapore achieve full internal self-government?", opts: ["2 September 1945", "3 June 1959", "31 August 1957", "9 August 1965"], ans: 1},
+            {q: "What song replaced 'God Save the Queen' as the state national anthem in 1959?", opts: ["Majulah Singapura", "Starlight Singapore", "Forward Singapore", "One Singapore"], ans: 0},
+            {q: "Who composed the state national anthem 'Majulah Singapura'?", opts: ["Zubir Said", "Yusof bin Ishak", "Lee Kuan Yew", "C. C. Tan"], ans: 0},
+            {q: "What council handled internal security with British, Singapore, and Malayan representatives after 1959?", opts: ["Internal Security Council (ISC)", "Defense Council", "Cabinet", "Legislative Assembly"], ans: 0},
+            {q: "Which radical union leader was detained after the 1956 riots alongside Fong Swee Suan?", opts: ["Lim Chin Siong", "Devan Nair", "Jamit Singh", "Sidney Woodhull"], ans: 0},
+            {q: "What Malay word was used as the rallying cry for freedom in the 1950s?", opts: ["Merdeka", "Majulah", "Berdikari", "Swaraj"], ans: 0},
+
+            // TIER 3: MOST DIFFICULT (Q51–Q70)
+            {q: "How many people actually voted in the 1948 election out of ~960,000 residents?", opts: ["14,000", "100,000", "250,000", "500,000"], ans: 0},
+            {q: "What was the key constitutional limitation of the 1955 Rendel Constitution?", opts: ["British retained control over law, finance, defense, security, and external affairs", "Locals controlled all government departments", "Governor held no powers at all", "Elected ministers had no voting power"], ans: 0},
+            {q: "Why did Chinese middle school students resist National Service registration in 1954?", opts: ["Perceived discrimination against Chinese education and unwillingness to defend a colonial power", "They were all members of the MCP", "They wanted to study in China permanently", "They were forbidden by British teachers"], ans: 0},
+            {q: "How did voter registration in 1955 differ from 1948?", opts: ["Eligible voters were automatically registered instead of having to register themselves", "Only landowners could vote", "Voting was restricted to British-born citizens", "Registration fees were introduced"], ans: 0},
+            {q: "How did David Marshall's handling of the Hock Lee Bus Riots affect the 1956 London talks?", opts: ["Britain doubted his willingness and ability to suppress communist-backed unrest", "Britain rewarded him with full self-government immediately", "Malaya intervened and took over the government", "He was praised for his firmness"], ans: 0},
+            {q: "What was the strategic goal of Lim Yew Hock's crackdown on student unions in 1956?", opts: ["To prove to Britain that his government could control communists and was ready for self-government", "To abolish Chinese education entirely", "To force students to join the Labour Front", "To appease the Malayan Communist Party"], ans: 0},
+            {q: "How did the 1957 Citizenship Ordinance reshape the 1959 electorate?", opts: ["Allowed 320,000 residents (mostly foreign-born Chinese) to become citizens and vote", "Banned immigrants from voting", "Granted voting rights exclusively to Europeans", "Restricted voters to civil servants"], ans: 0},
+            {q: "Why did the Singapore Progressive Party (SPP) lose heavily in the 1955 election?", opts: ["Their gradualist approach and ties to colonial elites alienated voters wanting immediate change", "They were banned by the British", "They boycotted the elections", "They fielded no candidates"], ans: 0},
+            {q: "What impact did compulsory voting have on the 1959 election turnout?", opts: ["Turnout jumped to 89% (525,000 voters out of 586,000 eligible)", "Turnout dropped below 20%", "Turnout remained stagnant at 53%", "Voters staged a massive boycott"], ans: 0},
+            {q: "Why did Britain insist on creating the Internal Security Council (ISC) in 1959?", opts: ["To ensure internal security was jointly safeguarded by Britain, Singapore, and Malaya", "To give Singapore complete unilateral military control", "To restore direct British military rule", "To disband all local police forces"], ans: 0},
+            {q: "How did the Malayan Emergency (1948–1960) influence British policies in Singapore?", opts: ["Justified strict surveillance, union registration laws, and detention without trial", "Brought total economic prosperity", "Abolished all political parties", "Created an open border with Thailand"], ans: 0},
+            {q: "What divided English-educated and Chinese-educated political groups in 1950s Singapore?", opts: ["Differing views on anti-colonial tactics, language equality, and communist influence", "Agreement on maintaining British naval bases forever", "Dispute over currency exchange rates", "Competition over rubber plantation ownership"], ans: 0},
+            {q: "How did SCMSSU students protest inside school compounds in October 1956?", opts: ["Conducted sit-in occupations, staged hunger strikes, and held mass rallies", "Hid British weapons", "Held secret parliamentary sessions", "Converted classrooms into factories"], ans: 0},
+            {q: "What took place at the Padang on 3 June 1959?", opts: ["Celebration of full internal self-government with Lee Kuan Yew addressing 50,000 citizens", "Celebration of Singapore's independence from Malaysia", "Commemoration of the end of WWII", "Signing of the Rendel Constitution"], ans: 0},
+            {q: "According to Source F (Dr Ong Chit Chung), why was the 1959 election a turning point?", opts: ["It closed the anti-colonial struggle and brought the PAP into lasting power", "It restored the British Military Administration", "It dissolved the Legislative Assembly", "It made Singapore a British county"], ans: 0},
+            {q: "According to Source B (Chan Pitt Thong), how did candidates campaign in 1959?", opts: ["Visited voters' homes and held unrestricted day and night rallies even in back lanes", "Only used television broadcasts", "Campaigned exclusively inside government buildings", "Avoided meeting working-class voters"], ans: 0},
+            {q: "According to Source E (Fong Sip Chee), why did his mother and many workers vote in 1959?", opts: ["They feared losing their newly acquired citizenship if they did not vote", "They were paid cash at polling stations", "They wanted to restore British rule", "They were forced by employers"], ans: 0},
+            {q: "How did the 1948 voter demographics reflect colonial bias?", opts: ["Out of 960,000 residents, only 22,000 registered, excluding most foreign-born Chinese", "Equal representation for all ethnic groups", "Only women were allowed to vote", "All residents over 18 voted automatically"], ans: 0},
+            {q: "What regional impact did the 1954 French defeat at Dien Bien Phu have on Singapore?", opts: ["Showed Asian nationalists that European colonial powers could be defeated", "Prompted mass migration to Vietnam", "Established a trade pact with France", "Caused an economic depression"], ans: 0},
+            {q: "What does the 1955 Hock Lee Bus Strike reveal about the link between workers and students?", opts: ["Chinese middle school students actively supported striking union workers with food, songs, and protests", "Students opposed all trade unions", "Workers and students never interacted", "Students sided with bus company owners"], ans: 0},
+
+            // TIER 4: 10 CHALLENGING BOSS QUESTIONS (Q71–Q80)
+            {q: "BOSS Q71: Compare the 1948 and 1959 elections in Source A. Which factor best explains the surge in voters from 14,000 to 525,000?", opts: ["1957 Citizenship Ordinance, automatic registration, and compulsory voting", "Increase in British expatriates arriving in Singapore", "Reduction of the voting age to 12 years old", "Abolition of all political opposition parties"], ans: 0},
+            {q: "BOSS Q72: Why did the PAP refuse to take office in 1959 until eight detained left-wing leaders (including Lim Chin Siong) were released?", opts: ["To honour their campaign pledge and maintain unity with the Chinese-educated mass base", "Because Britain ordered them to release all prisoners", "To dissolve the Internal Security Council immediately", "Because Lee Kuan Yew wanted to resign"], ans: 0},
+            {q: "BOSS Q73: How did the 1950 Maria Hertogh Riots expose a critical weakness in British colonial governance?", opts: ["Insensitivity to Muslim religious sentiments and poor crowd-control preparedness", "Over-reliance on local Malay police officers", "Excessive funding for vernacular schools", "Too many elected local ministers"], ans: 0},
+            {q: "BOSS Q74: Why did David Marshall's strategy at the 1956 Merdeka Talks backfire compared to Lim Yew Hock's 1957 approach?", opts: ["Marshall demanded immediate full control without proving he could curb communist subversion, whereas Lim proved firmness first", "Marshall refused to travel to London", "Lim Yew Hock asked Britain to keep full control forever", "Marshall allied with the SPP"], ans: 0},
+            {q: "BOSS Q75: Which combination of factors best explains why Lim Yew Hock's SPA lost badly in 1959 despite winning self-government in 1957?", opts: ["Voter anger over his harsh 1956 riot crackdown, corruption allegations, and party disunity", "He refused to contest the 1959 election", "Britain banned his party from campaigning", "He advocated returning to colonial rule"], ans: 0},
+            {q: "BOSS Q76: In Source E, Fong Sip Chee's account is most useful to historians for understanding:", opts: ["The grassroots motivations and anxieties of newly enfranchised working-class voters in 1959", "The exact legal wording of the State of Singapore Act", "British military strategy during the Malayan Emergency", "The financial budget of the Elections Department"], ans: 0},
+            {q: "BOSS Q77: Why did Britain retain control over External Affairs and Defence even after granting Full Internal Self-Government on 3 June 1959?", opts: ["Singapore's strategic naval base remained vital to Britain's Cold War defense network in Southeast Asia", "Singapore had no civil servants capable of running ministries", "The United Nations forbade Singapore from having a foreign ministry", "The PAP requested British rule for another 50 years"], ans: 0},
+            {q: "BOSS Q78: How did the 1949 Municipal Election differ politically from the 1948 Legislative Council Election?", opts: ["It expanded elected seats from 6 to 18, giving local parties like the SPP greater municipal influence", "It granted Singapore full independence", "It introduced compulsory voting for the first time", "It was won by the People's Action Party"], ans: 0},
+            {q: "BOSS Q79: What fundamental dilemma did Lee Kuan Yew and the English-educated PAP leaders face between 1954 and 1959?", opts: ["Needing the mass mobilization power of pro-communist unions while preventing them from hijacking the party", "Choosing between joining Indonesia or Thailand", "Deciding whether to abolish English education", "Persuading Britain to delay elections until 1970"], ans: 0},
+            {q: "BOSS Q80 (FINAL BOWSER BOSS): How does achieving internal self-government in 1959 directly set the stage for Chapter 8 (Merger & Separation)?", opts: ["With internal self-government achieved, Singapore's leaders pursued merger with Malaya to secure complete independence and economic survival", "Singapore immediately declared independence as a republic in 1959", "Britain re-established the British Military Administration in 1960", "All political parties dissolved after 1959"], ans: 0}
+        ];
+
+        const baseLeaderboard = [
+            { name: "1. Luigi (Castle Cleared)", score: 80, isUser: false },
+            { name: "2. Princess Peach (World 8)", score: 75, isUser: false },
+            { name: "3. Yoshi (World 7)", score: 70, isUser: false },
+            { name: "4. Toad (World 5)", score: 50, isUser: false }
+        ];
+
+        let currentQuizIdx = 0;
+        let score = 0;
+        let timeLeft = 120;
+        let timerInterval;
+
+        function renderLeaderboard() {
+            const list = document.getElementById('leaderboardList');
+            if (!list) return;
+
+            const combined = [
+                ...baseLeaderboard,
+                { name: `You (Level ${Math.min(currentQuizIdx + 1, 80)})`, score: score, isUser: true }
+            ].sort((a, b) => b.score - a.score);
+
+            list.innerHTML = combined.map(entry => `
+                <div class="flex justify-between p-2 rounded border ${entry.isUser ? 'bg-acsCrimson/30 border-acsCrimson font-bold' : 'bg-acsNavy border-slate-700'}">
+                    <span>${entry.name}</span>
+                    <span class="text-acsGold font-bold">${entry.score}/80</span>
+                </div>
+            `).join('');
+        }
+
+        function initQuiz() {
+            currentQuizIdx = 0;
+            score = 0;
+            timeLeft = 120;
+            renderLeaderboard();
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(Math.max(timeLeft, 0) / 60);
+                let secs = Math.max(timeLeft, 0) % 60;
+                const timerEl = document.getElementById('quizTimer');
+                if (timerEl) {
+                    timerEl.innerText = `⏳ Time Left: ${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                }
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    showToast(`⏳ Time's up! You reached Level ${currentQuizIdx + 1} with ${score}/80 points!`);
+                }
+            }, 1000);
+            loadQuizQuestion();
+        }
+
+        function getTierLabel(idx) {
+            if (idx < 25) return "Tier 1: Super Easy (Q1–25)";
+            if (idx < 50) return "Tier 2: Moderate (Q26–50)";
+            if (idx < 70) return "Tier 3: Most Difficult (Q51–70)";
+            return "Tier 4: 10 Challenging Boss Questions (Q71–80)";
+        }
+
+        function loadQuizQuestion() {
+            const card = document.getElementById('quizCard');
+            if (!card) return;
+
+            if (currentQuizIdx >= quizBank.length) {
+                clearInterval(timerInterval);
+                card.innerHTML = `<div class='text-center py-8 space-y-3'><h3 class='text-2xl font-bold text-acsGold'>🎉 Stage Cleared! Princess Peach is Saved!</h3><p class='text-sm text-slate-300'>You conquered all 80 Super Mario History Quest questions!</p><button onclick='initQuiz()' class='bg-acsCrimson text-white px-6 py-2.5 rounded-xl font-bold text-xs'>Play Again</button></div>`;
+                return;
+            }
+
+            const qData = quizBank[currentQuizIdx];
+            document.getElementById('quizProgress').innerText = `Question ${currentQuizIdx + 1} of 80`;
+            document.getElementById('quizTier').innerText = getTierLabel(currentQuizIdx);
+
+            // Shuffle options while preserving correct answer tracking
+            const mappedOpts = qData.opts.map((text, i) => ({ text, isCorrect: i === qData.ans }))
+                                         .sort(() => Math.random() - 0.5);
+
+            card.innerHTML = `
+                <p id="quizQuestion" class="text-sm md:text-base font-semibold text-white">${qData.q}</p>
+                <div id="quizOptions" class="grid grid-cols-1 gap-2"></div>
+            `;
+
+            const optsDiv = document.getElementById('quizOptions');
+            mappedOpts.forEach((optObj, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-3 rounded-lg bg-acsNavy border border-slate-700 text-xs font-medium hover:border-acsGold transition flex items-center justify-between";
+                btn.innerHTML = `<span>${optObj.text}</span><span class='text-slate-500 text-[10px]'>Choice ${String.fromCharCode(65 + idx)}</span>`;
+                btn.onclick = () => checkQuizAnswer(btn, optObj.isCorrect);
+                optsDiv.appendChild(btn);
+            });
+            document.getElementById('quizFeedback').classList.add('hidden');
+        }
+
+        function checkQuizAnswer(btnEl, isCorrect) {
+            const feedback = document.getElementById('quizFeedback');
+            feedback.classList.remove('hidden');
+
+            if (isCorrect) {
+                feedback.className = "text-xs font-bold p-3 rounded-lg bg-emerald-900/50 border border-emerald-500 text-emerald-200";
+                feedback.innerText = "⭐ Correct! Mario powers up! Advancing to next level...";
+                btnEl.classList.add('border-emerald-500', 'bg-emerald-950/60');
+                score++;
+                renderLeaderboard();
+
+                document.querySelectorAll('#quizOptions button').forEach(b => b.disabled = true);
+
+                setTimeout(() => {
+                    currentQuizIdx++;
+                    loadQuizQuestion();
+                }, 850);
+            } else {
+                feedback.className = "text-xs font-bold p-3 rounded-lg bg-red-900/50 border border-red-500 text-red-200";
+                feedback.innerText = "❌ Bowser blocked you! Incorrect—keep trying until you get it right!";
+                btnEl.classList.add('border-red-500', 'opacity-60');
+                btnEl.disabled = true;
+            }
+        }
+
+        window.onload = () => {
+            resetDragDrop();
+            initTrueFalse();
+            initQuiz();
+        };
+    </script>
+</body>
+</html>
