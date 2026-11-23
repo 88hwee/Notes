@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 8: Merger & Separation (1959–1965) | ACS(I) History Dossier</title>
+    <!-- Tailwind CSS for modern responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        acsNavy: '#091833',
+                        acsNavyLight: '#0f2247',
+                        acsNavyCard: '#132a58',
+                        acsCrimson: '#b91c1c',
+                        acsCrimsonDark: '#991b1b',
+                        acsGold: '#eab308',
+                        acsGoldLight: '#fef08a'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #091833; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #b91c1c; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-acsNavy text-slate-100 min-h-screen flex flex-col justify-between custom-scrollbar pb-24 md:pb-12">
+
+    <!-- TOP HEADER -->
+    <header class="bg-acsNavyLight border-b border-acsCrimson/40 sticky top-0 z-40 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row justify-between items-center gap-3">
+            <div class="flex items-center space-x-3">
+                <div class="bg-acsCrimson text-acsGold font-bold px-3 py-1.5 rounded-lg text-sm border border-acsGold/30">
+                    ACS(I) SEC 2 HISTORY
+                </div>
+                <div>
+                    <h1 class="text-lg md:text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                        <span>Chapter 8: Merger & Separation (1959–1965)</span>
+                    </h1>
+                    <p class="text-xs text-slate-300">MOE Lower Secondary History Interactive Dossier & Skills Lab</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 w-full md:w-auto justify-end">
+                <button onclick="toggleTeacherGuide()" class="bg-acsGold text-acsNavy px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-acsGoldLight transition flex items-center gap-1.5 shadow">
+                    <span>🎓 Teacher Guide</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- IN-PAGE NOTIFICATION BANNER (Replaces alert()) -->
+    <div id="toastBanner" class="hidden fixed top-16 left-1/2 transform -translate-x-1/2 z-50 bg-acsCrimson text-white px-5 py-3 rounded-xl shadow-2xl border border-acsGold text-xs md:text-sm font-bold flex items-center gap-3">
+        <span id="toastMessage"></span>
+        <button onclick="document.getElementById('toastBanner').classList.add('hidden')" class="text-acsGold hover:text-white">✕</button>
+    </div>
+
+    <!-- TEACHER GUIDE DRAWER -->
+    <div id="teacherGuideModal" class="hidden bg-acsNavyCard border-b border-acsGold/40 px-4 py-4 shadow-inner">
+        <div class="max-w-5xl mx-auto text-xs md:text-sm text-slate-200 space-y-2">
+            <div class="flex justify-between items-center font-bold text-acsGold border-b border-slate-700 pb-1">
+                <span>🎓 Teacher's Classroom Lesson Guide & Syllabus Objectives</span>
+                <button onclick="toggleTeacherGuide()" class="text-slate-400 hover:text-white font-bold px-2 py-0.5">✕ Close</button>
+            </div>
+            <p><strong>MOE Syllabus Inquiry:</strong> Why did Singapore merge with Malaya to form Malaysia in 1963, and why did the two countries separate in 1965?</p>
+            <p><strong>Pedagogical Flow:</strong> Explore Modules 01–04 for post-1959 PAP challenges, merger motivations, and merger tensions; Module 05 for <strong>The Albatross File</strong> historiographical reframing; Module 06 for primary sources; Module 07 for SBCS LORMS mastery; and Module 08 for Super Mario History Quest revision.</p>
+        </div>
+    </div>
+
+    <!-- MAIN APP CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 py-6 w-full flex-grow">
+
+        <!-- DESKTOP TABS NAVIGATION -->
+        <nav class="hidden md:flex flex-wrap gap-1.5 mb-6 bg-acsNavyLight p-2 rounded-xl border border-slate-700/60 shadow">
+            <button onclick="switchTab('mod1')" id="btn-mod1" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold bg-acsCrimson text-white transition shadow">01 Post-1959 PAP Challenges</button>
+            <button onclick="switchTab('mod2')" id="btn-mod2" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold bg-acsNavyCard text-slate-300 hover:bg-slate-800 transition">02 Reasons for Merger</button>
+            <button onclick="switchTab('mod3')" id="btn-mod3" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold bg-acsNavyCard text-slate-300 hover:bg-slate-800 transition">03 Problems After Merger</button>
+            <button onclick="switchTab('mod4')" id="btn-mod4" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold bg-acsNavyCard text-slate-300 hover:bg-slate-800 transition">04 1964 Racial Riots</button>
+            <button onclick="switchTab('mod5')" id="btn-mod5" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold bg-acsNavyCard text-slate-300 hover:bg-slate-800 transition">05 The Albatross File</button>
+            <button onclick="switchTab('mod6')" id="btn-mod6" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold bg-acsNavyCard text-slate-300 hover:bg-slate-800 transition">06 Historical Sources</button>
+            <button onclick="switchTab('mod7')" id="btn-mod7" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold bg-acsNavyCard text-slate-300 hover:bg-slate-800 transition">07 SBCS Skills Lab</button>
+            <button onclick="switchTab('mod8')" id="btn-mod8" class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold bg-acsNavyCard text-slate-300 hover:bg-slate-800 transition">08 History Hangman</button>
+        </nav>
+
+        <!-- MODULE CONTENT AREA -->
+        <div class="bg-acsNavyLight rounded-2xl border border-slate-700/80 p-5 md:p-8 shadow-2xl">
+
+            <!-- MODULE 01: CHALLENGES PAP FACED AFTER THE 1959 ELECTIONS -->
+            <section id="mod1" class="module-content space-y-6">
+                <div class="border-l-4 border-acsGold pl-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-acsGold">Module 01</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-white">Challenges the PAP Faced After the 1959 Elections</h2>
+                </div>
+                <p class="text-sm md:text-base text-slate-300 leading-relaxed">
+                    When the People's Action Party (PAP) formed Singapore's first fully internally self-governing administration on <strong>3 June 1959</strong>, it inherited pressing economic, social, and internal political challenges that threatened Singapore's survival.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2">
+                        <span class="text-[11px] font-bold uppercase text-acsGold">Economic & Social Pressure</span>
+                        <h3 class="font-bold text-white text-sm">1. Unemployment & Housing Crisis</h3>
+                        <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                            <li><strong>High Unemployment:</strong> Rapid population growth created a young workforce, while entrepôt trade alone could not generate enough jobs.</li>
+                            <li><strong>Limited Land & Resources:</strong> Singapore lacked natural resources and a large domestic market to support new manufacturing industries.</li>
+                            <li><strong>Severe Overcrowding:</strong> Thousands lived in cramped urban slums and squatter settlements until the Housing & Development Board (HDB) was formed in 1960.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2">
+                        <span class="text-[11px] font-bold uppercase text-acsGold">Internal Party Split (1961)</span>
+                        <h3 class="font-bold text-white text-sm">2. Moderates vs. Pro-Communists</h3>
+                        <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                            <li><strong>Ideological Divide:</strong> Lee Kuan Yew's English-educated moderates favoured democratic socialism and merger with Malaya, while Lim Chin Siong's radical left-wing opposed merger terms.</li>
+                            <li><strong>By-Election Defeats (1961):</strong> Left-wing factions backed Ong Eng Guan in Hong Lim and David Marshall in Anson, defeating PAP candidates.</li>
+                            <li><strong>Formation of Barisan Sosialis:</strong> In July 1961, 13 PAP assemblymen broke away to form the <em>Barisan Sosialis</em>, leaving the PAP with a razor-thin 26–25 majority.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2">
+                        <span class="text-[11px] font-bold uppercase text-acsGold">Incomplete Independence</span>
+                        <h3 class="font-bold text-white text-sm">3. Securing Full Independence</h3>
+                        <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+                            <li><strong>British Control Retained:</strong> Under the 1958 State of Singapore Act, Britain still controlled defence and external affairs.</li>
+                            <li><strong>Colonial Skepticism:</strong> Britain believed Singapore was too small and vulnerable to communist subversion to survive as an independent country on its own.</li>
+                            <li><strong>Only Viable Path:</strong> British officials indicated they would only grant Singapore full independence through a merger with the Federation of Malaya.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODULE 02: REASONS FOR MERGER (SINGAPORE VS MALAYA) + DRAG & DROP -->
+            <section id="mod2" class="module-content space-y-6 hidden">
+                <div class="border-l-4 border-acsGold pl-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-acsGold">Module 02</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-white">Motivations for Merger: Singapore vs. Malaya (1961–1963)</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Singapore's Reasons -->
+                    <div class="bg-acsNavyCard p-5 rounded-xl border border-slate-700 space-y-3">
+                        <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-acsCrimson/30 text-acsGoldLight border border-acsCrimson">Singapore's Perspective (PAP)</span>
+                        <h3 class="font-bold text-white text-base">Why Singapore Wanted Merger</h3>
+                        <ul class="text-xs text-slate-300 space-y-2 list-disc pl-4 leading-relaxed">
+                            <li><strong>1. Achieve Full Independence:</strong> Britain would only relinquish control over defence and external affairs if Singapore merged with Malaya.</li>
+                            <li><strong>2. Economic Survival via a Common Market:</strong> Malaya had imposed tariffs on Singapore-manufactured goods. Merger promised a large <em>Common Market</em> with free movement of goods and access to Malaya's rich hinterland raw materials (tin, rubber).</li>
+                            <li><strong>3. Curb Communist Influence:</strong> With joint Internal Security Council backing and Malaya's strong anti-communist stance, PAP moderates could contain radical left-wing subversion.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Malaya's Reasons -->
+                    <div class="bg-acsNavyCard p-5 rounded-xl border border-slate-700 space-y-3">
+                        <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-acsGold text-acsNavy">Malaya's Perspective (Tunku Abdul Rahman)</span>
+                        <h3 class="font-bold text-white text-base">Why Malaya Agreed to Merger</h3>
+                        <ul class="text-xs text-slate-300 space-y-2 list-disc pl-4 leading-relaxed">
+                            <li><strong>1. Fear of an Independent Communist Singapore:</strong> Initially, Tunku Abdul Rahman opposed merger. However, after PAP's 1961 by-election losses and the rise of Barisan Sosialis, Tunku feared an independent Singapore could turn into a "Cuba" on Malaya's doorstep.</li>
+                            <li><strong>2. Maintaining Racial Balance ("Super-Merger"):</strong> Merging with Singapore alone would make Chinese outnumber Malays. By including <strong>Sabah, Sarawak, and Brunei</strong> (though Brunei opted out), the indigenous bumiputera population would counterbalance Singapore's Chinese majority.</li>
+                            <li><strong>3. Pathway to Independence for Borneo Territories:</strong> Merger accelerated decolonisation for Sabah and Sarawak under a wider Federation of Malaysia (formed <strong>16 September 1963</strong>).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- REGIONAL RESPONSES TO MERGER: INDONESIA (KONFRONTASI) & THE PHILIPPINES -->
+                <div class="bg-acsNavyCard p-5 rounded-xl border border-acsCrimson/60 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-700 pb-3">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-acsGold">External & Regional Opposition (1963–1966)</span>
+                            <h3 class="font-bold text-white text-base md:text-lg">Responses of Neighbouring Countries: Indonesia &amp; The Philippines</h3>
+                        </div>
+                        <span class="text-[11px] font-semibold bg-acsNavy px-2.5 py-1 rounded border border-slate-700 text-slate-300">UN Cobbold Commission Confirmed Support in Sabah &amp; Sarawak</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Indonesia: Konfrontasi -->
+                        <div class="bg-acsNavy/80 p-4 rounded-xl border border-slate-700 flex flex-col justify-between gap-3">
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-acsCrimson/30 text-red-200 border border-acsCrimson">🇮🇩 Indonesia: Konfrontasi</span>
+                                    <span class="text-[11px] text-slate-400">Jan 1963 – Aug 1966</span>
+                                </div>
+                                <h4 class="font-bold text-white text-sm">President Sukarno's "Crush Malaysia" (<em>Ganyang Malaysia</em>)</h4>
+                                <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
+                                    <li><strong>Why Indonesia Opposed Merger:</strong> President Sukarno viewed the formation of Malaysia as a British "neo-colonialist" plot to encircle Indonesia and keep British military bases in Southeast Asia. Sukarno also harboured ambitions to unite the Malay Archipelago under Indonesian leadership.</li>
+                                    <li><strong>Economic &amp; Military Confrontation:</strong> Indonesia severed all trade ties with Malaysia—hurting Singapore's vital entrepôt trade—and launched cross-border military raids into Sabah and Sarawak.</li>
+                                    <li><strong>Sabotage &amp; Bombings in Singapore:</strong> Indonesian saboteurs carried out over 40 bombings in Singapore, culminating in the <strong>10 March 1965 MacDonald House bombing</strong> on Orchard Road, which killed 3 civilians and injured 33 others.</li>
+                                </ul>
+                            </div>
+                            <div class="pt-2 border-t border-slate-700/80 space-y-1.5">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-acsGold block">🎬 Watch Konfrontasi Documentary Clips:</span>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+                                    <a href="https://www.youtube.com/watch?v=8CBLW9yHWs0" target="_blank" class="bg-acsCrimson hover:bg-acsCrimsonDark text-white font-bold px-2.5 py-1.5 rounded-lg text-[11px] transition shadow text-center">
+                                        ▶ Konfrontasi Clip 1
+                                    </a>
+                                    <a href="https://www.youtube.com/watch?v=eOOfpQfOhK0" target="_blank" class="bg-acsCrimson hover:bg-acsCrimsonDark text-white font-bold px-2.5 py-1.5 rounded-lg text-[11px] transition shadow text-center">
+                                        ▶ Konfrontasi Clip 2
+                                    </a>
+                                    <a href="https://www.youtube.com/watch?v=lCcQWhdItUc" target="_blank" class="bg-acsCrimson hover:bg-acsCrimsonDark text-white font-bold px-2.5 py-1.5 rounded-lg text-[11px] transition shadow text-center">
+                                        ▶ Konfrontasi Clip 3
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- The Philippines: Claim over North Borneo (Sabah) -->
+                        <div class="bg-acsNavy/80 p-4 rounded-xl border border-slate-700 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-sky-950/80 text-sky-200 border border-sky-500/40">🇵🇭 The Philippines</span>
+                                <span class="text-[11px] text-slate-400">1962 – 1966</span>
+                            </div>
+                            <h4 class="font-bold text-white text-sm">Territorial Claim over North Borneo (Sabah)</h4>
+                            <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
+                                <li><strong>Why the Philippines Opposed Merger:</strong> President Diosdado Macapagal refused to recognise Malaysia because the Philippines claimed rightful sovereignty over <strong>North Borneo (Sabah)</strong>, arguing that the territory had only been leased—not ceded—by the Sultan of Sulu to the British North Borneo Company in 1878.</li>
+                                <li><strong>Diplomatic Break:</strong> Unlike Indonesia, the Philippines did not use military force, but it broke off diplomatic relations with Malaysia upon its formation in September 1963.</li>
+                                <li><strong>Resolution:</strong> Despite the <strong>Manila Accord (1963)</strong> and a United Nations mission confirming that the peoples of Sabah and Sarawak freely wished to join Malaysia, the Philippines only restored diplomatic ties in 1966 after President Ferdinand Marcos took office.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIDE-BY-SIDE DRAG & DROP REVISION ACTIVITY -->
+                <div class="bg-acsNavyCard p-4 md:p-5 rounded-xl border border-acsGold/40 space-y-4">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-700 pb-3">
+                        <div>
+                            <h3 class="font-bold text-acsGold text-sm md:text-base">🧩 Revision Challenge: Match Each Merger Factor to the Correct Party</h3>
+                            <p class="text-xs text-slate-300">Drag a historical reason from the left into its matching context on the right (or tap to match on mobile).</p>
+                        </div>
+                        <button onclick="resetDragDrop()" class="bg-acsCrimson hover:bg-acsCrimsonDark text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow">
+                            ↺ Reset Activity
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-2 items-start">
+                        <div class="lg:col-span-5 lg:sticky lg:top-20 space-y-2 bg-acsNavy/60 p-3.5 rounded-xl border border-slate-700/80">
+                            <p class="text-xs font-semibold text-acsGold">1. Historical Factors (Drag or Tap):</p>
+                            <div id="solutionPool" class="space-y-2"></div>
+                        </div>
+
+                        <div class="lg:col-span-7 space-y-2">
+                            <p class="text-xs font-semibold text-red-300">2. Key Contexts (Drop or Tap to Match):</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5" id="problemZones"></div>
+                        </div>
+                    </div>
+
+                    <div id="dndFeedback" class="hidden text-xs md:text-sm font-bold p-3 rounded-xl"></div>
+                </div>
+            </section>
+
+            <!-- MODULE 03: PROBLEMS AFTER MERGER (POLITICAL, SOCIAL, ECONOMIC) -->
+            <section id="mod3" class="module-content space-y-6 hidden">
+                <div class="border-l-4 border-acsGold pl-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-acsGold">Module 03</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-white">Problems After Merger: Political, Economic & Social Clashes (1963–1965)</h2>
+                </div>
+                <p class="text-sm md:text-base text-slate-300 leading-relaxed">
+                    Shortly after Malaysia was formed on <strong>16 September 1963</strong>, deep disagreements emerged between the Singapore State Government (led by the PAP) and the Federal Government in Kuala Lumpur (led by UMNO and the Alliance Party). Instead of uniting the two territories, economic, political, and ideological clashes rapidly eroded trust.
+                </p>
+
+                <!-- 3 ENHANCED THEMATIC CARDS -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                    <!-- 1. Economic Disputes -->
+                    <div class="bg-acsNavyCard p-5 rounded-xl border border-amber-500/40 flex flex-col justify-between gap-4 shadow-lg">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded bg-amber-950/80 text-acsGold border border-acsGold/40">💰 Economic Friction</span>
+                                <span class="text-[11px] text-slate-400 font-semibold">1963–1965</span>
+                            </div>
+                            <h3 class="font-bold text-white text-base">1. Common Market Delays & Revenue Disputes</h3>
+                            <ul class="text-xs text-slate-300 space-y-2 list-disc pl-4 leading-relaxed">
+                                <li><strong>Delay in Common Market:</strong> Kuala Lumpur delayed setting up the promised Common Market and kept tariffs on Singapore goods to protect Malayan industries.</li>
+                                <li><strong>Tax Revenue Hike (40% ➔ 60%):</strong> Singapore originally agreed to contribute 40% of its revenue to the Federal Government, but Kuala Lumpur demanded <strong>60%</strong> due to rising defence costs during <em>Konfrontasi</em>.</li>
+                                <li><strong>Closure of Bank of China:</strong> The Federal Government ordered the closure of the Bank of China in Singapore, threatening vital trade financing with China.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-acsNavy/80 p-3 rounded-lg border border-slate-700 text-[11px] text-acsGoldLight">
+                            <strong>Key Impact:</strong> Singapore felt it was paying heavily into the federation without receiving the economic benefits promised before merger.
+                        </div>
+                    </div>
+
+                    <!-- 2. Political Disputes -->
+                    <div class="bg-acsNavyCard p-5 rounded-xl border border-acsCrimson/60 flex flex-col justify-between gap-4 shadow-lg">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded bg-acsCrimson/30 text-red-200 border border-acsCrimson">🗳️ Political Rivalry</span>
+                                <span class="text-[11px] text-slate-400 font-semibold">1963 & 1964</span>
+                            </div>
+                            <h3 class="font-bold text-white text-base">2. Broken Pacts & Election Clashes</h3>
+                            <ul class="text-xs text-slate-300 space-y-2 list-disc pl-4 leading-relaxed">
+                                <li><strong>1963 Singapore State Election:</strong> UMNO formed the Singapore Alliance Party to contest against the PAP, breaking an informal understanding not to interfere in each other's elections. PAP swept 37 of 51 seats, including all Malay-majority wards.</li>
+                                <li><strong>1964 Federal Election:</strong> In retaliation, the PAP contested 9 seats on the Malaysian mainland (winning 1, Devan Nair in Bangsar). UMNO leaders viewed this as a direct threat to their political dominance.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-acsNavy/80 p-3 rounded-lg border border-slate-700 text-[11px] text-acsGoldLight">
+                            <strong>Key Impact:</strong> Turned the PAP and UMNO from federation partners into bitter political rivals competing for the same voters.
+                        </div>
+                    </div>
+
+                    <!-- 3. Social & Ideological Disputes -->
+                    <div class="bg-acsNavyCard p-5 rounded-xl border border-sky-500/40 flex flex-col justify-between gap-4 shadow-lg">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded bg-sky-950/80 text-sky-200 border border-sky-500/40">⚖️ Social & Ideological Divide</span>
+                                <span class="text-[11px] text-slate-400 font-semibold">1964–1965</span>
+                            </div>
+                            <h3 class="font-bold text-white text-base">3. "Malaysian Malaysia" vs. Malay Special Rights</h3>
+                            <ul class="text-xs text-slate-300 space-y-2 list-disc pl-4 leading-relaxed">
+                                <li><strong>Communal vs. Multiracial Governance:</strong> The Alliance Party governed along communal (race-based) lines and upheld special privileges for Malays in employment, business, and education to uplift their economic position.</li>
+                                <li><strong>"Malaysian Malaysia" Campaign:</strong> In May 1965, the PAP formed the <em>Malaysian Solidarity Convention (MSC)</em>, campaigning for a meritocratic "Malaysian Malaysia" where no race enjoyed special privileges.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-acsNavy/80 p-3 rounded-lg border border-slate-700 text-[11px] text-acsGoldLight">
+                            <strong>Key Impact:</strong> UMNO "ultras" accused the PAP of challenging Malay constitutional rights, inflaming communal distrust across Malaysia.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIDE-BY-SIDE PERSPECTIVE COMPARISON TABLE -->
+                <div class="bg-acsNavyCard p-5 rounded-xl border border-slate-700 space-y-3">
+                    <h3 class="font-bold text-acsGold text-sm md:text-base">🔍 Two Sides of the Conflict: Singapore (PAP) vs. Kuala Lumpur (Alliance / UMNO)</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs border-collapse border border-slate-700">
+                            <thead>
+                                <tr class="bg-acsNavy text-acsGold">
+                                    <th class="p-2.5 border border-slate-700 w-1/5">Issue</th>
+                                    <th class="p-2.5 border border-slate-700 w-2/5">Singapore State Government (PAP) View</th>
+                                    <th class="p-2.5 border border-slate-700 w-2/5">Federal Government (Kuala Lumpur) View</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-slate-300">
+                                <tr>
+                                    <td class="p-2.5 border border-slate-700 font-bold text-white">Common Market & Revenue</td>
+                                    <td class="p-2.5 border border-slate-700">Expected swift tariff removal to create jobs; viewed the 60% revenue demand and Bank of China closure as unfair punishment.</td>
+                                    <td class="p-2.5 border border-slate-700">Needed tariffs to protect developing Malayan factories and higher revenue from prosperous Singapore to fund <em>Konfrontasi</em> defence.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 border border-slate-700 font-bold text-white">1963 & 1964 Elections</td>
+                                    <td class="p-2.5 border border-slate-700">Argued UMNO broke the non-interference pact first in 1963, and PAP had every constitutional right to contest as a Malaysian party in 1964.</td>
+                                    <td class="p-2.5 border border-slate-700">Viewed PAP's entry into mainland elections as an attempt to undermine UMNO and displace the MCA as the voice of Malaysian Chinese.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 border border-slate-700 font-bold text-white">Governance & Race</td>
+                                    <td class="p-2.5 border border-slate-700">Believed meritocracy and equal opportunities ("Malaysian Malaysia") were essential for a fair, united multiracial nation.</td>
+                                    <td class="p-2.5 border border-slate-700">Believed Malay special privileges were vital to correct economic imbalances and preserve stability in the federation.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- QUICK CONCEPT CHECK (CLASSIFY THE CLASH) -->
+                <div class="bg-acsNavyCard p-5 rounded-xl border border-acsGold/40 space-y-3">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-700 pb-2.5">
+                        <div>
+                            <h3 class="font-bold text-acsGold text-sm">⚡ Quick Concept Check: Classify the Post-Merger Problem</h3>
+                            <p class="text-xs text-slate-300">Identify whether each historical development was primarily an <strong>Economic</strong>, <strong>Political</strong>, or <strong>Social/Ideological</strong> problem.</p>
+                        </div>
+                        <button onclick="resetMod3Check()" class="bg-acsCrimson hover:bg-acsCrimsonDark text-white px-3 py-1 rounded-lg text-xs font-bold transition">↺ Reset</button>
+                    </div>
+                    <div id="mod3CheckContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                </div>
+            </section>
+
+            <!-- MODULE 04: 1964 RACIAL RIOTS & SEPARATION -->
+            <section id="mod4" class="module-content space-y-6 hidden">
+                <div class="border-l-4 border-acsGold pl-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-acsGold">Module 04</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-white">The 1964 Racial Riots & Road to Separation (9 August 1965)</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="bg-acsNavyCard p-5 rounded-xl border border-slate-700 flex flex-col justify-between gap-4">
+                        <div class="space-y-2">
+                            <span class="text-[11px] font-bold uppercase text-acsGold">July & September 1964</span>
+                            <h3 class="font-bold text-white text-base">1. The 1964 Racial Riots in Singapore</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Tensions escalated when UMNO leaders and Malay newspapers like <em>Utusan Melayu</em> accused the PAP of neglecting Singapore Malays, particularly over urban resettlement in Kallang. On <strong>21 July 1964</strong>, during a procession celebrating Prophet Muhammad's birthday, clashes broke out between Malay and Chinese groups, followed by a second outbreak in September. Across both riots, <strong>36 people were killed and over 550 injured</strong>, forcing island-wide curfews.
+                            </p>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=P9_l4Vp1wLA" target="_blank" class="bg-acsCrimson hover:bg-acsCrimsonDark text-white font-bold px-4 py-2 rounded-lg text-xs transition shadow text-center">
+                            ▶ Watch 1964 Racial Riots Documentary Clip
+                        </a>
+                    </div>
+
+                    <div class="bg-acsNavyCard p-5 rounded-xl border border-slate-700 flex flex-col justify-between gap-4">
+                        <div class="space-y-2">
+                            <span class="text-[11px] font-bold uppercase text-acsGold">9 August 1965</span>
+                            <h3 class="font-bold text-white text-base">2. Separation & Independence</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Fearing that worsening communal rhetoric and clashes between Kuala Lumpur and Singapore would trigger widespread bloodshed across Malaysia, Prime Minister <strong>Tunku Abdul Rahman</strong> decided that separation was the only peaceful solution. Secret negotiations took place in July–August 1965, culminating in the Separation Agreement signed on 7 August and proclaimed on <strong>9 August 1965</strong>, making Singapore an independent, sovereign nation.
+                            </p>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=5cI8Tp84JlA" target="_blank" class="bg-acsCrimson hover:bg-acsCrimsonDark text-white font-bold px-4 py-2 rounded-lg text-xs transition shadow text-center">
+                            ▶ Watch 9 August 1965 Proclamation Clip
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODULE 05: THE ALBATROSS FILE (REFRAMING SEPARATION) -->
+            <section id="mod5" class="module-content space-y-6 hidden">
+                <div class="border-l-4 border-acsGold pl-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-acsGold">Module 05 • Historiography & Declassified Archives</span>
+                        <h2 class="text-xl md:text-2xl font-bold text-white">The Albatross File: How It Reframes Reasons for Separation</h2>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=mwG-Dp00sDY" target="_blank" class="bg-acsCrimson hover:bg-acsCrimsonDark text-white font-bold px-4 py-2 rounded-lg text-xs transition shadow text-center shrink-0">
+                        ▶ Watch The Albatross File Video
+                    </a>
+                </div>
+                <p class="text-sm md:text-base text-slate-300 leading-relaxed">
+                    For decades, the popular narrative portrayed separation solely as a sudden, unilateral expulsion of Singapore by Tunku Abdul Rahman. However, the declassification of <strong>"The Albatross File"</strong>—a top-secret folder kept by Deputy Prime Minister <strong>Dr Goh Keng Swee</strong> (named after his remark that merger had become an "albatross around our necks")—significantly reframes how historians understand the events of 1965.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2">
+                        <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-acsNavy text-acsGold border border-acsGold/30">Reframing #1</span>
+                        <h3 class="font-bold text-white text-sm">1. Active Negotiation, Not Mere Passive Expulsion</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            The Albatross File reveals that Singapore's leaders—led by <strong>Dr Goh Keng Swee</strong>—were not merely passive victims shocked by Tunku's decision. Instead, Dr Goh actively initiated and negotiated a clean constitutional break with Malaysian leaders (Tun Abdul Razak and Tun Dr Ismail) from July 1965 after realizing merger terms were unworkable.
+                        </p>
+                    </div>
+
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2">
+                        <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-acsNavy text-acsGold border border-acsGold/30">Reframing #2</span>
+                        <h3 class="font-bold text-white text-sm">2. Why Goh Viewed Merger as an "Albatross"</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Cabinet papers inside the file show that Kuala Lumpur refused to implement the Common Market, demanded 60% of Singapore's revenue, and threatened to arrest PAP leaders. Dr Goh concluded that remaining inside Malaysia crippled Singapore's economic autonomy while exposing its citizens to severe communal danger.
+                        </p>
+                    </div>
+
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2">
+                        <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-acsNavy text-acsGold border border-acsGold/30">Reframing #3</span>
+                        <h3 class="font-bold text-white text-sm">3. Secret Discussions & Rejection of Looser Federation</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Lee Kuan Yew initially explored a looser confederation ("hive-off" arrangement) where Singapore retained autonomy in finance and internal security while staying loosely linked to Malaysia. However, Dr Goh's secret notes show he deliberately steered negotiations toward <strong>complete independence</strong>, believing a half-way arrangement would only prolong political friction.
+                        </p>
+                    </div>
+
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2">
+                        <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-acsNavy text-acsGold border border-acsGold/30">Reframing #4</span>
+                        <h3 class="font-bold text-white text-sm">4. Extreme Secrecy to Prevent British & Ultra Interference</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            The file demonstrates why negotiations were kept strictly confidential even from the British High Commission until the final hour: both Singaporean and Malaysian moderates feared that British pressure to preserve the federation or actions by UMNO "ultras" could derail a peaceful, orderly separation.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- TRUE OR FALSE REVISION: THE ALBATROSS FILE & SEPARATION -->
+                <div class="bg-acsNavyCard p-5 rounded-xl border border-acsGold/40 space-y-4 mt-4">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-700 pb-3">
+                        <div>
+                            <h3 class="font-bold text-acsGold text-sm md:text-base">✅ True or False Check: Reframing Separation with The Albatross File</h3>
+                            <p class="text-xs text-slate-300">Test how declassified evidence changes our historical interpretation of 1965.</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span id="tfScoreDisplay" class="text-xs font-bold bg-acsNavy px-3 py-1.5 rounded-lg border border-slate-700 text-acsGold">Score: 0 / 6</span>
+                            <button onclick="initTrueFalse()" class="bg-acsCrimson hover:bg-acsCrimsonDark text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow">
+                                ↺ Reset Check
+                            </button>
+                        </div>
+                    </div>
+                    <div id="tfQuestionsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                </div>
+            </section>
+
+            <!-- MODULE 06: HISTORICAL SOURCES -->
+            <section id="mod6" class="module-content space-y-6 hidden">
+                <div class="border-l-4 border-acsGold pl-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-acsGold">Module 06</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-white">Historical Sources on Merger & Separation</h2>
+                </div>
+                <div class="space-y-4 text-xs md:text-sm text-slate-300">
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2">
+                        <span class="font-bold text-acsGold">Source A: Adapted from a radio broadcast by Prime Minister Lee Kuan Yew, September 1961</span>
+                        <p class="italic text-slate-300 leading-relaxed">"Merger between the Federation and Singapore is as inevitable as the rising and setting of the sun. The two territories are so intertwined and interwoven in their economic, political and military complex that no man can keep them apart forever. Without merger, Singapore's economy will stagnate and unemployment will mount."</p>
+                    </div>
+
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2">
+                        <span class="font-bold text-acsGold">Source B: Adapted from a speech by Malayan Prime Minister Tunku Abdul Rahman to the Foreign Correspondents' Association in Singapore, 27 May 1961</span>
+                        <p class="italic text-slate-300 leading-relaxed">"Malaya today as a nation realises that she cannot stand alone and in isolation... Sooner or later she should have an understanding with Britain and the peoples of the territories of Singapore, North Borneo, Brunei and Sarawak. It is premature for me to say now how this closer understanding can be brought about, but it is inevitable that we should look ahead to this objective."</p>
+                    </div>
+
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2">
+                        <span class="font-bold text-acsGold">Source C: Adapted from Dr Goh Keng Swee's private notes in The Albatross File, July 1965</span>
+                        <p class="italic text-slate-300 leading-relaxed">"The central government is determined to bring Singapore to heel... There is no sign of the Common Market materialising, while we are asked to bear a heavier share of federal taxation. Worse still, communal tensions are being whipped up to a dangerous pitch. It is far better for us to part ways cleanly now than to remain trapped in a union that benefits neither side."</p>
+                    </div>
+
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-2">
+                        <span class="font-bold text-acsGold">Source D: Adapted from Tunku Abdul Rahman's speech in the Malaysian Parliament, 9 August 1965</span>
+                        <p class="italic text-slate-300 leading-relaxed">"In the end we find that there are only two courses of action open to us. Number one is to take repressive measures against the Singapore Government or its leaders for the behaviour of some of its leaders, and number two is to sever all connection with a State Government that has ceased to give even a measure of loyalty to the Central Government. The position of the Central Government, not only at home but worse still abroad, has been mocked at. We had to choose the second course."</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODULE 07: SBCS SKILLS LAB -->
+            <section id="mod7" class="module-content space-y-6 hidden">
+                <div class="border-l-4 border-acsGold pl-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-acsGold">Module 07</span>
+                    <h2 class="text-xl md:text-2xl font-bold text-white">SBCS Skills Lab (Give, Inference, Purpose & Comparison)</h2>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-acsNavyCard p-4 rounded-xl border border-slate-700 space-y-3">
+                        <h3 class="font-bold text-acsGold text-sm">Q1. Inference Question (5 Marks)</h3>
+                        <p class="text-xs text-slate-300">What can you infer from Source C about Dr Goh Keng Swee's attitude towards Malaysia in July 1965? Explain your answer.</p>
+                        <textarea rows="3" class="w-full bg-acsNavy text-xs p-3 rounded-lg border border-slate-700 text-slate-100 focus:outline-none focus:border-acsGold" placeholder="Write your P-E-E-K response..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODULE 08: HISTORY HANGMAN & CONCEPT LINKER -->
+            <section id="mod8" class="module-content space-y-6 hidden">
+                <div class="border-l-4 border-acsGold pl-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-acsGold">Module 08 • Active Recall & Causation</span>
+                        <h2 class="text-xl md:text-2xl font-bold text-white">Historical Hangman: Clues & Essay Links</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="hmScoreBadge" class="text-xs font-bold bg-acsNavy px-3 py-1.5 rounded-lg border border-acsGold/40 text-acsGold">Solved: 0 / 9</span>
+                        <button onclick="initHangman()" class="bg-acsCrimson hover:bg-acsCrimsonDark text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow">
+                            ↺ Restart All
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Left Column: SVG Gallows & Status -->
+                    <div class="lg:col-span-4 bg-acsNavyCard p-5 rounded-xl border border-slate-700 flex flex-col items-center justify-between space-y-4">
+                        <div class="w-full flex justify-between items-center text-xs font-bold">
+                            <span id="hmWordCounter" class="text-acsGold">Word 1 of 9</span>
+                            <span id="hmLivesText" class="text-red-300">❤️ Lives Left: 6 / 6</span>
+                        </div>
+
+                        <!-- Interactive SVG Hangman Figure -->
+                        <div class="bg-acsNavy/80 p-4 rounded-xl border border-slate-700/80 w-full flex justify-center">
+                            <svg viewBox="0 0 200 220" class="w-44 h-48 stroke-slate-200" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                                <!-- Gallows Base & Frame -->
+                                <line x1="20" y1="200" x2="140" y2="200" class="stroke-acsGold" />
+                                <line x1="55" y1="200" x2="55" y2="20" class="stroke-acsGold" />
+                                <line x1="55" y1="20" x2="135" y2="20" class="stroke-acsGold" />
+                                <line x1="55" y1="50" x2="85" y2="20" class="stroke-acsGold" />
+                                <line x1="135" y1="20" x2="135" y2="45" class="stroke-slate-400" stroke-width="3" />
+
+                                <!-- Part 1: Head -->
+                                <circle id="hm-part-0" cx="135" cy="63" r="18" class="hidden stroke-red-400" />
+                                <!-- Part 2: Body -->
+                                <line id="hm-part-1" x1="135" y1="81" x2="135" y2="135" class="hidden stroke-red-400" />
+                                <!-- Part 3: Left Arm -->
+                                <line id="hm-part-2" x1="135" y1="95" x2="110" y2="120" class="hidden stroke-red-400" />
+                                <!-- Part 4: Right Arm -->
+                                <line id="hm-part-3" x1="135" y1="95" x2="160" y2="120" class="hidden stroke-red-400" />
+                                <!-- Part 5: Left Leg -->
+                                <line id="hm-part-4" x1="135" y1="135" x2="113" y2="172" class="hidden stroke-red-400" />
+                                <!-- Part 6: Right Leg -->
+                                <line id="hm-part-5" x1="135" y1="135" x2="157" y2="172" class="hidden stroke-red-400" />
+                            </svg>
+                        </div>
+
+                        <p class="text-[11px] text-slate-400 text-center leading-relaxed">
+                            💡 Guess the key Chapter 8 term using the historical clue. Solving each word unlocks its direct <strong>Exam Essay Link</strong>!
+                        </p>
+                    </div>
+
+                    <!-- Right Column: Clue, Masked Word, Keyboard & Essay Explanation Link -->
+                    <div class="lg:col-span-8 bg-acsNavyCard p-5 rounded-xl border border-slate-700 space-y-5">
+                        <!-- Clue Box -->
+                        <div class="bg-acsNavy p-4 rounded-xl border border-acsGold/40 space-y-1.5">
+                            <span id="hmCategoryTag" class="text-[11px] font-bold uppercase tracking-wider text-acsGold">Category: Motivations for Merger</span>
+                            <p id="hmClueText" class="text-xs md:text-sm text-slate-200 leading-relaxed font-medium">Loading clue...</p>
+                        </div>
+
+                        <!-- Masked Word Slots -->
+                        <div id="hmWordDisplay" class="flex flex-wrap justify-center gap-2 py-3 min-h-[56px]"></div>
+
+                        <!-- On-Screen A-Z Keyboard -->
+                        <div id="hmKeyboard" class="grid grid-cols-7 sm:grid-cols-9 gap-1.5"></div>
+
+                        <!-- Result & How It Links to the Question Panel -->
+                        <div id="hmResultCard" class="hidden p-4 rounded-xl border space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 id="hmResultTitle" class="font-bold text-sm md:text-base"></h3>
+                                <button onclick="nextHangmanWord()" id="hmNextBtn" class="bg-acsGold hover:bg-acsGoldLight text-acsNavy px-4 py-1.5 rounded-lg text-xs font-bold transition shadow">
+                                    Next Concept ➔
+                                </button>
+                            </div>
+                            <div class="bg-acsNavy/90 p-3.5 rounded-lg border border-slate-700 space-y-1.5">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-acsGold">🔗 How This Links to the Inquiry Question:</span>
+                                <p id="hmLinkExplanation" class="text-xs md:text-sm text-slate-200 leading-relaxed"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- FIXED BOTTOM MOBILE NAVIGATION BAR -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-acsNavyLight border-t border-slate-700 p-2 grid grid-cols-8 gap-1 z-50 shadow-2xl">
+        <button onclick="switchTab('mod1')" id="bm-mod1" class="mob-btn py-2 text-[10px] font-bold text-center bg-acsCrimson text-white rounded">01</button>
+        <button onclick="switchTab('mod2')" id="bm-mod2" class="mob-btn py-2 text-[10px] font-bold text-center bg-acsNavyCard text-slate-300 rounded">02</button>
+        <button onclick="switchTab('mod3')" id="bm-mod3" class="mob-btn py-2 text-[10px] font-bold text-center bg-acsNavyCard text-slate-300 rounded">03</button>
+        <button onclick="switchTab('mod4')" id="bm-mod4" class="mob-btn py-2 text-[10px] font-bold text-center bg-acsNavyCard text-slate-300 rounded">04</button>
+        <button onclick="switchTab('mod5')" id="bm-mod5" class="mob-btn py-2 text-[10px] font-bold text-center bg-acsNavyCard text-slate-300 rounded">05</button>
+        <button onclick="switchTab('mod6')" id="bm-mod6" class="mob-btn py-2 text-[10px] font-bold text-center bg-acsNavyCard text-slate-300 rounded">06</button>
+        <button onclick="switchTab('mod7')" id="bm-mod7" class="mob-btn py-2 text-[10px] font-bold text-center bg-acsNavyCard text-slate-300 rounded">07</button>
+        <button onclick="switchTab('mod8')" id="bm-mod8" class="mob-btn py-2 text-[10px] font-bold text-center bg-acsNavyCard text-slate-300 rounded">08</button>
+    </nav>
+
+    <!-- FOOTER -->
+    <footer class="bg-acsNavyLight border-t border-slate-800 py-4 text-center text-xs text-acsGold font-bold tracking-wide">
+        To God Be the Glory, The Best is Yet to Be!
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        function showToast(msg) {
+            const banner = document.getElementById('toastBanner');
+            document.getElementById('toastMessage').innerText = msg;
+            banner.classList.remove('hidden');
+        }
+
+        function toggleTeacherGuide() {
+            document.getElementById('teacherGuideModal').classList.toggle('hidden');
+        }
+
+        function switchTab(modId) {
+            document.querySelectorAll('.module-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(modId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-acsCrimson', 'text-white');
+                btn.classList.add('bg-acsNavyCard', 'text-slate-300');
+            });
+            const activeBtn = document.getElementById('btn-' + modId);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-acsNavyCard', 'text-slate-300');
+                activeBtn.classList.add('bg-acsCrimson', 'text-white');
+            }
+
+            document.querySelectorAll('.mob-btn').forEach(btn => {
+                btn.classList.remove('bg-acsCrimson', 'text-white');
+                btn.classList.add('bg-acsNavyCard', 'text-slate-300');
+            });
+            const activeMob = document.getElementById('bm-' + modId);
+            if (activeMob) {
+                activeMob.classList.remove('bg-acsNavyCard', 'text-slate-300');
+                activeMob.classList.add('bg-acsCrimson', 'text-white');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // DRAG & DROP REVISION LOGIC (MODULE 02)
+        // ==========================================
+        const dndPairs = [
+            {
+                id: 'm1',
+                problem: 'Singapore\'s Economy: Overcoming small domestic market & Malayan tariffs',
+                solution: 'Establish a Common Market with free movement of goods and access to Malayan hinterland'
+            },
+            {
+                id: 'm2',
+                problem: 'Singapore\'s Political Status: Ending remaining British control over defence & foreign affairs',
+                solution: 'Gain full independence from Britain by merging with the Federation of Malaya'
+            },
+            {
+                id: 'm3',
+                problem: 'Malaya\'s Security Fear: Preventing an independent Singapore from becoming a communist "Cuba"',
+                solution: 'Contain radical left-wing influence through joint internal security control in Malaysia'
+            },
+            {
+                id: 'm4',
+                problem: 'Malaya\'s Demographic Concern: Avoiding a Chinese majority if merging with Singapore alone',
+                solution: 'Include Sabah and Sarawak so indigenous bumiputera populations balanced the ethnic ratio'
+            },
+            {
+                id: 'm5',
+                problem: 'PAP\'s 1961 Internal Crisis: Defeating Barisan Sosialis opposition to merger terms',
+                solution: 'Hold the September 1962 National Referendum where 71% backed Option A'
+            },
+            {
+                id: 'm6',
+                problem: 'Indonesia\'s Opposition (Konfrontasi): Sukarno viewing Malaysia as a British "neo-colonialist" plot',
+                solution: 'Impose trade boycotts, launch Borneo raids, and carry out bombings like MacDonald House (1965)'
+            },
+            {
+                id: 'm7',
+                problem: 'The Philippines\' Opposition: Claiming North Borneo (Sabah) belonged to the Sultanate of Sulu',
+                solution: 'Refuse to recognise the Federation of Malaysia and sever diplomatic relations in 1963'
+            }
+        ];
+
+        let selectedSolutionId = null;
+        let matchedCount = 0;
+
+        document.addEventListener('dragover', (e) => {
+            const threshold = 90;
+            const speed = 15;
+            if (e.clientY < threshold) {
+                window.scrollBy(0, -speed);
+            } else if (window.innerHeight - e.clientY < threshold) {
+                window.scrollBy(0, speed);
+            }
+        });
+
+        function resetDragDrop() {
+            selectedSolutionId = null;
+            matchedCount = 0;
+            const pool = document.getElementById('solutionPool');
+            const zones = document.getElementById('problemZones');
+            const feedback = document.getElementById('dndFeedback');
+            feedback.classList.add('hidden');
+            pool.innerHTML = '';
+            zones.innerHTML = '';
+
+            const shuffledSolutions = [...dndPairs].sort(() => Math.random() - 0.5);
+
+            shuffledSolutions.forEach(item => {
+                const card = document.createElement('div');
+                card.id = 'sol-' + item.id;
+                card.draggable = true;
+                card.className = 'p-3 rounded-lg bg-acsNavy border border-acsGold/50 text-xs text-slate-100 cursor-grab active:cursor-grabbing hover:border-acsGold transition shadow select-none';
+                card.innerText = item.solution;
+
+                card.addEventListener('dragstart', (e) => {
+                    e.dataTransfer.setData('text/plain', item.id);
+                    selectedSolutionId = item.id;
+                });
+
+                card.addEventListener('click', () => {
+                    document.querySelectorAll('#solutionPool div').forEach(el => el.classList.remove('ring-2', 'ring-acsGold', 'bg-acsNavyCard'));
+                    card.classList.add('ring-2', 'ring-acsGold', 'bg-acsNavyCard');
+                    selectedSolutionId = item.id;
+                });
+
+                pool.appendChild(card);
+            });
+
+            dndPairs.forEach(item => {
+                const zone = document.createElement('div');
+                zone.id = 'zone-' + item.id;
+                zone.className = 'p-3.5 rounded-xl bg-acsNavy/90 border border-dashed border-slate-500 text-xs space-y-2 transition';
+                zone.innerHTML = `<div class="font-semibold text-red-200">${item.problem}</div><div class="drop-slot text-[11px] text-slate-400 italic">Drop or tap matching factor here...</div>`;
+
+                zone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    zone.classList.add('border-acsGold', 'bg-acsNavyCard');
+                });
+
+                zone.addEventListener('dragleave', () => {
+                    zone.classList.remove('border-acsGold', 'bg-acsNavyCard');
+                });
+
+                zone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    zone.classList.remove('border-acsGold', 'bg-acsNavyCard');
+                    const draggedId = e.dataTransfer.getData('text/plain') || selectedSolutionId;
+                    handleMatchAttempt(draggedId, item.id);
+                });
+
+                zone.addEventListener('click', () => {
+                    if (selectedSolutionId) {
+                        handleMatchAttempt(selectedSolutionId, item.id);
+                    }
+                });
+
+                zones.appendChild(zone);
+            });
+        }
+
+        function handleMatchAttempt(solId, targetId) {
+            const feedback = document.getElementById('dndFeedback');
+            feedback.classList.remove('hidden');
+
+            if (solId === targetId) {
+                const solCard = document.getElementById('sol-' + solId);
+                const zone = document.getElementById('zone-' + targetId);
+                if (!solCard) return;
+
+                zone.classList.remove('border-dashed', 'border-slate-500');
+                zone.classList.add('border-solid', 'border-emerald-500', 'bg-emerald-950/40');
+                zone.querySelector('.drop-slot').innerHTML = `<span class="text-emerald-300 font-bold not-italic">✓ Matched: ${solCard.innerText}</span>`;
+                solCard.remove();
+                selectedSolutionId = null;
+                matchedCount++;
+
+                feedback.className = 'text-xs md:text-sm font-bold p-3 rounded-xl bg-emerald-900/50 border border-emerald-500 text-emerald-200';
+                feedback.innerText = matchedCount === dndPairs.length
+                    ? '🎉 Excellent! All 5 Merger Motivations & Contexts matched!'
+                    : `✓ Correct match! (${matchedCount}/${dndPairs.length} completed)`;
+            } else {
+                feedback.className = 'text-xs md:text-sm font-bold p-3 rounded-xl bg-red-900/50 border border-red-500 text-red-200';
+                feedback.innerText = '❌ Not quite! Match that factor to its corresponding side and context.';
+            }
+        }
+
+        // ==========================================
+        // TRUE OR FALSE: ALBATROSS FILE & SEPARATION (MODULE 05)
+        // ==========================================
+        const tfStatements = [
+            {
+                statement: "1. 'The Albatross File' was named after Dr Goh Keng Swee's remark that merger had become an 'albatross around our necks'.",
+                isTrue: true,
+                explanation: "True! Dr Goh Keng Swee kept his top-secret separation documents in a folder labelled 'Albatross' after describing merger as an albatross around Singapore's neck."
+            },
+            {
+                statement: "2. The Albatross File proves that Singapore's leaders had zero role in initiating separation negotiations.",
+                isTrue: false,
+                explanation: "False! The file reveals that Dr Goh Keng Swee actively initiated and negotiated a clean break with Malaysian leaders from July 1965."
+            },
+            {
+                statement: "3. Lee Kuan Yew initially explored a looser federation ('hive-off'), whereas Dr Goh Keng Swee pushed for complete independence.",
+                isTrue: true,
+                explanation: "True! Dr Goh's secret notes show he deliberately steered talks toward full independence rather than a loose confederation that might prolong friction."
+            },
+            {
+                statement: "4. British officials were invited to chair all the secret July–August 1965 separation meetings.",
+                isTrue: false,
+                explanation: "False! Both Singaporean and Malaysian leaders kept the talks strictly secret from Britain until the final hour to prevent British pressure to preserve the federation."
+            },
+            {
+                statement: "5. Economic disputes over the delayed Common Market and Kuala Lumpur's demand for 60% of Singapore's revenue contributed to separation.",
+                isTrue: true,
+                explanation: "True! Both economic grievances and escalating communal tensions convinced leaders on both sides that separation was necessary."
+            },
+            {
+                statement: "6. Separation was proclaimed on 16 September 1963.",
+                isTrue: false,
+                explanation: "False! 16 September 1963 was the formation of Malaysia; Singapore separated and became independent on 9 August 1965."
+            }
+        ];
+
+        let tfScore = 0;
+
+        function initTrueFalse() {
+            tfScore = 0;
+            document.getElementById('tfScoreDisplay').innerText = `Score: 0 / ${tfStatements.length}`;
+            const container = document.getElementById('tfQuestionsContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            tfStatements.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'p-3.5 rounded-xl bg-acsNavy border border-slate-700 space-y-2.5 flex flex-col justify-between';
+                card.innerHTML = `
+                    <p class="text-xs font-semibold text-white leading-relaxed">${item.statement}</p>
+                    <div class="space-y-2">
+                        <div class="flex gap-2" id="tf-btns-${idx}">
+                            <button onclick="checkTrueFalse(${idx}, true)" class="flex-1 py-1.5 rounded-lg bg-acsNavyCard hover:bg-emerald-900/50 border border-slate-600 hover:border-emerald-500 text-xs font-bold text-emerald-300 transition">True</button>
+                            <button onclick="checkTrueFalse(${idx}, false)" class="flex-1 py-1.5 rounded-lg bg-acsNavyCard hover:bg-red-900/50 border border-slate-600 hover:border-red-500 text-xs font-bold text-red-300 transition">False</button>
+                        </div>
+                        <div id="tf-fb-${idx}" class="hidden text-[11px] p-2 rounded-lg leading-relaxed"></div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function checkTrueFalse(idx, userChoice) {
+            const item = tfStatements[idx];
+            const btnGroup = document.getElementById(`tf-btns-${idx}`);
+            const fb = document.getElementById(`tf-fb-${idx}`);
+            if (!btnGroup || !fb) return;
+
+            btnGroup.querySelectorAll('button').forEach(b => {
+                b.disabled = true;
+                b.classList.add('opacity-50', 'cursor-not-allowed');
+            });
+
+            fb.classList.remove('hidden');
+            if (userChoice === item.isTrue) {
+                tfScore++;
+                document.getElementById('tfScoreDisplay').innerText = `Score: ${tfScore} / ${tfStatements.length}`;
+                fb.className = 'text-[11px] p-2 rounded-lg bg-emerald-950/60 border border-emerald-500 text-emerald-200 font-medium';
+                fb.innerText = `✓ Correct! ${item.explanation}`;
+            } else {
+                fb.className = 'text-[11px] p-2 rounded-lg bg-red-950/60 border border-red-500 text-red-200 font-medium';
+                fb.innerText = `✗ Incorrect. ${item.explanation}`;
+            }
+        }
+
+        // ==========================================
+        // 30 MCQ SUPER MARIO HISTORY QUEST BANK
+        // ==========================================
+        // MODULE 03: QUICK CONCEPT CHECK LOGIC
+        // ==========================================
+        const mod3Items = [
+            { text: "Kuala Lumpur delayed the Common Market and demanded 60% of Singapore's revenue.", ans: "Economic" },
+            { text: "UMNO contested the 1963 Singapore election and PAP contested the 1964 Federal election.", ans: "Political" },
+            { text: "PAP campaigned for a meritocratic 'Malaysian Malaysia' against Malay special privileges.", ans: "Social" },
+            { text: "The Federal Government ordered the closure of the Bank of China in Singapore.", ans: "Economic" }
+        ];
+
+        function resetMod3Check() {
+            const container = document.getElementById('mod3CheckContainer');
+            if (!container) return;
+            container.innerHTML = '';
+            mod3Items.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'p-3.5 rounded-xl bg-acsNavy border border-slate-700 space-y-2';
+                card.innerHTML = `
+                    <p class="text-xs font-semibold text-white">${idx + 1}. ${item.text}</p>
+                    <div class="flex gap-2" id="m3-btns-${idx}">
+                        ${['Economic', 'Political', 'Social'].map(cat => `<button onclick="checkMod3(${idx}, '${cat}')" class="flex-1 py-1 rounded bg-acsNavyCard hover:border-acsGold border border-slate-600 text-[11px] font-bold text-slate-200 transition">${cat}</button>`).join('')}
+                    </div>
+                    <div id="m3-fb-${idx}" class="hidden text-[11px] font-bold"></div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function checkMod3(idx, choice) {
+            const item = mod3Items[idx];
+            const fb = document.getElementById(`m3-fb-${idx}`);
+            fb.classList.remove('hidden');
+            if (choice === item.ans) {
+                fb.className = 'text-[11px] font-bold text-emerald-300';
+                fb.innerText = `✓ Correct! This is a ${item.ans} problem.`;
+            } else {
+                fb.className = 'text-[11px] font-bold text-red-300';
+                fb.innerText = `✗ Try again! Hint: Look at whether it involves money/trade, elections, or race/ideology.`;
+            }
+        }
+
+        // ==========================================
+        // HISTORICAL HANGMAN & CONCEPT LINKER (MODULE 08)
+        // ==========================================
+        const hangmanBank = [
+            {
+                word: "MERGER",
+                category: "Path to Full Independence",
+                clue: "The 1963 political union of Singapore, Malaya, Sabah, and Sarawak into the Federation of Malaysia.",
+                linkTitle: "Why did Singapore want Merger?",
+                linkExplanation: "Britain refused to grant Singapore full independence on its own because it believed Singapore was too small and vulnerable to communist subversion. Therefore, the PAP sought Merger with Malaya as the only viable pathway to end British control over defence and external affairs while securing economic survival."
+            },
+            {
+                word: "COMMON MARKET",
+                category: "Singapore's Economic Motivation",
+                clue: "A tariff-free economic zone promised during merger talks so Singapore-made goods could be sold freely across Malaysia.",
+                linkTitle: "Why was the Common Market a key reason for Merger (and later Separation)?",
+                linkExplanation: "Singapore had a small domestic market, rising unemployment, and faced Malayan tariffs on its manufactured goods. Establishing a Common Market was Singapore's primary economic reason for merger—and Kuala Lumpur's failure to implement it after 1963 became a major cause of economic friction leading to separation."
+            },
+            {
+                word: "COMMUNISM",
+                category: "Malaya's Security Motivation",
+                clue: "The radical left-wing ideology that Tunku Abdul Rahman feared would turn an independent Singapore into a 'Cuba' on Malaya's doorstep.",
+                linkTitle: "Why did fear of Communism lead Malaya to desire Merger with Singapore?",
+                linkExplanation: "Initially, Tunku Abdul Rahman opposed merger. However, after PAP lost two 1961 by-elections and left-wing leaders broke away, Tunku feared an independent Singapore would fall under communist control and threaten Malaya's security. Merging allowed Kuala Lumpur to contain communism through joint Internal Security Council powers."
+            },
+            {
+                word: "BARISAN SOSIALIS",
+                category: "Post-1959 PAP Challenges",
+                clue: "The left-wing opposition party formed in July 1961 by 13 former PAP assemblymen led by Lim Chin Siong.",
+                linkTitle: "How did the formation of Barisan Sosialis challenge the PAP after 1959?",
+                linkExplanation: "When 13 left-wing assemblymen broke away to form Barisan Sosialis over merger terms, the PAP's Legislative Assembly majority shrank to a razor-thin 26–25. This internal split forced Lee Kuan Yew to campaign vigorously for the 1962 Referendum to secure public backing for merger."
+            },
+            {
+                word: "KONFRONTASI",
+                category: "Economic & Security Strain (1963–1965)",
+                clue: "Indonesia's policy of military and economic confrontation opposing the formation of Malaysia.",
+                linkTitle: "How did Konfrontasi worsen economic tensions after Merger?",
+                linkExplanation: "Konfrontasi severely hurt Singapore's entrepôt trade with Indonesia and forced the Federal Government to spend heavily on defence. To pay for these rising military expenses, Kuala Lumpur demanded that Singapore increase its federal tax contribution from 40% to 60%, deepening financial disputes."
+            },
+            {
+                word: "MALAYSIAN MALAYSIA",
+                category: "Social & Ideological Divide",
+                clue: "The PAP's 1965 campaign slogan calling for a meritocratic nation where no race enjoyed special constitutional privileges.",
+                linkTitle: "How did 'Malaysian Malaysia' contribute to Separation?",
+                linkExplanation: "The PAP's multiracial 'Malaysian Malaysia' campaign directly challenged the Alliance Party's race-based governance and Malay special rights. UMNO leaders viewed this as an attack on Malay privileges, intensifying political hostility and convincing Tunku Abdul Rahman that separation was necessary to prevent further bloodshed."
+            },
+            {
+                word: "RACIAL RIOTS",
+                category: "Communal Breakdown (July & Sept 1964)",
+                clue: "Violent communal clashes in Singapore in 1964 that left 36 people dead and over 550 injured.",
+                linkTitle: "How did the 1964 Racial Riots accelerate the decision for Separation?",
+                linkExplanation: "Sparked by intense political rivalry and inflammatory communal rhetoric over Malay rights and resettlement, the 1964 riots demonstrated how fragile racial harmony had become. Both Singaporean and Malaysian leaders realized that continuing the union risked even deadlier communal violence across Malaysia."
+            },
+            {
+                word: "ALBATROSS FILE",
+                category: "Historiography & Declassified Archives",
+                clue: "Dr Goh Keng Swee's top-secret folder containing notes on secret separation talks in July–August 1965.",
+                linkTitle: "How does The Albatross File reframe the reasons for Separation?",
+                linkExplanation: "Rather than viewing separation solely as a sudden, unilateral expulsion by Tunku Abdul Rahman, The Albatross File reveals that Dr Goh Keng Swee actively initiated and negotiated a clean constitutional break because merger had become an economic and political burden ('an albatross') for Singapore."
+            },
+            {
+                word: "SEPARATION",
+                category: "9 August 1965 Turning Point",
+                clue: "The constitutional break signed on 7 August and proclaimed on 9 August 1965, making Singapore an independent nation.",
+                linkTitle: "Why did Merger end in Separation after less than two years?",
+                linkExplanation: "Irreconcilable economic disputes (delayed Common Market, 60% revenue demand), political rivalries (1963 and 1964 elections), ideological clashes ('Malaysian Malaysia'), and the trauma of the 1964 racial riots proved that Singapore and Kuala Lumpur held fundamentally incompatible visions for Malaysia."
+            }
+        ];
+
+        let hmCurrentIdx = 0;
+        let hmSolvedCount = 0;
+        let hmGuessedLetters = new Set();
+        let hmWrongCount = 0;
+        const hmMaxWrong = 6;
+        let hmRoundOver = false;
+
+        function initHangman() {
+            hmCurrentIdx = 0;
+            hmSolvedCount = 0;
+            updateHmScore();
+            loadHangmanWord();
+        }
+
+        function updateHmScore() {
+            const badge = document.getElementById('hmScoreBadge');
+            if (badge) badge.innerText = `Solved: ${hmSolvedCount} / ${hangmanBank.length}`;
+        }
+
+        function loadHangmanWord() {
+            const item = hangmanBank[hmCurrentIdx];
+            hmGuessedLetters = new Set();
+            hmWrongCount = 0;
+            hmRoundOver = false;
+
+            document.getElementById('hmWordCounter').innerText = `Word ${hmCurrentIdx + 1} of ${hangmanBank.length}`;
+            document.getElementById('hmLivesText').innerText = `❤️ Lives Left: ${hmMaxWrong} / ${hmMaxWrong}`;
+            document.getElementById('hmCategoryTag').innerText = `Category: ${item.category}`;
+            document.getElementById('hmClueText').innerText = item.clue;
+            document.getElementById('hmResultCard').classList.add('hidden');
+
+            // Reset SVG body parts
+            for (let i = 0; i < hmMaxWrong; i++) {
+                const part = document.getElementById(`hm-part-${i}`);
+                if (part) part.classList.add('hidden');
+            }
+
+            renderHmWordDisplay();
+            renderHmKeyboard();
+        }
+
+        function renderHmWordDisplay() {
+            const item = hangmanBank[hmCurrentIdx];
+            const container = document.getElementById('hmWordDisplay');
+            container.innerHTML = '';
+
+            const words = item.word.split(' ');
+            words.forEach((wordPart, wIdx) => {
+                const wordGroup = document.createElement('div');
+                wordGroup.className = 'flex flex-wrap justify-center gap-1.5 ' + (wIdx < words.length - 1 ? 'mr-4' : '');
+
+                for (const char of wordPart) {
+                    const box = document.createElement('span');
+                    const isRevealed = hmGuessedLetters.has(char) || hmRoundOver;
+                    box.className = `w-8 h-10 md:w-9 md:h-11 flex items-center justify-center rounded-lg border-b-4 font-bold text-sm md:text-base transition ${
+                        isRevealed
+                            ? (hmGuessedLetters.has(char)
+                                ? 'bg-acsNavy border-acsGold text-white'
+                                : 'bg-red-950/60 border-red-500 text-red-200')
+                            : 'bg-acsNavy/70 border-slate-500 text-transparent'
+                    }`;
+                    box.innerText = isRevealed ? char : '_';
+                    wordGroup.appendChild(box);
+                }
+                container.appendChild(wordGroup);
+            });
+        }
+
+        function renderHmKeyboard() {
+            const kb = document.getElementById('hmKeyboard');
+            kb.innerHTML = '';
+            const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+            letters.forEach(letter => {
+                const btn = document.createElement('button');
+                btn.id = `hm-key-${letter}`;
+                btn.innerText = letter;
+                btn.className = 'py-2 rounded-lg bg-acsNavy border border-slate-600 text-xs font-bold text-slate-200 hover:border-acsGold hover:text-acsGold transition shadow-sm';
+                btn.onclick = () => handleHangmanGuess(letter);
+                kb.appendChild(btn);
+            });
+        }
+
+        function handleHangmanGuess(letter) {
+            if (hmRoundOver || hmGuessedLetters.has(letter)) return;
+
+            const item = hangmanBank[hmCurrentIdx];
+            hmGuessedLetters.add(letter);
+
+            const keyBtn = document.getElementById(`hm-key-${letter}`);
+            if (item.word.includes(letter)) {
+                if (keyBtn) {
+                    keyBtn.disabled = true;
+                    keyBtn.className = 'py-2 rounded-lg bg-emerald-950/80 border border-emerald-500 text-xs font-bold text-emerald-300 cursor-not-allowed';
+                }
+            } else {
+                if (keyBtn) {
+                    keyBtn.disabled = true;
+                    keyBtn.className = 'py-2 rounded-lg bg-red-950/70 border border-red-800 text-xs font-bold text-red-400/60 cursor-not-allowed';
+                }
+                const part = document.getElementById(`hm-part-${hmWrongCount}`);
+                if (part) part.classList.remove('hidden');
+                hmWrongCount++;
+                document.getElementById('hmLivesText').innerText = `❤️ Lives Left: ${Math.max(hmMaxWrong - hmWrongCount, 0)} / ${hmMaxWrong}`;
+            }
+
+            renderHmWordDisplay();
+            checkHangmanState();
+        }
+
+        function checkHangmanState() {
+            const item = hangmanBank[hmCurrentIdx];
+            const requiredLetters = [...new Set(item.word.replace(/\s+/g, '').split(''))];
+            const allGuessed = requiredLetters.every(ch => hmGuessedLetters.has(ch));
+
+            if (allGuessed || hmWrongCount >= hmMaxWrong) {
+                hmRoundOver = true;
+                renderHmWordDisplay();
+
+                document.querySelectorAll('#hmKeyboard button').forEach(b => b.disabled = true);
+
+                const resultCard = document.getElementById('hmResultCard');
+                const resultTitle = document.getElementById('hmResultTitle');
+                const linkEl = document.getElementById('hmLinkExplanation');
+                const nextBtn = document.getElementById('hmNextBtn');
+
+                resultCard.classList.remove('hidden');
+                if (allGuessed) {
+                    hmSolvedCount++;
+                    updateHmScore();
+                    resultCard.className = 'p-4 rounded-xl border border-emerald-500 bg-emerald-950/40 space-y-3';
+                    resultTitle.className = 'font-bold text-sm md:text-base text-emerald-300';
+                    resultTitle.innerText = `⭐ Solved: ${item.word} — ${item.linkTitle}`;
+                } else {
+                    resultCard.className = 'p-4 rounded-xl border border-red-500 bg-red-950/40 space-y-3';
+                    resultTitle.className = 'font-bold text-sm md:text-base text-red-300';
+                    resultTitle.innerText = `💡 Answer Revealed: ${item.word} — ${item.linkTitle}`;
+                }
+
+                linkEl.innerText = item.linkExplanation;
+                nextBtn.innerText = hmCurrentIdx < hangmanBank.length - 1 ? 'Next Concept ➔' : '🔄 Play Round Again';
+            }
+        }
+
+        function nextHangmanWord() {
+            if (hmCurrentIdx < hangmanBank.length - 1) {
+                hmCurrentIdx++;
+                loadHangmanWord();
+            } else {
+                initHangman();
+            }
+        }
+
+        // Support physical keyboard typing when Module 08 is active
+        document.addEventListener('keydown', (e) => {
+            const mod8 = document.getElementById('mod8');
+            if (!mod8 || mod8.classList.contains('hidden')) return;
+            const key = e.key.toUpperCase();
+            if (/^[A-Z]$/.test(key)) {
+                handleHangmanGuess(key);
+            }
+        });
+
+        window.onload = () => {
+            resetDragDrop();
+            resetMod3Check();
+            initTrueFalse();
+            initHangman();
+        };
+    </script>
+</body>
+</html>
